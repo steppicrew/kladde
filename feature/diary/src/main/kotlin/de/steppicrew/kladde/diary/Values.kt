@@ -88,23 +88,29 @@ fun valueText(
                 ?: point.value?.let { formatNumber(it, currentLocale()) }.orEmpty()
         TrackerType.BOOLEAN -> stringResource(if (point.value == 1.0) R.string.diary_yes else R.string.diary_no)
         TrackerType.SHORT_TEXT -> point.note.orEmpty()
-        TrackerType.CHOICE ->
-            point.subType
-                ?.let {
-                    if (tracker.role ==
-                        TrackerRole.WEATHER_SKY
-                    ) {
-                        skySymbol(it)
-                    } else {
-                        optionName(tracker, it)
-                    }
-                }.orEmpty()
+        TrackerType.CHOICE -> choiceText(tracker, point)
         else -> {
             val locale = currentLocale()
             val shown = point.value?.let { if (tracker?.role == TrackerRole.SLEEP_DURATION) formatHours(it) else formatNumber(it, locale) }
             listOfNotNull(shown, point.unit).joinToString(" ")
         }
     }
+
+/** The sky as its symbol; an option by its name, with the day's own name for it ("Angeschlagen (Erkältung)"). */
+@Composable
+private fun choiceText(
+    tracker: Tracker,
+    point: DataPoint,
+): String {
+    val option = point.subType ?: return ""
+    return if (tracker.role ==
+        TrackerRole.WEATHER_SKY
+    ) {
+        skySymbol(option)
+    } else {
+        optionName(tracker, option) + point.note?.let { " ($it)" }.orEmpty()
+    }
+}
 
 /** What a field's input hands back: a number, a text, or null to clear the day's value. */
 internal sealed interface FieldValue {
@@ -119,5 +125,11 @@ internal sealed interface FieldValue {
     /** One of a choice's options, kept as [DataPoint.subType]. */
     data class Choice(
         val option: String,
+    ) : FieldValue
+
+    /** An option with a name of its own as the note, or none: "🤧 Angeschlagen", "Erkältung". */
+    data class Named(
+        val option: String,
+        val note: String?,
     ) : FieldValue
 }

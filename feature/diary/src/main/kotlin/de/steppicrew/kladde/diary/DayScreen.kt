@@ -123,7 +123,7 @@ private fun DayContent(
     val byTracker = values.associateBy { it.trackerId }
     val fields = loaded.orEmpty()
     val sleep = SleepImport(stores.sleep, stores.points, date, fields)
-    val set = { tracker: Tracker, value: FieldValue? -> io { stores.points.setDayValue(dayPoint(tracker, date, value), value == null) } }
+    val set = rememberDayValueSetter(stores, date, byTracker) { io(it) }
     // One thing open at a time; opening another, or tapping beside it, closes it.
     var open by rememberSaveable(date) { mutableStateOf<String?>(null) }
     val focus = LocalFocusManager.current
@@ -256,7 +256,7 @@ private fun Completion(
 }
 
 /** The value [value] of [tracker] on [date], set now; its id is only used for a new one. */
-private fun dayPoint(
+internal fun dayPoint(
     tracker: Tracker,
     date: LocalDate,
     value: FieldValue?,
@@ -267,8 +267,8 @@ private fun dayPoint(
     zone = ZoneId.systemDefault(),
     value = (value as? FieldValue.Number)?.value,
     unit = tracker.unit.takeIf { tracker.type in WITH_UNIT },
-    note = (value as? FieldValue.Text)?.text,
-    subType = (value as? FieldValue.Choice)?.option,
+    note = (value as? FieldValue.Text)?.text ?: (value as? FieldValue.Named)?.note,
+    subType = (value as? FieldValue.Choice)?.option ?: (value as? FieldValue.Named)?.option,
     day = date,
 )
 

@@ -255,11 +255,8 @@ private fun tileContent(
         }
         else -> {
             val tracker = group.fields.first()
-            val shown = values[tracker.id]?.takeIf { it.hasValue() }?.let { valueText(tracker, it) }
-            val pictured = tracker.type == TrackerType.SCALE || tracker.role == TrackerRole.WEATHER_SKY
-            // An option named with an emoji first ("🤧 Angeschlagen") shows it large, like the sky.
-            val (emoji, words) = if (pictured || shown == null) null to shown else splitEmoji(shown)
-            Triple(label, shown?.takeIf { pictured } ?: emoji, words.takeUnless { pictured })
+            val (emoji, value) = singleTile(tracker, values[tracker.id])
+            Triple(label, emoji, value)
         }
     }
 }
@@ -312,7 +309,8 @@ internal fun TilePanel(
                     }) { Text(stringResource(R.string.diary_clear)) }
                 }
             }
-            if (!single || group.fields.first().type !in PICKED) {
+            // "Gesundheit" stays open for the illness's name.
+            if (!single || group.fields.first().let { it.type !in PICKED || it.role == TrackerRole.WELLBEING }) {
                 TextButton(onClick = onClose, Modifier.align(Alignment.End)) { Text(stringResource(R.string.diary_done)) }
             }
         }

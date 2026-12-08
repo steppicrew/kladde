@@ -72,6 +72,8 @@
         <item>🛌 완전히 뻗음</item>
         <item>🌱 나아지는 중</item>
     </string-array>
+    <string name="diary_illness_name">어디가 아픈가요?</string>
+    <string name="diary_illness_name_hint">예: 감기</string>
     <string name="diary_field_up">위로 이동</string>
     <string name="diary_field_down">아래로 이동</string>
     <string name="diary_weather_add">그날 날씨 추가</string>

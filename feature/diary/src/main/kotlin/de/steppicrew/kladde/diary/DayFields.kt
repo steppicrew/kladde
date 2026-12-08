@@ -68,7 +68,7 @@ internal fun FieldInput(
     val done = onClose.takeIf { closeOnPick } ?: {}
     when (tracker.type) {
         TrackerType.SCALE -> Rating(tracker.ratingStyle, point?.value?.toInt()) { pick(it?.let { FieldValue.Number(it.toDouble()) }) }
-        TrackerType.CHOICE -> Options(tracker, point?.subType) { pick(it?.let(FieldValue::Choice)) }
+        TrackerType.CHOICE -> ChoiceInput(tracker, point, dayKey, closeOnPick, onClose, onChange)
         TrackerType.BOOLEAN -> YesNo(point?.value?.let { it == 1.0 }) { pick(it?.let { FieldValue.Number(if (it) 1.0 else 0.0) }) }
         TrackerType.SHORT_TEXT ->
             TypedField(
@@ -168,7 +168,7 @@ private fun Sky(
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Options(
+internal fun Options(
     tracker: Tracker,
     key: String?,
     onChange: (String?) -> Unit,

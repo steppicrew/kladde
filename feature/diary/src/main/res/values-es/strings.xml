@@ -72,6 +72,8 @@
         <item>🛌 K.O.</item>
         <item>🌱 Mejorando</item>
     </string-array>
+    <string name="diary_illness_name">¿Qué tienes?</string>
+    <string name="diary_illness_name_hint">p. ej., un resfriado</string>
     <string name="diary_field_up">Subir</string>
     <string name="diary_field_down">Bajar</string>
     <string name="diary_weather_add">Añadir el tiempo del día</string>

@@ -72,6 +72,8 @@
         <item>🛌 病倒了</item>
         <item>🌱 在好轉</item>
     </string-array>
+    <string name="diary_illness_name">得了什麼？</string>
+    <string name="diary_illness_name_hint">例如：感冒</string>
     <string name="diary_field_up">上移</string>
     <string name="diary_field_down">下移</string>
     <string name="diary_weather_add">新增當天天氣</string>

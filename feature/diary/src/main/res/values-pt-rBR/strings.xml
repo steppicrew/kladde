@@ -72,6 +72,8 @@
         <item>🛌 Nocauteado</item>
         <item>🌱 Melhorando</item>
     </string-array>
+    <string name="diary_illness_name">O que você tem?</string>
+    <string name="diary_illness_name_hint">ex.: resfriado</string>
     <string name="diary_field_up">Mover para cima</string>
     <string name="diary_field_down">Mover para baixo</string>
     <string name="diary_weather_add">Adicionar o tempo do dia</string>

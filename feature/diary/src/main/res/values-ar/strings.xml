@@ -72,6 +72,8 @@
         <item>🛌 منهك تمامًا</item>
         <item>🌱 أتحسن</item>
     </string-array>
+    <string name="diary_illness_name">ما الذي تعاني منه؟</string>
+    <string name="diary_illness_name_hint">مثلًا: زكام</string>
     <string name="diary_field_up">نقل لأعلى</string>
     <string name="diary_field_down">نقل لأسفل</string>
     <string name="diary_weather_add">إضافة طقس اليوم</string>

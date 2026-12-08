@@ -83,6 +83,9 @@ val WEATHER_SKIES = listOf("sunny", "partly_cloudy", "cloudy", "fog", "rain", "s
  */
 val WELLBEING_STATES = listOf("fine", "coming_on", "weak", "knocked_out", "recovering")
 
+/** "Fit" in [WELLBEING_STATES]: not ill, so no illness to name. */
+const val WELLBEING_FIT = "fine"
+
 /** How a 1-to-5 rating looks on the day page. */
 enum class RatingStyle {
     NUMBERS,

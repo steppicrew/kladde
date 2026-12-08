@@ -72,6 +72,8 @@
         <item>🛌 K.-O.</item>
         <item>🌱 Ça va mieux</item>
     </string-array>
+    <string name="diary_illness_name">Qu’avez-vous ?</string>
+    <string name="diary_illness_name_hint">p. ex. un rhume</string>
     <string name="diary_field_up">Monter</string>
     <string name="diary_field_down">Descendre</string>
     <string name="diary_weather_add">Ajouter la météo du jour</string>

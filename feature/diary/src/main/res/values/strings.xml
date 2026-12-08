@@ -72,6 +72,8 @@
         <item>🛌 Knocked out</item>
         <item>🌱 Getting better</item>
     </string-array>
+    <string name="diary_illness_name">What is it?</string>
+    <string name="diary_illness_name_hint">e.g. a cold</string>
     <string name="diary_field_up">Move up</string>
     <string name="diary_field_down">Move down</string>
     <string name="diary_weather_add">Add the day\'s weather</string>

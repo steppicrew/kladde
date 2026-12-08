@@ -315,7 +315,10 @@ Locked vault + notification actions:
    renaming renames every day and a removed option keeps its name on old days. An option named with an
    emoji first ("🤧 Angeschlagen") shows it large on the tile (`splitEmoji`). "„Gesundheit“ hinzufügen"
    adds one ready-made (`TrackerRole.WELLBEING`, codes `WELLBEING_STATES`: 💪 Fit, 🤧 Angeschlagen,
-   🤒 Krank, 🛌 K.O., 🌱 Wird besser, from `diary_wellbeing_states`; the user can rename or add options). All data stays one kind (trackers + data points with day and zone), so drinks from
+   🤒 Krank, 🛌 K.O., 🌱 Wird besser, from `diary_wellbeing_states`; the user can rename or add options).
+   While it isn't Fit, "Was hast du?" asks for the illness's name, kept as the day value's note: a pick
+   keeps the day's name or takes over the day before's if that wasn't Fit; Fit drops it
+   (`withIllnessName`, `HealthInput.kt`). The tile then shows emoji + name ("🤒 Erkältung"). All data stays one kind (trackers + data points with day and zone), so drinks from
    Beer Counter and day fields can be correlated later ("bad sleep on days after beer").
    Ratings have a look per field (`RatingStyle`: numbers, weather, faces; DB 19), the values stay
    1–5. A strip of the last 28 days shows ✓ completed / ● started / ○ nothing. "Tag abschließen"

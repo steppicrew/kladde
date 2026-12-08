@@ -72,6 +72,8 @@
         <item>🛌 ダウン</item>
         <item>🌱 回復中</item>
     </string-array>
+    <string name="diary_illness_name">何の不調？</string>
+    <string name="diary_illness_name_hint">例：風邪</string>
     <string name="diary_field_up">上へ移動</string>
     <string name="diary_field_down">下へ移動</string>
     <string name="diary_weather_add">その日の天気を追加</string>

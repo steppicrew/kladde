@@ -72,6 +72,8 @@
         <item>🛌 Tumbang</item>
         <item>🌱 Membaik</item>
     </string-array>
+    <string name="diary_illness_name">Sakit apa?</string>
+    <string name="diary_illness_name_hint">mis. flu</string>
     <string name="diary_field_up">Pindahkan ke atas</string>
     <string name="diary_field_down">Pindahkan ke bawah</string>
     <string name="diary_weather_add">Tambah cuaca hari ini</string>

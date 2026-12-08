@@ -72,6 +72,8 @@
         <item>🛌 Nakavt</item>
         <item>🌱 İyileşiyor</item>
     </string-array>
+    <string name="diary_illness_name">Neyin var?</string>
+    <string name="diary_illness_name_hint">ör. soğuk algınlığı</string>
     <string name="diary_field_up">Yukarı taşı</string>
     <string name="diary_field_down">Aşağı taşı</string>
     <string name="diary_weather_add">Günün havasını ekle</string>

@@ -72,6 +72,8 @@
         <item>🛌 पस्त</item>
         <item>🌱 बेहतर हो रहा</item>
     </string-array>
+    <string name="diary_illness_name">क्या हुआ है?</string>
+    <string name="diary_illness_name_hint">जैसे सर्दी-ज़ुकाम</string>
     <string name="diary_field_up">ऊपर ले जाएँ</string>
     <string name="diary_field_down">नीचे ले जाएँ</string>
     <string name="diary_weather_add">दिन का मौसम जोड़ें</string>

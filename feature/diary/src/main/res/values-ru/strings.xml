@@ -72,6 +72,8 @@
         <item>🛌 Без сил</item>
         <item>🌱 Иду на поправку</item>
     </string-array>
+    <string name="diary_illness_name">Что у вас?</string>
+    <string name="diary_illness_name_hint">например, простуда</string>
     <string name="diary_field_up">Переместить вверх</string>
     <string name="diary_field_down">Переместить вниз</string>
     <string name="diary_weather_add">Добавить погоду дня</string>

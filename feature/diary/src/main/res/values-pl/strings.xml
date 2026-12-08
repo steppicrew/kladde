@@ -72,6 +72,8 @@
         <item>🛌 Rozłożony</item>
         <item>🌱 Lepiej</item>
     </string-array>
+    <string name="diary_illness_name">Co ci jest?</string>
+    <string name="diary_illness_name_hint">np. przeziębienie</string>
     <string name="diary_field_up">Przenieś w górę</string>
     <string name="diary_field_down">Przenieś w dół</string>
     <string name="diary_weather_add">Dodaj pogodę dnia</string>

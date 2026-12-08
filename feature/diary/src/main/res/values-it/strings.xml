@@ -72,6 +72,8 @@
         <item>🛌 K.O.</item>
         <item>🌱 Va meglio</item>
     </string-array>
+    <string name="diary_illness_name">Che cos’hai?</string>
+    <string name="diary_illness_name_hint">es. raffreddore</string>
     <string name="diary_field_up">Sposta su</string>
     <string name="diary_field_down">Sposta giù</string>
     <string name="diary_weather_add">Aggiungi il meteo del giorno</string>

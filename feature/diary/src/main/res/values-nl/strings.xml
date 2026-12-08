@@ -72,6 +72,8 @@
         <item>🛌 Knock-out</item>
         <item>🌱 Gaat beter</item>
     </string-array>
+    <string name="diary_illness_name">Wat heb je?</string>
+    <string name="diary_illness_name_hint">bijv. verkoudheid</string>
     <string name="diary_field_up">Omhoog</string>
     <string name="diary_field_down">Omlaag</string>
     <string name="diary_weather_add">Het weer van de dag toevoegen</string>
