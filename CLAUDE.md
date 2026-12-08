@@ -670,6 +670,7 @@ read only in `src/debug` (the `src/release` twin is a no-op). Logs use tag `Klad
 ```bash
 adb shell am start -n de.steppicrew.kladde.debug/de.steppicrew.kladde.MainActivity -e cmd lock
 # cmd: lock (drop the vault key, as a lost device slot) | gate (ask again) | status | tab:entries | tab:routines
+# | health:reset (the Gesundheit field's name, options and order back to the defaults; days stay)
 adb logcat -d -s Kladde AdxReceiver
 ```
 
