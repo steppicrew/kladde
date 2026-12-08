@@ -72,6 +72,13 @@
         <item>🛌 Knock-out</item>
         <item>🌱 Gaat beter</item>
     </string-array>
+    <string name="diary_illness_kind">Soort</string>
+    <string-array name="diary_illness_kinds">
+        <item>🦠 Infectie</item>
+        <item>🦴 Blessure</item>
+        <item>🤕 Pijn</item>
+        <item>📝 Overig</item>
+    </string-array>
     <string name="diary_illness_name">Wat heb je?</string>
     <string name="diary_illness_name_hint">bijv. verkoudheid</string>
     <string name="diary_field_up">Omhoog</string>

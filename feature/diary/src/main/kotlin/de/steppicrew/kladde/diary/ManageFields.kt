@@ -8,6 +8,8 @@ import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.steppicrew.kladde.data.TrackerRepository
+import de.steppicrew.kladde.model.HEALTH_ROLES
+import de.steppicrew.kladde.model.ILLNESS_KINDS
 import de.steppicrew.kladde.model.Ids
 import de.steppicrew.kladde.model.SLEEP_ROLES
 import de.steppicrew.kladde.model.Tracker
@@ -30,8 +32,14 @@ fun ManageFields(
     val io = { block: () -> Unit -> scope.launch(Dispatchers.IO) { block() } }
     val fields by stores.trackers.observeDayFields().collectAsStateWithLifecycle(emptyList())
     val weatherNames = WEATHER_ROLES.associateWith { stringResource(weatherName(it)) }
-    val wellbeingName = stringResource(R.string.diary_wellbeing)
-    val stateNames = stringArrayResource(R.array.diary_wellbeing_states)
+    val health =
+        listOf(
+            HealthField(TrackerRole.WELLBEING, R.string.diary_wellbeing, WELLBEING_STATES, R.array.diary_wellbeing_states),
+            HealthField(TrackerRole.ILLNESS_KIND, R.string.diary_illness_kind, ILLNESS_KINDS, R.array.diary_illness_kinds),
+        ).map { field ->
+            val names = stringArrayResource(field.optionNames)
+            Triple(field.role, stringResource(field.name), field.keys.zip(names).map { (key, name) -> ChoiceOption(key, name) })
+        }
     ProvideOptionNames(stores.labels) {
         FieldsScreen(
             fields,
@@ -56,32 +64,35 @@ fun ManageFields(
                 }.takeUnless { fields.map { it.role }.containsAll(WEATHER_ROLES) },
             onAddWellbeing =
                 {
-                    io {
-                        stores.addWellbeing(
-                            wellbeingName,
-                            WELLBEING_STATES.zip(stateNames).map { (key, name) ->
-                                ChoiceOption(key, name)
-                            },
-                        )
-                    }
+                    io { stores.addHealth(health) }
                     Unit
-                }.takeUnless { fields.any { it.role == TrackerRole.WELLBEING } },
+                }.takeUnless { fields.map { it.role }.containsAll(HEALTH_ROLES) },
         ) { onDone() }
     }
 }
 
-/** "Befinden", made the first time with [options] named; asked again where the user had stopped it. */
-private fun DiaryStores.addWellbeing(
-    name: String,
-    options: List<ChoiceOption>,
-) {
-    val tracker =
-        trackers.ensureRole(TrackerRole.WELLBEING) {
-            Tracker(Ids.newId(), name, TrackerType.CHOICE, null, Instant.now(), subTypes = options.map { it.key }, onDayPage = true)
-        }
-    if (!tracker.onDayPage) trackers.save(tracker.copy(onDayPage = true))
-    // Names the user gave the options stay.
-    labels.nameOptions(tracker, options.filter { labels.findByKey(tracker.id, it.key) == null })
+/** A field of the "Gesundheit" tile: its role, name, option keys and their names (resources). */
+private class HealthField(
+    val role: TrackerRole,
+    val name: Int,
+    val keys: List<String>,
+    val optionNames: Int,
+)
+
+/**
+ * "Gesundheit" and the illness's kind, each made the first time as named, with its options named;
+ * asked again where the user had stopped it.
+ */
+private fun DiaryStores.addHealth(fields: List<Triple<TrackerRole, String, List<ChoiceOption>>>) {
+    for ((role, name, options) in fields) {
+        val tracker =
+            trackers.ensureRole(role) {
+                Tracker(Ids.newId(), name, TrackerType.CHOICE, null, Instant.now(), subTypes = options.map { it.key }, onDayPage = true)
+            }
+        if (!tracker.onDayPage) trackers.save(tracker.copy(onDayPage = true))
+        // Names the user gave the options stay.
+        labels.nameOptions(tracker, options.filter { labels.findByKey(tracker.id, it.key) == null })
+    }
 }
 
 /** The weather fields, named [names]: made where missing, asked again where the user had stopped them. */

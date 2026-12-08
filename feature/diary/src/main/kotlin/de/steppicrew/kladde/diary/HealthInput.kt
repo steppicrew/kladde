@@ -1,5 +1,7 @@
 package de.steppicrew.kladde.diary
 
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -13,41 +15,60 @@ import de.steppicrew.kladde.model.TrackerType
 import de.steppicrew.kladde.model.WELLBEING_FIT
 import java.time.LocalDate
 
-/**
- * A choice field's input: its options, and for "Gesundheit" while it isn't fit, what one has
- * ("Erkältung"), kept as the day value's note. Picking closes the panel, except on "Gesundheit"
- * when the name is asked next.
- */
+/** A choice field's input: its options as chips; picking one closes a panel of only this field. */
 @Composable
 internal fun ChoiceInput(
     tracker: Tracker,
     point: DataPoint?,
-    dayKey: String,
     closeOnPick: Boolean,
     onClose: () -> Unit,
     onChange: (FieldValue?) -> Unit,
 ) {
-    val health = tracker.role == TrackerRole.WELLBEING
     Options(tracker, point?.subType) { option ->
         if (option != null) {
             onChange(FieldValue.Choice(option))
         } else if (!closeOnPick) {
             onChange(null)
         }
-        val asksName = health && option != null && option != WELLBEING_FIT
-        if (closeOnPick && !asksName) onClose()
+        if (closeOnPick) onClose()
     }
-    val ill = point?.subType?.takeIf { health && it != WELLBEING_FIT } ?: return
+}
+
+/**
+ * The open "Gesundheit" tile: how one is, and while it isn't fit, what kind of illness and what it is
+ * ("Erkältung"), the name kept as the state's note. Fit closes the panel.
+ */
+@Composable
+internal fun HealthPanel(
+    fields: List<Tracker>,
+    values: Map<String, DataPoint>,
+    dayKey: String,
+    onChange: (Tracker, FieldValue?) -> Unit,
+    onClose: () -> Unit,
+) {
+    val state = fields.first { it.role == TrackerRole.WELLBEING }
+    val kind = fields.firstOrNull { it.role == TrackerRole.ILLNESS_KIND }
+    val point = values[state.id]
+    Text(isolated(state.name), style = MaterialTheme.typography.titleSmall)
+    Options(state, point?.subType) { option ->
+        onChange(state, option?.let(FieldValue::Choice))
+        if (option == WELLBEING_FIT || option == null) onClose()
+    }
+    val ill = point?.subType?.takeIf { it != WELLBEING_FIT } ?: return
+    kind?.let {
+        Text(isolated(it.name), style = MaterialTheme.typography.titleSmall)
+        Options(it, values[it.id]?.subType) { option -> onChange(it, option?.let(FieldValue::Choice)) }
+    }
     TypedField(
-        "$dayKey/${tracker.id}/name",
+        "$dayKey/${state.id}/name",
         point.note.orEmpty(),
         KeyboardType.Text,
         null,
         label = stringResource(R.string.diary_illness_name),
         placeholder = stringResource(R.string.diary_illness_name_hint),
-        onDone = onClose.takeIf { closeOnPick },
+        onDone = onClose,
         autoFocus = false,
-    ) { text -> onChange(FieldValue.Named(ill, text.trim().takeIf { it.isNotEmpty() })) }
+    ) { text -> onChange(state, FieldValue.Named(ill, text.trim().takeIf { it.isNotEmpty() })) }
 }
 
 /**
@@ -69,20 +90,54 @@ internal fun singleTile(
 }
 
 /**
- * Saves a value of the day page's [date] through [io]; for "Gesundheit" with the illness's name
- * ([withIllnessName]), against [current] (the day's values by tracker) and the day before.
+ * Saves a value of the day page's [date] through [io]. For "Gesundheit" the illness's name comes along
+ * ([withIllnessName]) and its kind follows ([kindAfter]), against [current] (the day's values by
+ * tracker) and the day before.
  */
 @Composable
 internal fun rememberDayValueSetter(
     stores: DiaryStores,
     date: LocalDate,
     current: Map<String, DataPoint>,
+    fields: List<Tracker>,
     io: (() -> Unit) -> Unit,
 ): (Tracker, FieldValue?) -> Unit {
     val dayBefore by remember(date) { stores.points.observeDay(date.minusDays(1)) }.collectAsStateWithLifecycle(emptyList())
+    val save = { tracker: Tracker, value: FieldValue? -> io { stores.points.setDayValue(dayPoint(tracker, date, value), value == null) } }
     return { tracker, given ->
-        val value = withIllnessName(tracker, given, current[tracker.id], dayBefore.firstOrNull { it.trackerId == tracker.id })
-        io { stores.points.setDayValue(dayPoint(tracker, date, value), value == null) }
+        val before = { t: Tracker -> dayBefore.firstOrNull { it.trackerId == t.id } }
+        save(tracker, withIllnessName(tracker, given, current[tracker.id], before(tracker)))
+        val kind = fields.firstOrNull { it.role == TrackerRole.ILLNESS_KIND }
+        if (kind != null && tracker.role == TrackerRole.WELLBEING) {
+            kindAfter(given, current[kind.id], before(tracker), before(kind))?.let { save(kind, it.value) }
+        }
+    }
+}
+
+/** What the illness's kind becomes: [value], null to clear it. */
+internal data class KindChange(
+    val value: FieldValue?,
+)
+
+/**
+ * The illness's kind after "Gesundheit" was set to [state]: cleared on fit (or no state), taken over
+ * from the day before while still ill and none is set yet; null when it stays as it is.
+ */
+internal fun kindAfter(
+    state: FieldValue?,
+    kind: DataPoint?,
+    stateBefore: DataPoint?,
+    kindBefore: DataPoint?,
+): KindChange? {
+    val option = (state as? FieldValue.Choice)?.option ?: (state as? FieldValue.Named)?.option
+    return when {
+        option == null || option == WELLBEING_FIT -> KindChange(null).takeIf { kind != null }
+        kind?.subType != null -> null
+        else ->
+            kindBefore
+                ?.subType
+                ?.takeIf { stateBefore?.subType != null && stateBefore.subType != WELLBEING_FIT }
+                ?.let { KindChange(FieldValue.Choice(it)) }
     }
 }
 

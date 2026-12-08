@@ -62,6 +62,9 @@ enum class TrackerRole {
 
     /** "Gesundheit": how one is when ill, a [TrackerType.CHOICE] whose options start as [WELLBEING_STATES]. */
     WELLBEING,
+
+    /** The kind of illness while "Gesundheit" isn't fit, a [TrackerType.CHOICE] starting as [ILLNESS_KINDS]. */
+    ILLNESS_KIND,
 }
 
 /** The roles of the sleep fields, in the order they are shown. */
@@ -85,6 +88,12 @@ val WELLBEING_STATES = listOf("fine", "coming_on", "weak", "knocked_out", "recov
 
 /** "Fit" in [WELLBEING_STATES]: not ill, so no illness to name. */
 const val WELLBEING_FIT = "fine"
+
+/** The kinds of illness "Art" starts with, as stored: infection, injury, pain, other. */
+val ILLNESS_KINDS = listOf("infection", "injury", "pain", "other")
+
+/** The roles of the "Gesundheit" tile, in the order they are shown. */
+val HEALTH_ROLES = listOf(TrackerRole.WELLBEING, TrackerRole.ILLNESS_KIND)
 
 /** How a 1-to-5 rating looks on the day page. */
 enum class RatingStyle {

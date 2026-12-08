@@ -72,6 +72,13 @@
         <item>🛌 Knocked out</item>
         <item>🌱 Getting better</item>
     </string-array>
+    <string name="diary_illness_kind">Kind</string>
+    <string-array name="diary_illness_kinds">
+        <item>🦠 Infection</item>
+        <item>🦴 Injury</item>
+        <item>🤕 Pain</item>
+        <item>📝 Other</item>
+    </string-array>
     <string name="diary_illness_name">What is it?</string>
     <string name="diary_illness_name_hint">e.g. a cold</string>
     <string name="diary_field_up">Move up</string>

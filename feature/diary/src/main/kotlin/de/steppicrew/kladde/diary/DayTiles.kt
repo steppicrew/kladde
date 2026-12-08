@@ -27,6 +27,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.steppicrew.kladde.model.DataPoint
+import de.steppicrew.kladde.model.HEALTH_ROLES
 import de.steppicrew.kladde.model.RatingStyle
 import de.steppicrew.kladde.model.SLEEP_ROLES
 import de.steppicrew.kladde.model.Tracker
@@ -40,6 +41,7 @@ internal object Open {
     const val TEXT = "text"
     const val WEATHER = "weather"
     const val SLEEP = "sleep"
+    const val HEALTH = "health"
 }
 
 /**
@@ -60,14 +62,18 @@ internal fun tileGroups(fields: List<Tracker>): List<TileGroup> {
             when (field.role) {
                 in WEATHER_ROLES -> Open.WEATHER
                 in SLEEP_ROLES -> Open.SLEEP
+                in HEALTH_ROLES -> Open.HEALTH
                 else -> field.id
             }
         groups.getOrPut(key) { mutableListOf() } += field
     }
-    return groups.map { (key, members) -> TileGroup(key, members.sortedBy { GROUPED_ROLES.indexOf(it.role) }) }
+    return groups
+        .map { (key, members) -> TileGroup(key, members.sortedBy { GROUPED_ROLES.indexOf(it.role) }) }
+        // The illness's kind is only asked with "Gesundheit".
+        .filter { it.key != Open.HEALTH || it.fields.first().role == TrackerRole.WELLBEING }
 }
 
-private val GROUPED_ROLES = WEATHER_ROLES + SLEEP_ROLES
+private val GROUPED_ROLES = WEATHER_ROLES + SLEEP_ROLES + HEALTH_ROLES
 
 /**
  * The top of the day: how it was as a large face on a card tinted by the mood, and the day's text
@@ -311,7 +317,8 @@ internal fun TilePanel(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            for (tracker in group.fields) {
+            if (group.key == Open.HEALTH) HealthPanel(group.fields, values, dayKey, onChange, onClose)
+            for (tracker in group.fields.takeUnless { group.key == Open.HEALTH }.orEmpty()) {
                 val point = values[tracker.id]
                 Text(isolated(tracker.name), style = MaterialTheme.typography.titleSmall)
                 FieldInput(tracker, point, dayKey, closeOnPick = single, onClose = onClose) { onChange(tracker, it) }
@@ -324,7 +331,7 @@ internal fun TilePanel(
                     }) { Text(stringResource(R.string.diary_clear)) }
                 }
             }
-            // "Gesundheit" stays open for the illness's name.
+            // "Gesundheit" stays open for the illness's kind and name.
             if (!single || group.fields.first().let { it.type !in PICKED || it.role == TrackerRole.WELLBEING }) {
                 TextButton(onClick = onClose, Modifier.align(Alignment.End)) { Text(stringResource(R.string.diary_done)) }
             }

@@ -72,6 +72,13 @@
         <item>🛌 완전히 뻗음</item>
         <item>🌱 나아지는 중</item>
     </string-array>
+    <string name="diary_illness_kind">종류</string>
+    <string-array name="diary_illness_kinds">
+        <item>🦠 감염</item>
+        <item>🦴 부상</item>
+        <item>🤕 통증</item>
+        <item>📝 기타</item>
+    </string-array>
     <string name="diary_illness_name">어디가 아픈가요?</string>
     <string name="diary_illness_name_hint">예: 감기</string>
     <string name="diary_field_up">위로 이동</string>

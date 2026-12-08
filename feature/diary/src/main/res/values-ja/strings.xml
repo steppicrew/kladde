@@ -72,6 +72,13 @@
         <item>🛌 ダウン</item>
         <item>🌱 回復中</item>
     </string-array>
+    <string name="diary_illness_kind">種類</string>
+    <string-array name="diary_illness_kinds">
+        <item>🦠 感染症</item>
+        <item>🦴 けが</item>
+        <item>🤕 痛み</item>
+        <item>📝 その他</item>
+    </string-array>
     <string name="diary_illness_name">何の不調？</string>
     <string name="diary_illness_name_hint">例：風邪</string>
     <string name="diary_field_up">上へ移動</string>

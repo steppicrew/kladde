@@ -72,6 +72,13 @@
         <item>🛌 Tumbang</item>
         <item>🌱 Membaik</item>
     </string-array>
+    <string name="diary_illness_kind">Jenis</string>
+    <string-array name="diary_illness_kinds">
+        <item>🦠 Infeksi</item>
+        <item>🦴 Cedera</item>
+        <item>🤕 Nyeri</item>
+        <item>📝 Lainnya</item>
+    </string-array>
     <string name="diary_illness_name">Sakit apa?</string>
     <string name="diary_illness_name_hint">mis. flu</string>
     <string name="diary_field_up">Pindahkan ke atas</string>

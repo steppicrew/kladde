@@ -72,6 +72,13 @@
         <item>🛌 Nocauteado</item>
         <item>🌱 Melhorando</item>
     </string-array>
+    <string name="diary_illness_kind">Tipo</string>
+    <string-array name="diary_illness_kinds">
+        <item>🦠 Infecção</item>
+        <item>🦴 Lesão</item>
+        <item>🤕 Dor</item>
+        <item>📝 Outro</item>
+    </string-array>
     <string name="diary_illness_name">O que você tem?</string>
     <string name="diary_illness_name_hint">ex.: resfriado</string>
     <string name="diary_field_up">Mover para cima</string>

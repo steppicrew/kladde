@@ -72,6 +72,13 @@
         <item>🛌 K.O.</item>
         <item>🌱 Va meglio</item>
     </string-array>
+    <string name="diary_illness_kind">Tipo</string>
+    <string-array name="diary_illness_kinds">
+        <item>🦠 Infezione</item>
+        <item>🦴 Infortunio</item>
+        <item>🤕 Dolore</item>
+        <item>📝 Altro</item>
+    </string-array>
     <string name="diary_illness_name">Che cos’hai?</string>
     <string name="diary_illness_name_hint">es. raffreddore</string>
     <string name="diary_field_up">Sposta su</string>

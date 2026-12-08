@@ -72,6 +72,13 @@
         <item>🛌 पस्त</item>
         <item>🌱 बेहतर हो रहा</item>
     </string-array>
+    <string name="diary_illness_kind">प्रकार</string>
+    <string-array name="diary_illness_kinds">
+        <item>🦠 संक्रमण</item>
+        <item>🦴 चोट</item>
+        <item>🤕 दर्द</item>
+        <item>📝 अन्य</item>
+    </string-array>
     <string name="diary_illness_name">क्या हुआ है?</string>
     <string name="diary_illness_name_hint">जैसे सर्दी-ज़ुकाम</string>
     <string name="diary_field_up">ऊपर ले जाएँ</string>

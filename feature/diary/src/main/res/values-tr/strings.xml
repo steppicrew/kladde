@@ -72,6 +72,13 @@
         <item>🛌 Nakavt</item>
         <item>🌱 İyileşiyor</item>
     </string-array>
+    <string name="diary_illness_kind">Tür</string>
+    <string-array name="diary_illness_kinds">
+        <item>🦠 Enfeksiyon</item>
+        <item>🦴 Yaralanma</item>
+        <item>🤕 Ağrı</item>
+        <item>📝 Diğer</item>
+    </string-array>
     <string name="diary_illness_name">Neyin var?</string>
     <string name="diary_illness_name_hint">ör. soğuk algınlığı</string>
     <string name="diary_field_up">Yukarı taşı</string>

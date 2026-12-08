@@ -72,6 +72,13 @@
         <item>🛌 Rozłożony</item>
         <item>🌱 Lepiej</item>
     </string-array>
+    <string name="diary_illness_kind">Rodzaj</string>
+    <string-array name="diary_illness_kinds">
+        <item>🦠 Infekcja</item>
+        <item>🦴 Uraz</item>
+        <item>🤕 Ból</item>
+        <item>📝 Inne</item>
+    </string-array>
     <string name="diary_illness_name">Co ci jest?</string>
     <string name="diary_illness_name_hint">np. przeziębienie</string>
     <string name="diary_field_up">Przenieś w górę</string>

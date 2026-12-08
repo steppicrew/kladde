@@ -123,7 +123,7 @@ private fun DayContent(
     val byTracker = values.associateBy { it.trackerId }
     val fields = loaded.orEmpty()
     val sleep = SleepImport(stores.sleep, stores.points, date, fields)
-    val set = rememberDayValueSetter(stores, date, byTracker) { io(it) }
+    val set = rememberDayValueSetter(stores, date, byTracker, fields) { io(it) }
     // One thing open at a time; opening another, or tapping beside it, closes it.
     var open by rememberSaveable(date) { mutableStateOf<String?>(null) }
     val focus = LocalFocusManager.current

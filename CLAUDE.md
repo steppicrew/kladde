@@ -322,7 +322,10 @@ Locked vault + notification actions:
    🤒 Krank, 🛌 K.O., 🌱 Wird besser, from `diary_wellbeing_states`; the user can rename or add options).
    While it isn't Fit, "Was hast du?" asks for the illness's name, kept as the day value's note: a pick
    keeps the day's name or takes over the day before's if that wasn't Fit; Fit drops it
-   (`withIllnessName`, `HealthInput.kt`). The tile then shows emoji + name ("🤒 Erkältung"). All data stays one kind (trackers + data points with day and zone), so drinks from
+   (`withIllnessName`, `HealthInput.kt`). The tile then shows emoji + name ("🤒 Erkältung").
+   The illness's kind ("Art": 🦠 Infekt, 🦴 Verletzung, 🤕 Schmerzen, 📝 Sonstiges) is a choice field of
+   its own (`TrackerRole.ILLNESS_KIND`, codes `ILLNESS_KINDS`) in the Gesundheit tile (`Open.HEALTH`,
+   `HealthPanel`), asked only while not Fit, taken over from the day before and cleared by Fit (`kindAfter`). All data stays one kind (trackers + data points with day and zone), so drinks from
    Beer Counter and day fields can be correlated later ("bad sleep on days after beer").
    Ratings have a look per field (`RatingStyle`: numbers, weather, faces; DB 19), the values stay
    1–5. A strip of the last 28 days shows ✓ completed / ● started / ○ nothing. "Tag abschließen"

@@ -72,6 +72,13 @@
         <item>🛌 病倒了</item>
         <item>🌱 在好转</item>
     </string-array>
+    <string name="diary_illness_kind">类型</string>
+    <string-array name="diary_illness_kinds">
+        <item>🦠 感染</item>
+        <item>🦴 受伤</item>
+        <item>🤕 疼痛</item>
+        <item>📝 其他</item>
+    </string-array>
     <string name="diary_illness_name">得了什么？</string>
     <string name="diary_illness_name_hint">例如：感冒</string>
     <string name="diary_field_up">上移</string>

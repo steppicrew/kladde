@@ -149,6 +149,7 @@ private fun groupTitle(key: String) =
     when (key) {
         Open.WEATHER -> R.string.diary_weather_sky
         Open.SLEEP -> R.string.diary_sleep
+        Open.HEALTH -> R.string.diary_wellbeing
         else -> null
     }
 

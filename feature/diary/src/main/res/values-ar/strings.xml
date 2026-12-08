@@ -72,6 +72,13 @@
         <item>🛌 منهك تمامًا</item>
         <item>🌱 أتحسن</item>
     </string-array>
+    <string name="diary_illness_kind">النوع</string>
+    <string-array name="diary_illness_kinds">
+        <item>🦠 عدوى</item>
+        <item>🦴 إصابة</item>
+        <item>🤕 ألم</item>
+        <item>📝 أخرى</item>
+    </string-array>
     <string name="diary_illness_name">ما الذي تعاني منه؟</string>
     <string name="diary_illness_name_hint">مثلًا: زكام</string>
     <string name="diary_field_up">نقل لأعلى</string>

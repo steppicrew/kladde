@@ -72,6 +72,13 @@
         <item>🛌 Без сил</item>
         <item>🌱 Иду на поправку</item>
     </string-array>
+    <string name="diary_illness_kind">Вид</string>
+    <string-array name="diary_illness_kinds">
+        <item>🦠 Инфекция</item>
+        <item>🦴 Травма</item>
+        <item>🤕 Боль</item>
+        <item>📝 Другое</item>
+    </string-array>
     <string name="diary_illness_name">Что у вас?</string>
     <string name="diary_illness_name_hint">например, простуда</string>
     <string name="diary_field_up">Переместить вверх</string>
