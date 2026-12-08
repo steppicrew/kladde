@@ -9,7 +9,8 @@ anywhere, nothing that reads as medical advice.
 
 1. **Learning**: patterns between fields, found on the device (below).
 2. **Self-experiments**: try a change for a while, and see what it did (below).
-3. **Photos per day ("highlights")**, and a video or animation made from them (below).
+3. **Photos per day ("highlights")**, and a video or animation made from them, with places, so it also
+   works as a travel diary (below).
 
 Also wanted: ratings with the user's own emojis and any number of steps (below). Already on the list
 in CLAUDE.md: the home-screen widget, full-text search, the month view.
@@ -82,6 +83,26 @@ timed entries such as beers are counted per day).
 **Video / animation:** a month or year as a slideshow: photo, date, the day's mood emoji, maybe a
 field or two. Rendered on the device (Media3 Transformer, Apache 2.0, no network), saved through SAF
 like an export, only when asked. Plain photos leave the encryption then: say so when saving.
+
+**Places, as a travel diary (owner, 2026-12-08):** a photo (or the day itself) can carry where it was,
+so a trip reads as a travel diary: the days of a vacation with their photos and places.
+
+- Where the place comes from:
+  - **the photo's own location** (EXIF GPS). The system photo picker strips it by default; reading it
+    needs `ACCESS_MEDIA_LOCATION` and the original file (`MediaStore.setRequireOriginal`), asked only
+    when the user turns places on.
+  - **"here"**: the phone's location when the photo is added (location permission, opt-in, foreground only).
+  - **typed by hand**: a place name, always possible, no permission.
+- A place is coordinates plus a name. Kladde has no `INTERNET` permission, so no online maps and no
+  Android `Geocoder` (it asks a server). Names offline from a bundled list of towns (e.g. GeoNames
+  `cities15000`, CC BY 4.0, a few MB), or the name the user types.
+- A map without internet: hand coordinates to a map app the user has (`geo:` intent, on tap only), or
+  later an offline map. Kladde itself never loads tiles.
+- Location is very sensitive: stored encrypted like everything else, stripped from the video and from
+  exported photos unless the user keeps it, its own line in the privacy policy, and the Play Console
+  data declarations to check.
+- Ties in with vacations: a vacation pause (or a `RANGE` "Urlaub") can collect its days, photos and
+  places into one trip view, and the video can be made from a trip.
 
 ## Ratings with own emojis and any number of steps (owner, 2026-12-08)
 
