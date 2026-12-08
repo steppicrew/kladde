@@ -57,8 +57,8 @@ android {
         applicationId = "de.steppicrew.kladde"
         minSdk = 26
         targetSdk = 37
-        versionCode = 5
-        versionName = "1.0.3"
+        versionCode = 6
+        versionName = "1.0.4"
         // The languages Kladde is translated into (res/xml/locales_config.xml lists the same).
         // Without this the APK also carries some eighty AndroidX translations it never shows.
         androidResources.localeFilters +=

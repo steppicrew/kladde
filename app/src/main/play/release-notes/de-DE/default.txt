@@ -1,3 +1,2 @@
-• Neu: Kladde öffnet mit deinem Tag: Routinen, Stimmung, Felder und Text auf einer Seite
-• Routinen direkt dort abhaken; überfällige fallen auf
-• Felder als Kacheln in deiner eigenen Reihenfolge, und ein neuer Typ „Anzahl“ mit − und +
+• Neuer Feldtyp „Auswahl“ mit eigenen Optionen, und das fertige Feld „Gesundheit“: von 💪 Fit bis 🛌 K.O., mit Art und Name einer Krankheit
+• Kommentare zu Routinen, z. B. warum eine ausgelassen wurde

@@ -1,3 +1,2 @@
-• Baru: Kladde terbuka di hari Anda: rutinitas, suasana hati, kolom, dan teks dalam satu halaman
-• Centang rutinitas langsung di sana; yang terlambat menonjol
-• Kolom sebagai ubin dalam urutan Anda sendiri, dan tipe baru “Jumlah” dengan − dan +
+• Tipe kolom baru “Pilihan” dengan opsi Anda sendiri, dan kolom siap pakai “Kesehatan”: dari 💪 bugar hingga 🛌 tumbang, dengan jenis dan nama penyakit
+• Komentar pada rutinitas, mis. mengapa satu dilewati

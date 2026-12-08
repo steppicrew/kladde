@@ -1,3 +1,2 @@
-• Novo: o Kladde abre no seu dia: rotinas, humor, campos e texto em uma página
-• Marque as rotinas ali mesmo; as atrasadas se destacam
-• Campos como blocos na sua própria ordem e um novo tipo “Contagem” com − e +
+• Novo tipo de campo “Escolha” com suas próprias opções, e o campo “Saúde”: de 💪 em forma a 🛌 nocauteado, com o tipo e o nome de uma doença
+• Comentários nas rotinas, ex.: por que uma foi pulada

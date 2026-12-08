@@ -1,3 +1,2 @@
-• Novedad: Kladde se abre con tu día: rutinas, ánimo, campos y texto en una página
-• Marca las rutinas ahí mismo; las atrasadas destacan
-• Campos como mosaicos en tu propio orden y un nuevo tipo «Cantidad» con − y +
+• Nuevo tipo de campo «Selección» con tus propias opciones, y el campo «Salud»: de 💪 en forma a 🛌 K.O., con el tipo y el nombre de una enfermedad
+• Comentarios en las rutinas, p. ej. por qué se omitió una

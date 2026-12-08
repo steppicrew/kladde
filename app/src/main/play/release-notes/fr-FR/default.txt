@@ -1,3 +1,2 @@
-• Nouveau : Kladde s’ouvre sur votre journée : routines, humeur, champs et texte sur une seule page
-• Cochez les routines directement ; celles en retard ressortent
-• Champs en tuiles dans l’ordre de votre choix, et un nouveau type « Nombre » avec − et +
+• Nouveau type de champ « Choix » avec vos propres options, et le champ « Santé » : de 💪 en forme à 🛌 K.-O., avec le type et le nom d’une maladie
+• Commentaires sur les routines, p. ex. pourquoi l’une a été sautée

@@ -1,3 +1,2 @@
-• Yeni: Kladde gününüzle açılır: rutinler, ruh hali, alanlar ve metin tek sayfada
-• Rutinleri orada işaretleyin; gecikenler öne çıkar
-• Kendi sıranızda kutucuk olarak alanlar ve − ile + içeren yeni “Adet” türü
+• Kendi seçeneklerinle yeni “Seçim” alan türü ve hazır “Sağlık” alanı: 💪 formdadan 🛌 nakavta, hastalığın türü ve adıyla
+• Rutinlere yorumlar, ör. birinin neden atlandığı

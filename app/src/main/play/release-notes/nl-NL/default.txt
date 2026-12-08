@@ -1,3 +1,2 @@
-• Nieuw: Kladde opent op je dag: routines, stemming, velden en tekst op één pagina
-• Vink routines daar meteen af; achterstallige vallen op
-• Velden als tegels in je eigen volgorde, en een nieuw type ‘Aantal’ met − en +
+• Nieuw veldtype ‘Keuze’ met eigen opties, en het kant-en-klare veld ‘Gezondheid’: van 💪 fit tot 🛌 knock-out, met soort en naam van een ziekte
+• Opmerkingen bij routines, bijv. waarom er een is overgeslagen

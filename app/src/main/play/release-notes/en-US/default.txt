@@ -1,3 +1,2 @@
-• New: Kladde opens on your day: routines, mood, fields and text on one page
-• Tick off routines right there; overdue ones stand out
-• Fields as tiles in your own order, and a new type “Count” with − and +
+• New field type “Choice” with your own options, and the ready-made field “Health”: from 💪 fit to 🛌 knocked out, with the kind and name of an illness
+• Comments on routines, e.g. why one was skipped

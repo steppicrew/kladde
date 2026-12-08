@@ -1,3 +1,2 @@
-• Nowość: Kladde otwiera się na Twoim dniu: rutyny, nastrój, pola i tekst na jednej stronie
-• Odhaczaj rutyny od razu tam; zaległe się wyróżniają
-• Pola jako kafelki we własnej kolejności i nowy typ „Liczba” z − i +
+• Nowy typ pola „Wybór” z własnymi opcjami oraz gotowe pole „Zdrowie”: od 💪 w formie do 🛌 rozłożony, z rodzajem i nazwą choroby
+• Komentarze do rutyn, np. dlaczego jakąś pominięto
