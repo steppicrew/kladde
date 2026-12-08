@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # Kladde — private diary and data tracker
 
-Repo: `steppicrew/android-kladde` (**public**, no licence yet). Package / namespace:
+Repo: `steppicrew/kladde` (**public**, no licence yet). Package / namespace:
 `de.steppicrew.kladde`; debug builds install side by side as `de.steppicrew.kladde.debug`.
 Commits are authored as `steppicrew <kladde@steppicrew.de>` (set in the repo's git config).
 
@@ -535,7 +535,7 @@ role trackers matched by role. **A new table or column must go into export and i
 - Health Connect access is opt-in, per data type, and revocable.
 - Aim for an F-Droid-compatible build flavor (no proprietary dependencies).
 
-Privacy policy (linked from Play): https://steppicrew.github.io/android-kladde/
+Privacy policy (linked from Play): https://steppicrew.github.io/kladde/
 - Its only source is `app/src/main/res/values*/privacy.xml` (English default, German).
   `scripts/privacy-page.py` builds one page per language (`index.html`, `index.de.html`)
   with links to every language at the top and a hint offering the browser's language.

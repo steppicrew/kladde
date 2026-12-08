@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "app/src/main/res"
-SOURCE = "https://github.com/steppicrew/android-kladde"
+SOURCE = "https://github.com/steppicrew/kladde"
 APP_NAME = "Kladde"
 
 # Android resource folder suffix → (BCP 47 tag, the language's own name, the hint that offers

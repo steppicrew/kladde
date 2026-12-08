@@ -38,13 +38,13 @@
     <string name="vault_finished">Klaar</string>
     <string name="tab_day">Dag</string>
     <string name="shortcut_day">Dag vastleggen</string>
-    <string name="health_policy_link">Het volledige privacybeleid: steppicrew.github.io/android-kladde</string>
+    <string name="health_policy_link">Het volledige privacybeleid: steppicrew.github.io/kladde</string>
     <string name="health_close">Sluiten</string>
     <string name="export_menu">Gegevens exporteren</string>
     <string name="export_title">Gegevens exporteren</string>
     <string name="export_text">Alles uit Kladde als één JSON-bestand: items, dagboek, dagwaarden, routines en hun geschiedenis. Elke teksteditor kan het lezen, en Kladde kan het weer importeren, op deze telefoon of een nieuwe.</string>
     <string name="export_encrypt">Beveiligen met een wachtwoord</string>
-    <string name="export_encrypt_hint">Zonder dit wachtwoord kan niemand het bestand openen, ook de ontwikkelaar niet. Kladde bewaart het niet. Op een computer opent scripts/decrypt-export.py van github.com/steppicrew/android-kladde het bestand.</string>
+    <string name="export_encrypt_hint">Zonder dit wachtwoord kan niemand het bestand openen, ook de ontwikkelaar niet. Kladde bewaart het niet. Op een computer opent scripts/decrypt-export.py van github.com/steppicrew/kladde het bestand.</string>
     <string name="export_plain_warning">Het bestand wordt niet versleuteld: wie het krijgt, kan alles erin lezen, ook gezondheidsgegevens. Sla het alleen op waar je het vertrouwt.</string>
     <string name="export_save">Opslaan als …</string>
     <string name="export_saved">Export opgeslagen.</string>

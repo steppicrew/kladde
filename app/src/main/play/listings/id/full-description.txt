@@ -38,4 +38,4 @@ Pribadi
 • Ekspor semuanya sebagai satu file JSON, dilindungi kata sandi jika mau, dan impor kembali
 • Basis datanya terenkripsi dan hanya terbuka dengan kunci dari perangkat keras aman ponsel, frasa sandi, atau kunci pemulihan Anda
 • Tanpa iklan, analitik, laporan error, akun, atau cadangan cloud
-• Kebijakan privasi: https://steppicrew.github.io/android-kladde/
+• Kebijakan privasi: https://steppicrew.github.io/kladde/

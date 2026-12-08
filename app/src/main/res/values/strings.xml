@@ -39,13 +39,13 @@
     <string name="vault_finished">Done</string>
     <string name="tab_day">Day</string>
     <string name="shortcut_day">Log the day</string>
-    <string name="health_policy_link">The full privacy policy: steppicrew.github.io/android-kladde</string>
+    <string name="health_policy_link">The full privacy policy: steppicrew.github.io/kladde</string>
     <string name="health_close">Close</string>
     <string name="export_menu">Export data</string>
     <string name="export_title">Export data</string>
     <string name="export_text">Everything in Kladde as one JSON file: entries, diary, day values, routines and their history. Any text editor can read it, and Kladde can import it again, on this phone or a new one.</string>
     <string name="export_encrypt">Protect with a password</string>
-    <string name="export_encrypt_hint">Without this password nobody can open the file, not even the developer. Kladde doesn\'t keep it. On a computer, scripts/decrypt-export.py from github.com/steppicrew/android-kladde opens the file.</string>
+    <string name="export_encrypt_hint">Without this password nobody can open the file, not even the developer. Kladde doesn\'t keep it. On a computer, scripts/decrypt-export.py from github.com/steppicrew/kladde opens the file.</string>
     <string name="export_plain_warning">The file will not be encrypted: whoever gets it can read everything in it, health data too. Save it only where you trust it.</string>
     <string name="export_save">Save as …</string>
     <string name="export_saved">Export saved.</string>

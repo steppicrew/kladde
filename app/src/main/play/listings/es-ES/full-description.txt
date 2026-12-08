@@ -38,4 +38,4 @@ PRIVADO
 • Exporta todo como un archivo JSON, protegido con contraseña si quieres, e impórtalo de nuevo
 • Su base de datos está cifrada y solo se abre con una clave del hardware seguro de tu teléfono, tu frase de contraseña o tu clave de recuperación
 • Sin anuncios, sin analítica, sin informes de errores, sin cuenta, sin copia en la nube
-• Política de privacidad: https://steppicrew.github.io/android-kladde/
+• Política de privacidad: https://steppicrew.github.io/kladde/

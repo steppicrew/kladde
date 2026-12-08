@@ -10,7 +10,7 @@ reviews it by hand. So: upload the bundle, fill in the form, then send the relea
 Check the console's current wording; Google changes these forms now and then.
 
 Before submitting: the privacy policy with its Health Connect section must be live
-(https://steppicrew.github.io/android-kladde/, published from `main`).
+(https://steppicrew.github.io/kladde/, published from `main`).
 
 ## Data types requested
 
@@ -62,7 +62,7 @@ human reading except with the user's consent, for security, or to comply with la
 
 ## Privacy policy
 
-URL: https://steppicrew.github.io/android-kladde/ (section "Health Connect"; German page
+URL: https://steppicrew.github.io/kladde/ (section "Health Connect"; German page
 `index.de.html`). Shown in the app as the permission rationale when Health Connect links to it.
 
 ## If a demo video is asked for (about 1 minute, emulator, demo data)
