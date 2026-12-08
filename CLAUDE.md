@@ -683,6 +683,13 @@ End-to-end tests against ADX use the sample sender from `../android-apx`
 - When something here is marked **(proposed)** or **(open)** and your change depends on
   it, ask instead of deciding silently.
 - Keep this file up to date when decisions are made.
+## Ideas
+
+Ideas not decided yet live in `docs/ideas.md` (collected 2026-12-08): the owner's priorities (learning,
+self-experiments, photos per day and a video from them), Pro / subscription candidates, flexible
+ratings, charts and PDF, and the Health Connect data worth reading. Move an idea into this file or an
+ADR when it is decided.
+
 ## Release
 
 The way to the first production release is tracked in `docs/release-checklist.md` (agreed
