@@ -57,6 +57,21 @@
     <string name="diary_type_count">Aantal</string>
     <string name="diary_count_less">%1$s: één minder</string>
     <string name="diary_count_more">%1$s: één meer</string>
+    <string name="diary_type_choice">Keuze</string>
+    <string name="diary_options">Opties</string>
+    <string name="diary_option_name">Optie %1$d</string>
+    <string name="diary_option_add">Optie toevoegen</string>
+    <string name="diary_option_remove">Optie verwijderen</string>
+    <string name="diary_wellbeing">Gezondheid</string>
+    <string name="diary_wellbeing_add">‘Gezondheid’ toevoegen</string>
+    <string name="diary_wellbeing_add_hint">Hoe het met je gaat als je ziek wordt, van 💪 fit tot 🛌 knock-out. Je kunt de opties hernoemen, hun emoji wijzigen of eigen opties toevoegen.</string>
+    <string-array name="diary_wellbeing_states">
+        <item>💪 Fit</item>
+        <item>🤧 Grieperig</item>
+        <item>🤒 Ziek</item>
+        <item>🛌 Knock-out</item>
+        <item>🌱 Gaat beter</item>
+    </string-array>
     <string name="diary_field_up">Omhoog</string>
     <string name="diary_field_down">Omlaag</string>
     <string name="diary_weather_add">Het weer van de dag toevoegen</string>

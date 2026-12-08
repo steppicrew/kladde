@@ -22,12 +22,20 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.SnapshotStateList
+import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -50,19 +58,22 @@ internal fun FieldsScreen(
     fields: List<Tracker>,
     /** The sleep section ([SleepSection]). */
     sleep: @Composable () -> Unit,
-    onSave: (Tracker) -> Unit,
+    /** A field saved, with its options if it is a choice. */
+    onSave: (Tracker, List<ChoiceOption>) -> Unit,
     /** The fields' new order on the day page, as tracker ids. */
     onOrder: (List<String>) -> Unit,
     /** Adds the day's weather fields that are missing; null while all of them are on the page. */
     onAddWeather: (() -> Unit)?,
+    /** Adds "Befinden"; null while it is on the page. */
+    onAddWellbeing: (() -> Unit)?,
     onBack: () -> Unit,
 ) {
     // Null: the list; "" a new field; else the id of the field being changed.
     var editing by rememberSaveable { mutableStateOf<String?>(null) }
     val current = editing
     if (current != null) {
-        FieldEditor(fields.firstOrNull { it.id == current }, onSave = {
-            onSave(it)
+        FieldEditor(fields.firstOrNull { it.id == current }, onSave = { tracker, options ->
+            onSave(tracker, options)
             editing = null
         }) { editing = null }
         return
@@ -79,6 +90,10 @@ internal fun FieldsScreen(
         if (onAddWeather != null) {
             TextButton(onClick = onAddWeather) { Text(stringResource(R.string.diary_weather_add)) }
             Text(stringResource(R.string.diary_weather_add_hint), style = MaterialTheme.typography.bodySmall)
+        }
+        if (onAddWellbeing != null) {
+            TextButton(onClick = onAddWellbeing) { Text(stringResource(R.string.diary_wellbeing_add)) }
+            Text(stringResource(R.string.diary_wellbeing_add_hint), style = MaterialTheme.typography.bodySmall)
         }
         HorizontalDivider()
         sleep()
@@ -146,7 +161,7 @@ private fun FieldRow(
 ) {
     Column(modifier.clickable(onClick = onClick).padding(vertical = 12.dp)) {
         Text(field.name, style = MaterialTheme.typography.bodyLarge)
-        Text(listOfNotNull(typeName(field.type), field.unit).joinToString(" · "), style = MaterialTheme.typography.bodySmall)
+        Text(listOfNotNull(typeName(field.type, field.role), field.unit).joinToString(" · "), style = MaterialTheme.typography.bodySmall)
     }
 }
 
@@ -154,13 +169,24 @@ private fun FieldRow(
 @Composable
 private fun FieldEditor(
     field: Tracker?,
-    onSave: (Tracker) -> Unit,
+    onSave: (Tracker, List<ChoiceOption>) -> Unit,
     onCancel: () -> Unit,
 ) {
     var name by rememberSaveable { mutableStateOf(field?.name.orEmpty()) }
     var type by rememberSaveable { mutableStateOf(field?.type ?: TrackerType.SCALE) }
     var unit by rememberSaveable { mutableStateOf(field?.unit.orEmpty()) }
     var style by rememberSaveable { mutableStateOf(field?.ratingStyle ?: RatingStyle.WEATHER) }
+    val names = LocalOptionNames.current
+    val options =
+        rememberSaveable(saver = OPTIONS_SAVER) {
+            field
+                ?.subTypes
+                .orEmpty()
+                .map { ChoiceOption(it, names[field?.id.orEmpty() to it] ?: it) }
+                .toMutableStateList()
+        }
+    // The sky's options are fixed codes, shown as weather symbols.
+    val ownOptions = type == TrackerType.CHOICE && field?.role != TrackerRole.WEATHER_SKY
     BackHandler(onBack = onCancel)
     Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
@@ -186,29 +212,90 @@ private fun FieldEditor(
                 unit = it
             }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.diary_field_unit)) }, singleLine = true)
         }
+        if (ownOptions) OptionsEditor(options)
+        val named = options.filter { it.name.isNotBlank() }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Button(onClick = {
-                val base = field ?: Tracker(Ids.newId(), name, type, null, Instant.now(), onDayPage = true)
-                val rating = type == TrackerType.SCALE
-                onSave(
-                    base.copy(
-                        name = name.trim(),
-                        unit = unit.trim().takeIf { it.isNotEmpty() && type in WITH_UNIT },
-                        type = type,
-                        scaleMin = RATING_MIN.takeIf { rating },
-                        scaleMax = RATING_MAX.takeIf { rating },
-                        ratingStyle = style,
-                    ),
-                )
-            }, enabled = name.isNotBlank()) { Text(stringResource(R.string.diary_save)) }
+            Button(
+                onClick = { onSave(edited(field, Draft(name, type, unit, style), named.takeIf { ownOptions }), named) },
+                enabled = name.isNotBlank() && (!ownOptions || named.isNotEmpty()),
+            ) { Text(stringResource(R.string.diary_save)) }
             OutlinedButton(onClick = onCancel) { Text(stringResource(R.string.diary_cancel)) }
         }
         if (field != null) {
-            TextButton(onClick = { onSave(field.copy(onDayPage = false)) }) { Text(stringResource(R.string.diary_field_remove)) }
+            TextButton(
+                onClick = { onSave(field.copy(onDayPage = false), emptyList()) },
+            ) { Text(stringResource(R.string.diary_field_remove)) }
             Text(stringResource(R.string.diary_field_remove_hint), style = MaterialTheme.typography.bodySmall)
         }
     }
 }
+
+/** What the form holds besides a choice field's options. */
+private class Draft(
+    val name: String,
+    val type: TrackerType,
+    val unit: String,
+    val style: RatingStyle,
+)
+
+/** [field] (or a new one) as the form says; [options] the choice field's own, null to keep its sub types. */
+private fun edited(
+    field: Tracker?,
+    draft: Draft,
+    options: List<ChoiceOption>?,
+): Tracker {
+    val base = field ?: Tracker(Ids.newId(), draft.name, draft.type, null, Instant.now(), onDayPage = true)
+    val rating = draft.type == TrackerType.SCALE
+    return base.copy(
+        name = draft.name.trim(),
+        unit = draft.unit.trim().takeIf { it.isNotEmpty() && draft.type in WITH_UNIT },
+        type = draft.type,
+        scaleMin = RATING_MIN.takeIf { rating },
+        scaleMax = RATING_MAX.takeIf { rating },
+        ratingStyle = draft.style,
+        // A removed option leaves the list but keeps its name, for the days it was picked on.
+        subTypes = options?.map { it.key } ?: base.subTypes,
+    )
+}
+
+/** A choice field's options: each renamed in place, removed, or a new one added at the end. */
+@Composable
+private fun OptionsEditor(options: SnapshotStateList<ChoiceOption>) {
+    // The option just added gets the keyboard.
+    var added by remember { mutableStateOf<String?>(null) }
+    val add = {
+        val option = ChoiceOption(Ids.newId(), "")
+        options += option
+        added = option.key
+    }
+    LaunchedEffect(Unit) { if (options.isEmpty()) add() }
+    Text(stringResource(R.string.diary_options), style = MaterialTheme.typography.titleSmall)
+    options.forEachIndexed { index, option ->
+        key(option.key) {
+            val focus = remember { FocusRequester() }
+            if (option.key == added) LaunchedEffect(Unit) { focus.requestFocus() }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                OutlinedTextField(
+                    option.name,
+                    { options[index] = option.copy(name = it) },
+                    Modifier.weight(1f).focusRequester(focus),
+                    label = { Text(stringResource(R.string.diary_option_name, index + 1)) },
+                    singleLine = true,
+                )
+                IconButton(onClick = { options.removeAt(index) }) {
+                    Icon(painterResource(R.drawable.ic_kladde_option_remove), stringResource(R.string.diary_option_remove))
+                }
+            }
+        }
+    }
+    TextButton(onClick = add) { Text(stringResource(R.string.diary_option_add)) }
+}
+
+private val OPTIONS_SAVER =
+    listSaver<SnapshotStateList<ChoiceOption>, String>(
+        save = { list -> list.flatMap { listOf(it.key, it.name) } },
+        restore = { saved -> saved.chunked(2).map { (key, name) -> ChoiceOption(key, name) }.toMutableStateList() },
+    )
 
 /**
  * A new field's type, any of them; an existing one keeps its type, except that a number and a
@@ -228,7 +315,7 @@ private fun TypeChoice(
             else -> emptyList()
         }
     if (choices.isEmpty()) {
-        Text(typeName(type), style = MaterialTheme.typography.bodyMedium)
+        Text(typeName(type, field?.role), style = MaterialTheme.typography.bodyMedium)
         return
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -240,13 +327,16 @@ private fun TypeChoice(
 internal val WITH_UNIT = listOf(TrackerType.NUMBER, TrackerType.COUNTER)
 
 @Composable
-private fun typeName(type: TrackerType): String =
+private fun typeName(
+    type: TrackerType,
+    role: TrackerRole? = null,
+): String =
     stringResource(
         when (type) {
             TrackerType.SCALE -> R.string.diary_type_rating
             TrackerType.BOOLEAN -> R.string.diary_type_yes_no
             TrackerType.SHORT_TEXT -> R.string.diary_type_text
-            TrackerType.CHOICE -> R.string.diary_type_sky
+            TrackerType.CHOICE -> if (role == TrackerRole.WEATHER_SKY) R.string.diary_type_sky else R.string.diary_type_choice
             TrackerType.COUNTER -> R.string.diary_type_count
             else -> R.string.diary_type_number
         },

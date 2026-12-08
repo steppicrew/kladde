@@ -57,6 +57,21 @@
     <string name="diary_type_count">عدد</string>
     <string name="diary_count_less">%1$s: واحد أقل</string>
     <string name="diary_count_more">%1$s: واحد أكثر</string>
+    <string name="diary_type_choice">اختيار</string>
+    <string name="diary_options">الخيارات</string>
+    <string name="diary_option_name">الخيار %1$d</string>
+    <string name="diary_option_add">إضافة خيار</string>
+    <string name="diary_option_remove">إزالة الخيار</string>
+    <string name="diary_wellbeing">الصحة</string>
+    <string name="diary_wellbeing_add">إضافة «الصحة»</string>
+    <string name="diary_wellbeing_add_hint">حالتك عندما تمرض، من 💪 بصحة جيدة إلى 🛌 منهك تمامًا. يمكنك إعادة تسمية الخيارات أو تغيير رموزها التعبيرية أو إضافة خياراتك.</string>
+    <string-array name="diary_wellbeing_states">
+        <item>💪 بصحة جيدة</item>
+        <item>🤧 متوعك</item>
+        <item>🤒 مريض</item>
+        <item>🛌 منهك تمامًا</item>
+        <item>🌱 أتحسن</item>
+    </string-array>
     <string name="diary_field_up">نقل لأعلى</string>
     <string name="diary_field_down">نقل لأسفل</string>
     <string name="diary_weather_add">إضافة طقس اليوم</string>

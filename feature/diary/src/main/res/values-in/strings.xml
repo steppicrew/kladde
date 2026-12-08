@@ -57,6 +57,21 @@
     <string name="diary_type_count">Jumlah</string>
     <string name="diary_count_less">%1$s: kurangi satu</string>
     <string name="diary_count_more">%1$s: tambah satu</string>
+    <string name="diary_type_choice">Pilihan</string>
+    <string name="diary_options">Opsi</string>
+    <string name="diary_option_name">Opsi %1$d</string>
+    <string name="diary_option_add">Tambah opsi</string>
+    <string name="diary_option_remove">Hapus opsi</string>
+    <string name="diary_wellbeing">Kesehatan</string>
+    <string name="diary_wellbeing_add">Tambahkan “Kesehatan”</string>
+    <string name="diary_wellbeing_add_hint">Kondisi Anda saat sakit, dari 💪 bugar hingga 🛌 tumbang. Anda dapat mengganti nama opsi, mengganti emojinya, atau menambahkan opsi sendiri.</string>
+    <string-array name="diary_wellbeing_states">
+        <item>💪 Bugar</item>
+        <item>🤧 Kurang fit</item>
+        <item>🤒 Sakit</item>
+        <item>🛌 Tumbang</item>
+        <item>🌱 Membaik</item>
+    </string-array>
     <string name="diary_field_up">Pindahkan ke atas</string>
     <string name="diary_field_down">Pindahkan ke bawah</string>
     <string name="diary_weather_add">Tambah cuaca hari ini</string>

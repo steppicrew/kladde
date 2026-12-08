@@ -57,6 +57,21 @@
     <string name="diary_type_count">Adet</string>
     <string name="diary_count_less">%1$s: bir eksik</string>
     <string name="diary_count_more">%1$s: bir fazla</string>
+    <string name="diary_type_choice">Seçim</string>
+    <string name="diary_options">Seçenekler</string>
+    <string name="diary_option_name">Seçenek %1$d</string>
+    <string name="diary_option_add">Seçenek ekle</string>
+    <string name="diary_option_remove">Seçeneği kaldır</string>
+    <string name="diary_wellbeing">Sağlık</string>
+    <string name="diary_wellbeing_add">“Sağlık” ekle</string>
+    <string name="diary_wellbeing_add_hint">Hastalandığında nasıl olduğun: 💪 formdadan 🛌 nakavta. Seçenekleri yeniden adlandırabilir, emojilerini değiştirebilir veya kendi seçeneklerini ekleyebilirsin.</string>
+    <string-array name="diary_wellbeing_states">
+        <item>💪 Formda</item>
+        <item>🤧 Halsiz</item>
+        <item>🤒 Hasta</item>
+        <item>🛌 Nakavt</item>
+        <item>🌱 İyileşiyor</item>
+    </string-array>
     <string name="diary_field_up">Yukarı taşı</string>
     <string name="diary_field_down">Aşağı taşı</string>
     <string name="diary_weather_add">Günün havasını ekle</string>

@@ -57,6 +57,21 @@
     <string name="diary_type_count">गिनती</string>
     <string name="diary_count_less">%1$s: एक कम</string>
     <string name="diary_count_more">%1$s: एक और</string>
+    <string name="diary_type_choice">चुनाव</string>
+    <string name="diary_options">विकल्प</string>
+    <string name="diary_option_name">विकल्प %1$d</string>
+    <string name="diary_option_add">विकल्प जोड़ें</string>
+    <string name="diary_option_remove">विकल्प हटाएँ</string>
+    <string name="diary_wellbeing">स्वास्थ्य</string>
+    <string name="diary_wellbeing_add">“स्वास्थ्य” जोड़ें</string>
+    <string name="diary_wellbeing_add_hint">बीमार होने पर आप कैसे हैं: 💪 फ़िट से 🛌 पस्त तक। आप विकल्पों का नाम और इमोजी बदल सकते हैं या अपने जोड़ सकते हैं।</string>
+    <string-array name="diary_wellbeing_states">
+        <item>💪 फ़िट</item>
+        <item>🤧 सुस्ती</item>
+        <item>🤒 बीमार</item>
+        <item>🛌 पस्त</item>
+        <item>🌱 बेहतर हो रहा</item>
+    </string-array>
     <string name="diary_field_up">ऊपर ले जाएँ</string>
     <string name="diary_field_down">नीचे ले जाएँ</string>
     <string name="diary_weather_add">दिन का मौसम जोड़ें</string>

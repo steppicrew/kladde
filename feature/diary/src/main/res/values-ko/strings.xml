@@ -57,6 +57,21 @@
     <string name="diary_type_count">횟수</string>
     <string name="diary_count_less">%1$s: 하나 줄이기</string>
     <string name="diary_count_more">%1$s: 하나 늘리기</string>
+    <string name="diary_type_choice">선택</string>
+    <string name="diary_options">선택지</string>
+    <string name="diary_option_name">선택지 %1$d</string>
+    <string name="diary_option_add">선택지 추가</string>
+    <string name="diary_option_remove">선택지 삭제</string>
+    <string name="diary_wellbeing">건강</string>
+    <string name="diary_wellbeing_add">‘건강’ 추가</string>
+    <string name="diary_wellbeing_add_hint">아플 때의 상태: 💪 건강함부터 🛌 완전히 뻗음까지. 선택지의 이름과 이모지를 바꾸거나 직접 추가할 수 있습니다.</string>
+    <string-array name="diary_wellbeing_states">
+        <item>💪 건강함</item>
+        <item>🤧 컨디션 저하</item>
+        <item>🤒 아픔</item>
+        <item>🛌 완전히 뻗음</item>
+        <item>🌱 나아지는 중</item>
+    </string-array>
     <string name="diary_field_up">위로 이동</string>
     <string name="diary_field_down">아래로 이동</string>
     <string name="diary_weather_add">그날 날씨 추가</string>

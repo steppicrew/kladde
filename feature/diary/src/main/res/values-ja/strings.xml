@@ -57,6 +57,21 @@
     <string name="diary_type_count">回数</string>
     <string name="diary_count_less">%1$s: 1つ減らす</string>
     <string name="diary_count_more">%1$s: 1つ増やす</string>
+    <string name="diary_type_choice">選択</string>
+    <string name="diary_options">選択肢</string>
+    <string name="diary_option_name">選択肢 %1$d</string>
+    <string name="diary_option_add">選択肢を追加</string>
+    <string name="diary_option_remove">選択肢を削除</string>
+    <string name="diary_wellbeing">健康</string>
+    <string name="diary_wellbeing_add">「健康」を追加</string>
+    <string name="diary_wellbeing_add_hint">体調を崩したときの状態：💪 元気から 🛌 ダウンまで。選択肢の名前や絵文字を変えたり、追加したりできます。</string>
+    <string-array name="diary_wellbeing_states">
+        <item>💪 元気</item>
+        <item>🤧 不調</item>
+        <item>🤒 病気</item>
+        <item>🛌 ダウン</item>
+        <item>🌱 回復中</item>
+    </string-array>
     <string name="diary_field_up">上へ移動</string>
     <string name="diary_field_down">下へ移動</string>
     <string name="diary_weather_add">その日の天気を追加</string>

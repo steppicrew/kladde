@@ -57,6 +57,21 @@
     <string name="diary_type_count">Количество</string>
     <string name="diary_count_less">%1$s: на один меньше</string>
     <string name="diary_count_more">%1$s: на один больше</string>
+    <string name="diary_type_choice">Выбор</string>
+    <string name="diary_options">Варианты</string>
+    <string name="diary_option_name">Вариант %1$d</string>
+    <string name="diary_option_add">Добавить вариант</string>
+    <string name="diary_option_remove">Удалить вариант</string>
+    <string name="diary_wellbeing">Здоровье</string>
+    <string name="diary_wellbeing_add">Добавить «Здоровье»</string>
+    <string name="diary_wellbeing_add_hint">Как вы себя чувствуете, когда болеете: от 💪 в форме до 🛌 без сил. Варианты можно переименовать, сменить их эмодзи или добавить свои.</string>
+    <string-array name="diary_wellbeing_states">
+        <item>💪 В форме</item>
+        <item>🤧 Недомогание</item>
+        <item>🤒 Болею</item>
+        <item>🛌 Без сил</item>
+        <item>🌱 Иду на поправку</item>
+    </string-array>
     <string name="diary_field_up">Переместить вверх</string>
     <string name="diary_field_down">Переместить вниз</string>
     <string name="diary_weather_add">Добавить погоду дня</string>

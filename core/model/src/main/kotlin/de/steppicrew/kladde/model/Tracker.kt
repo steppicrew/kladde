@@ -59,6 +59,9 @@ enum class TrackerRole {
 
     /** Sleep quality of that night, 1 to 5; from Health Connect, derived from the deep sleep share. */
     SLEEP_QUALITY,
+
+    /** "Gesundheit": how one is when ill, a [TrackerType.CHOICE] whose options start as [WELLBEING_STATES]. */
+    WELLBEING,
 }
 
 /** The roles of the sleep fields, in the order they are shown. */
@@ -73,6 +76,13 @@ val WEATHER_ROLES = listOf(TrackerRole.WEATHER_SKY, TrackerRole.WEATHER_LOW, Tra
  */
 val WEATHER_SKIES = listOf("sunny", "partly_cloudy", "cloudy", "fog", "rain", "snow", "storm")
 
+/**
+ * The options "Gesundheit" starts with, as stored, in the course of an illness: fit, coming down
+ * with something, ill, knocked out, getting better. Fixed codes, so Kladde can tell an ill day (e.g.
+ * to pause routines one day); the user can rename them or add more.
+ */
+val WELLBEING_STATES = listOf("fine", "coming_on", "weak", "knocked_out", "recovering")
+
 /** How a 1-to-5 rating looks on the day page. */
 enum class RatingStyle {
     NUMBERS,
@@ -84,7 +94,8 @@ enum class RatingStyle {
 }
 
 /** What the user can pick for a field of their own on the day page. */
-val DAY_FIELD_TYPES = listOf(TrackerType.SCALE, TrackerType.NUMBER, TrackerType.COUNTER, TrackerType.BOOLEAN, TrackerType.SHORT_TEXT)
+val DAY_FIELD_TYPES =
+    listOf(TrackerType.SCALE, TrackerType.NUMBER, TrackerType.COUNTER, TrackerType.CHOICE, TrackerType.BOOLEAN, TrackerType.SHORT_TEXT)
 
 /** The range of a rating on the day page. */
 const val RATING_MIN = 1L

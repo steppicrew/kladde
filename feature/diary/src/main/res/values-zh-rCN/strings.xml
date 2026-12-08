@@ -57,6 +57,21 @@
     <string name="diary_type_count">计数</string>
     <string name="diary_count_less">%1$s：减一</string>
     <string name="diary_count_more">%1$s：加一</string>
+    <string name="diary_type_choice">选项</string>
+    <string name="diary_options">选项</string>
+    <string name="diary_option_name">选项 %1$d</string>
+    <string name="diary_option_add">添加选项</string>
+    <string name="diary_option_remove">删除选项</string>
+    <string name="diary_wellbeing">健康</string>
+    <string name="diary_wellbeing_add">添加“健康”</string>
+    <string name="diary_wellbeing_add_hint">生病时的状态：从 💪 状态好到 🛌 病倒了。你可以重命名选项、更换表情或添加自己的选项。</string>
+    <string-array name="diary_wellbeing_states">
+        <item>💪 状态好</item>
+        <item>🤧 不太舒服</item>
+        <item>🤒 生病</item>
+        <item>🛌 病倒了</item>
+        <item>🌱 在好转</item>
+    </string-array>
     <string name="diary_field_up">上移</string>
     <string name="diary_field_down">下移</string>
     <string name="diary_weather_add">添加当天天气</string>

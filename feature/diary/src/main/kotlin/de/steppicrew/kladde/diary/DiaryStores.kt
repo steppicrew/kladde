@@ -2,6 +2,7 @@ package de.steppicrew.kladde.diary
 
 import de.steppicrew.kladde.data.DataPointRepository
 import de.steppicrew.kladde.data.DiaryRepository
+import de.steppicrew.kladde.data.SubTypeLabelRepository
 import de.steppicrew.kladde.data.TrackerRepository
 import java.time.LocalDate
 
@@ -10,6 +11,8 @@ class DiaryStores(
     val trackers: TrackerRepository,
     val points: DataPointRepository,
     val diary: DiaryRepository,
+    /** The names of choice fields' options ([LocalOptionNames]). */
+    val labels: SubTypeLabelRepository,
     /** Called after the user completed [LocalDate]'s page: ticks off the routines linked to it. */
     val onCompleted: suspend (LocalDate) -> Unit = {},
     /** Sleep from Health Connect, if the user allows it. */

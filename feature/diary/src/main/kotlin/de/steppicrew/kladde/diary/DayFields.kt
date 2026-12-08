@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -67,7 +68,7 @@ internal fun FieldInput(
     val done = onClose.takeIf { closeOnPick } ?: {}
     when (tracker.type) {
         TrackerType.SCALE -> Rating(tracker.ratingStyle, point?.value?.toInt()) { pick(it?.let { FieldValue.Number(it.toDouble()) }) }
-        TrackerType.CHOICE -> Sky(point?.subType) { pick(it?.let(FieldValue::Choice)) }
+        TrackerType.CHOICE -> Options(tracker, point?.subType) { pick(it?.let(FieldValue::Choice)) }
         TrackerType.BOOLEAN -> YesNo(point?.value?.let { it == 1.0 }) { pick(it?.let { FieldValue.Number(if (it) 1.0 else 0.0) }) }
         TrackerType.SHORT_TEXT ->
             TypedField(
@@ -156,6 +157,38 @@ private fun Sky(
                 onClick = { onChange(if (code == sky) null else sky) },
                 label = { Text(SKY_SYMBOLS[i], style = MaterialTheme.typography.headlineSmall) },
                 modifier = Modifier.semantics { contentDescription = names[i] },
+            )
+        }
+    }
+}
+
+/**
+ * A choice field's options as chips, by their names; the chosen one tapped again clears it. The
+ * sky's are weather symbols.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Options(
+    tracker: Tracker,
+    key: String?,
+    onChange: (String?) -> Unit,
+) {
+    if (tracker.role == TrackerRole.WEATHER_SKY) {
+        Sky(key, onChange)
+        return
+    }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (option in tracker.subTypes) {
+            FilterChip(
+                key == option,
+                onClick = { onChange(option.takeUnless { it == key }) },
+                label = { Text(optionName(tracker, option)) },
+                // The panel has the chip's usual selected colour: stand out from it.
+                colors =
+                    FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = MaterialTheme.colorScheme.primary,
+                        selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                    ),
             )
         }
     }

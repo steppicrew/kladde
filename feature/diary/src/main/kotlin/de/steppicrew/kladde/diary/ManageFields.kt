@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.steppicrew.kladde.data.TrackerRepository
@@ -14,6 +15,7 @@ import de.steppicrew.kladde.model.TrackerRole
 import de.steppicrew.kladde.model.TrackerType
 import de.steppicrew.kladde.model.WEATHER_ROLES
 import de.steppicrew.kladde.model.WEATHER_SKIES
+import de.steppicrew.kladde.model.WELLBEING_STATES
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.time.Instant
@@ -28,23 +30,58 @@ fun ManageFields(
     val io = { block: () -> Unit -> scope.launch(Dispatchers.IO) { block() } }
     val fields by stores.trackers.observeDayFields().collectAsStateWithLifecycle(emptyList())
     val weatherNames = WEATHER_ROLES.associateWith { stringResource(weatherName(it)) }
-    FieldsScreen(
-        fields,
-        sleep = {
-            SleepSection(
-                stores.sleep,
-                stores.trackers,
-                onPage = fields.map { it.role }.containsAll(SLEEP_ROLES),
-            ) { block -> scope.launch { block() } }
-        },
-        onSave = { tracker -> io { stores.trackers.save(tracker) } },
-        onOrder = { ids -> io { stores.trackers.orderDayFields(ids) } },
-        onAddWeather =
-            {
-                io { stores.trackers.addWeather(weatherNames) }
-                Unit
-            }.takeUnless { fields.map { it.role }.containsAll(WEATHER_ROLES) },
-    ) { onDone() }
+    val wellbeingName = stringResource(R.string.diary_wellbeing)
+    val stateNames = stringArrayResource(R.array.diary_wellbeing_states)
+    ProvideOptionNames(stores.labels) {
+        FieldsScreen(
+            fields,
+            sleep = {
+                SleepSection(
+                    stores.sleep,
+                    stores.trackers,
+                    onPage = fields.map { it.role }.containsAll(SLEEP_ROLES),
+                ) { block -> scope.launch { block() } }
+            },
+            onSave = { tracker, options ->
+                io {
+                    stores.trackers.save(tracker)
+                    stores.labels.nameOptions(tracker, options)
+                }
+            },
+            onOrder = { ids -> io { stores.trackers.orderDayFields(ids) } },
+            onAddWeather =
+                {
+                    io { stores.trackers.addWeather(weatherNames) }
+                    Unit
+                }.takeUnless { fields.map { it.role }.containsAll(WEATHER_ROLES) },
+            onAddWellbeing =
+                {
+                    io {
+                        stores.addWellbeing(
+                            wellbeingName,
+                            WELLBEING_STATES.zip(stateNames).map { (key, name) ->
+                                ChoiceOption(key, name)
+                            },
+                        )
+                    }
+                    Unit
+                }.takeUnless { fields.any { it.role == TrackerRole.WELLBEING } },
+        ) { onDone() }
+    }
+}
+
+/** "Befinden", made the first time with [options] named; asked again where the user had stopped it. */
+private fun DiaryStores.addWellbeing(
+    name: String,
+    options: List<ChoiceOption>,
+) {
+    val tracker =
+        trackers.ensureRole(TrackerRole.WELLBEING) {
+            Tracker(Ids.newId(), name, TrackerType.CHOICE, null, Instant.now(), subTypes = options.map { it.key }, onDayPage = true)
+        }
+    if (!tracker.onDayPage) trackers.save(tracker.copy(onDayPage = true))
+    // Names the user gave the options stay.
+    labels.nameOptions(tracker, options.filter { labels.findByKey(tracker.id, it.key) == null })
 }
 
 /** The weather fields, named [names]: made where missing, asked again where the user had stopped them. */

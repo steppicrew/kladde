@@ -57,6 +57,21 @@
     <string name="diary_type_count">Conteggio</string>
     <string name="diary_count_less">%1$s: uno in meno</string>
     <string name="diary_count_more">%1$s: uno in più</string>
+    <string name="diary_type_choice">Scelta</string>
+    <string name="diary_options">Opzioni</string>
+    <string name="diary_option_name">Opzione %1$d</string>
+    <string name="diary_option_add">Aggiungi opzione</string>
+    <string name="diary_option_remove">Rimuovi opzione</string>
+    <string name="diary_wellbeing">Salute</string>
+    <string name="diary_wellbeing_add">Aggiungi «Salute»</string>
+    <string name="diary_wellbeing_add_hint">Come stai quando ti ammali, da 💪 in forma a 🛌 K.O. Puoi rinominare le opzioni, cambiarne l’emoji o aggiungerne di tue.</string>
+    <string-array name="diary_wellbeing_states">
+        <item>💪 In forma</item>
+        <item>🤧 Acciaccato</item>
+        <item>🤒 Malato</item>
+        <item>🛌 K.O.</item>
+        <item>🌱 Va meglio</item>
+    </string-array>
     <string name="diary_field_up">Sposta su</string>
     <string name="diary_field_down">Sposta giù</string>
     <string name="diary_weather_add">Aggiungi il meteo del giorno</string>

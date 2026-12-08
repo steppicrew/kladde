@@ -71,6 +71,7 @@ class KladdeApp :
             trackerRepository,
             dataPointRepository,
             DiaryRepository(database),
+            subTypeLabelRepository,
             onCompleted = ::answerDayPage,
             sleep = HealthConnectSleep(this),
         )

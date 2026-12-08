@@ -98,8 +98,10 @@ fun DayScreen(
     }
     // Null until loaded, so the "no fields yet" hint doesn't flash up on opening.
     val fields by stores.trackers.observeDayFields().collectAsStateWithLifecycle(null)
-    DayContent(stores, date, today, fields, routines, onManageFields) { day ->
-        picked = day.takeIf { it != today }?.toString()
+    ProvideOptionNames(stores.labels) {
+        DayContent(stores, date, today, fields, routines, onManageFields) { day ->
+            picked = day.takeIf { it != today }?.toString()
+        }
     }
 }
 

@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.steppicrew.kladde.model.DataPoint
@@ -227,7 +228,8 @@ private fun Tile(
                     androidx.compose.foundation.layout
                         .Spacer(Modifier.width(8.dp))
                 }
-                Text(value ?: EMPTY_VALUE, style = MaterialTheme.typography.titleLarge, maxLines = 1)
+                // A chosen option can be a few words ("Auf dem Weg zur Besserung").
+                Text(value ?: EMPTY_VALUE, style = MaterialTheme.typography.titleLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -254,8 +256,10 @@ private fun tileContent(
         else -> {
             val tracker = group.fields.first()
             val shown = values[tracker.id]?.takeIf { it.hasValue() }?.let { valueText(tracker, it) }
-            val pictured = tracker.type == TrackerType.SCALE || tracker.type == TrackerType.CHOICE
-            Triple(label, shown?.takeIf { pictured }, shown.takeUnless { pictured })
+            val pictured = tracker.type == TrackerType.SCALE || tracker.role == TrackerRole.WEATHER_SKY
+            // An option named with an emoji first ("🤧 Angeschlagen") shows it large, like the sky.
+            val (emoji, words) = if (pictured || shown == null) null to shown else splitEmoji(shown)
+            Triple(label, shown?.takeIf { pictured } ?: emoji, words.takeUnless { pictured })
         }
     }
 }

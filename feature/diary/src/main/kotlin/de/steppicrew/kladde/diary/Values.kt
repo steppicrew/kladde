@@ -88,7 +88,17 @@ fun valueText(
                 ?: point.value?.let { formatNumber(it, currentLocale()) }.orEmpty()
         TrackerType.BOOLEAN -> stringResource(if (point.value == 1.0) R.string.diary_yes else R.string.diary_no)
         TrackerType.SHORT_TEXT -> point.note.orEmpty()
-        TrackerType.CHOICE -> point.subType?.let { if (tracker.role == TrackerRole.WEATHER_SKY) skySymbol(it) else it }.orEmpty()
+        TrackerType.CHOICE ->
+            point.subType
+                ?.let {
+                    if (tracker.role ==
+                        TrackerRole.WEATHER_SKY
+                    ) {
+                        skySymbol(it)
+                    } else {
+                        optionName(tracker, it)
+                    }
+                }.orEmpty()
         else -> {
             val locale = currentLocale()
             val shown = point.value?.let { if (tracker?.role == TrackerRole.SLEEP_DURATION) formatHours(it) else formatNumber(it, locale) }

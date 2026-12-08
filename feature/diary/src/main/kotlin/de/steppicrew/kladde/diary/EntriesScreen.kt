@@ -14,6 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -83,17 +84,20 @@ fun EntriesScreen(
     val shown = entries ?: return
     val byId = trackers.associateBy { it.id }
     val names = labels.associate { (it.trackerId to it.key) to it.shownName }
-    LazyColumn(
-        contentPadding = PaddingValues(start = 16.dp, top = 12.dp, end = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        if (shown.isEmpty()) item { Text(stringResource(R.string.diary_entries_empty), Modifier.padding(vertical = 12.dp)) }
-        items(shown, key = { it.date.toString() }) { day ->
-            DayCard(day, today, byId, names, routineTitles) { onOpenDay(day.date) }
-        }
-        item {
-            TextButton(onClick = { days += DAYS_SHOWN }, Modifier.padding(bottom = 16.dp)) {
-                Text(stringResource(R.string.diary_entries_more))
+    // Choice fields' option names, for their values in the fields line.
+    CompositionLocalProvider(LocalOptionNames provides names) {
+        LazyColumn(
+            contentPadding = PaddingValues(start = 16.dp, top = 12.dp, end = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            if (shown.isEmpty()) item { Text(stringResource(R.string.diary_entries_empty), Modifier.padding(vertical = 12.dp)) }
+            items(shown, key = { it.date.toString() }) { day ->
+                DayCard(day, today, byId, names, routineTitles) { onOpenDay(day.date) }
+            }
+            item {
+                TextButton(onClick = { days += DAYS_SHOWN }, Modifier.padding(bottom = 16.dp)) {
+                    Text(stringResource(R.string.diary_entries_more))
+                }
             }
         }
     }
@@ -172,6 +176,12 @@ private fun Header(
     }
 }
 
+/** The fields the summary lists by name: the user's own (no role) and "Befinden"; the others have their own spot. */
+private val LISTED_BY_NAME = setOf(null, TrackerRole.WELLBEING)
+
+/** Types whose value reads as words, so the summary puts a colon after the name ("Befinden: Matt"). */
+private val NAMED_VALUES = setOf(TrackerType.SHORT_TEXT, TrackerType.BOOLEAN, TrackerType.CHOICE)
+
 /**
  * The day page's fields in one line, such as `☀️ 4 – 11 °C · 😴 7:30 🙂 · Kaffee 3`: weather and
  * sleep first, then the user's own fields; the day's rating is in the header.
@@ -208,14 +218,14 @@ private fun summary(
         )
     if (sleep.isNotEmpty()) parts += (listOf("😴") + sleep).joinToString(" ")
     fields
-        .filter { trackers[it.trackerId]?.role == null }
+        .filter { trackers[it.trackerId]?.role in LISTED_BY_NAME }
         .forEach { point ->
             val tracker = trackers[point.trackerId]
             val value = valueText(tracker, point)
             if (value.isEmpty()) return@forEach
             val name = isolated(tracker?.name ?: "?")
             parts +=
-                if (tracker?.type == TrackerType.SHORT_TEXT || tracker?.type == TrackerType.BOOLEAN) "$name: $value" else "$name $value"
+                if (tracker?.type in NAMED_VALUES) "$name: $value" else "$name $value"
         }
     return parts.joinToString(" · ")
 }
