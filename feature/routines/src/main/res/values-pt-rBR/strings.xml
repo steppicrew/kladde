@@ -24,6 +24,11 @@
     <string name="routines_time_clear">Remover horário</string>
     <string name="routines_checkable">Marcar como feito</string>
     <string name="routines_checkable_hint">Desligado para coisas que simplesmente acontecem, como um compromisso</string>
+    <string name="routines_note">Comentário</string>
+    <string name="routines_note_add">Adicionar comentário</string>
+    <string name="routines_note_change">Alterar comentário</string>
+    <string name="routines_note_hint">Uma nota sobre este dia, ex.: como foi</string>
+    <string name="routines_note_remove">Remover comentário</string>
     <string name="routines_save">Salvar</string>
     <string name="routines_cancel">Cancelar</string>
     <string name="routines_delete">Excluir</string>

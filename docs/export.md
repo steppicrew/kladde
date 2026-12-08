@@ -29,7 +29,8 @@ Every field is always present; absent values are `null`. Times are ISO-8601 inst
   "app": "Kladde 0.1.0",
   "trackers": [], "dataPoints": [], "diaryDays": [], "labels": [],
   "routines": [], "routineScheduleChanges": [], "routineGroups": [], "routineCompletions": [],
-  "routineBlockRules": [], "routineMoves": [], "routineExtraDays": [], "routinePauses": []
+  "routineBlockRules": [], "routineMoves": [], "routineComments": [], "routineExtraDays": [],
+  "routinePauses": []
 }
 ```
 
@@ -45,6 +46,7 @@ Every field is always present; absent values are `null`. Times are ISO-8601 inst
 | `routineCompletions` | ticked occurrence | `routineId`, `date` (the planned day), `status` (`DONE`, `SKIPPED`), `recordedAt`, `zone`, `doneAt` |
 | `routineBlockRules` | condition | `routineId`, `notOnDaysWith` (routine ID) |
 | `routineMoves` | moved or cancelled occurrence | `routineId`, `originalDate`, `newDate` (null = cancelled), `newTime` |
+| `routineComments` | the user's comment on one occurrence | `routineId`, `originalDate` (the planned day), `text` |
 | `routineExtraDays` | extra one-off day | `routineId`, `date` |
 | `routinePauses` | pause | `id`, `from`, `until` (null = open), `routineIds` (empty with no `groups` = all routines), `groups`, `note` |
 

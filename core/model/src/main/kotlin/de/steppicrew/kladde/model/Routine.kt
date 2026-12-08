@@ -170,6 +170,8 @@ data class Occurrence(
     val movedTime: LocalTime? = null,
     /** For [OccurrenceStatus.DONE]: when it was done. */
     val doneAt: Instant? = null,
+    /** The user's comment on it ([OccurrenceNote]), if any. */
+    val note: String? = null,
 ) {
     /** Its time: the one it was moved to, or the one under the schedule in effect on its planned day. */
     val time: LocalTime? get() = movedTime ?: plannedTime

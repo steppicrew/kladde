@@ -24,6 +24,11 @@
     <string name="routines_time_clear">시간 삭제</string>
     <string name="routines_checkable">체크하기</string>
     <string name="routines_checkable_hint">약속처럼 그냥 일어나는 일에는 끄기</string>
+    <string name="routines_note">메모</string>
+    <string name="routines_note_add">메모 추가</string>
+    <string name="routines_note_change">메모 변경</string>
+    <string name="routines_note_hint">이날에 대한 메모 (예: 어땠는지)</string>
+    <string name="routines_note_remove">메모 삭제</string>
     <string name="routines_save">저장</string>
     <string name="routines_cancel">취소</string>
     <string name="routines_delete">삭제</string>

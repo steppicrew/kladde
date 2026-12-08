@@ -193,6 +193,24 @@ internal interface BlockRuleDao {
 }
 
 @Dao
+internal interface OccurrenceNoteDao {
+    @Query("SELECT * FROM occurrence_notes")
+    fun observeAll(): Flow<List<OccurrenceNoteEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    fun save(note: OccurrenceNoteEntity)
+
+    @Query("DELETE FROM occurrence_notes WHERE routine_id = :routineId AND original_date = :originalDate")
+    fun delete(
+        routineId: String,
+        originalDate: String,
+    )
+
+    @Query("DELETE FROM occurrence_notes WHERE routine_id = :routineId")
+    fun deleteAllOf(routineId: String)
+}
+
+@Dao
 internal interface OccurrenceOverrideDao {
     @Query("SELECT * FROM occurrence_overrides")
     fun observeAll(): Flow<List<OccurrenceOverrideEntity>>
@@ -301,6 +319,9 @@ internal interface ExportDao {
     @Query("SELECT * FROM occurrence_overrides ORDER BY routine_id, original_date")
     fun overrides(): List<OccurrenceOverrideEntity>
 
+    @Query("SELECT * FROM occurrence_notes ORDER BY routine_id, original_date")
+    fun notes(): List<OccurrenceNoteEntity>
+
     @Query("SELECT * FROM routine_extras ORDER BY routine_id, date")
     fun extras(): List<RoutineExtraEntity>
 
@@ -341,6 +362,9 @@ internal interface ExportDao {
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     fun addOverrides(rows: List<OccurrenceOverrideEntity>): List<Long>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    fun addNotes(rows: List<OccurrenceNoteEntity>): List<Long>
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     fun addExtras(rows: List<RoutineExtraEntity>): List<Long>

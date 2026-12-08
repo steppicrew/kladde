@@ -38,7 +38,16 @@ class DataExport(
                     .put("routineCompletions", dao.completions().array { it.json() })
                     .put("routineBlockRules", dao.blockRules().array { it.json() })
                     .put("routineMoves", dao.overrides().array { it.json() })
-                    .put("routineExtraDays", dao.extras().array { it.json() })
+                    .put(
+                        "routineComments",
+                        dao.notes().array {
+                            obj(
+                                "routineId" to it.routineId,
+                                "originalDate" to it.originalDate,
+                                "text" to it.text,
+                            )
+                        },
+                    ).put("routineExtraDays", dao.extras().array { it.json() })
                     .put("routinePauses", dao.pauses().array { it.json() })
             }.toString(INDENT)
             .toByteArray(Charsets.UTF_8)

@@ -156,6 +156,14 @@ internal data class OccurrenceOverrideEntity(
     @ColumnInfo(name = "new_time") val newTime: String? = null,
 )
 
+/** The user's comment on one occurrence, by the ISO date it was planned for. */
+@Entity(tableName = "occurrence_notes", primaryKeys = ["routine_id", "original_date"])
+internal data class OccurrenceNoteEntity(
+    @ColumnInfo(name = "routine_id") val routineId: String,
+    @ColumnInfo(name = "original_date") val originalDate: String,
+    val text: String,
+)
+
 /**
  * A pause from–until (ISO dates, until null = open); routine_ids and group names joined by
  * [SUB_TYPE_SEPARATOR], both empty = all.

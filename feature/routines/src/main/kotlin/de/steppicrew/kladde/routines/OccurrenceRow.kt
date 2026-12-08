@@ -21,6 +21,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
@@ -101,6 +102,15 @@ internal fun OccurrenceRow(
             val shown = occurrence.shownTime(ZoneId.systemDefault())
             RowTitle(occurrence, shown, muted, blocked)
             RowDetails(occurrence, shown)
+            // The user's comment, small and slanted under the rest.
+            occurrence.note?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.bodySmall,
+                    fontStyle = FontStyle.Italic,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
         // The buttons as one group, centred on each other whatever their kind.
         Row(verticalAlignment = Alignment.CenterVertically) {

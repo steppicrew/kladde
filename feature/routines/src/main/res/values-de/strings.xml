@@ -24,6 +24,11 @@
     <string name="routines_time_clear">Uhrzeit entfernen</string>
     <string name="routines_checkable">Abhaken</string>
     <string name="routines_checkable_hint">Aus für Dinge, die einfach stattfinden, wie ein Termin</string>
+    <string name="routines_note">Kommentar</string>
+    <string name="routines_note_add">Kommentar hinzufügen</string>
+    <string name="routines_note_change">Kommentar ändern</string>
+    <string name="routines_note_hint">Eine Notiz zu diesem Tag, z. B. wie es lief</string>
+    <string name="routines_note_remove">Kommentar entfernen</string>
     <string name="routines_save">Speichern</string>
     <string name="routines_cancel">Abbrechen</string>
     <string name="routines_delete">Löschen</string>

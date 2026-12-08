@@ -24,6 +24,11 @@
     <string name="routines_time_clear">إزالة الوقت</string>
     <string name="routines_checkable">تسجيل الإنجاز</string>
     <string name="routines_checkable_hint">أوقفه للأشياء التي تحدث فحسب، مثل المواعيد</string>
+    <string name="routines_note">تعليق</string>
+    <string name="routines_note_add">إضافة تعليق</string>
+    <string name="routines_note_change">تغيير التعليق</string>
+    <string name="routines_note_hint">ملاحظة عن هذا اليوم، مثلًا كيف جرى</string>
+    <string name="routines_note_remove">إزالة التعليق</string>
     <string name="routines_save">حفظ</string>
     <string name="routines_cancel">إلغاء</string>
     <string name="routines_delete">حذف</string>

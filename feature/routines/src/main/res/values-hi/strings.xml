@@ -24,6 +24,11 @@
     <string name="routines_time_clear">समय हटाएँ</string>
     <string name="routines_checkable">पूरा मार्क करें</string>
     <string name="routines_checkable_hint">अपने आप होने वाली चीज़ों, जैसे अपॉइंटमेंट, के लिए बंद</string>
+    <string name="routines_note">टिप्पणी</string>
+    <string name="routines_note_add">टिप्पणी जोड़ें</string>
+    <string name="routines_note_change">टिप्पणी बदलें</string>
+    <string name="routines_note_hint">इस दिन के बारे में एक नोट, जैसे कैसा रहा</string>
+    <string name="routines_note_remove">टिप्पणी हटाएँ</string>
     <string name="routines_save">सहेजें</string>
     <string name="routines_cancel">रद्द करें</string>
     <string name="routines_delete">हटाएँ</string>

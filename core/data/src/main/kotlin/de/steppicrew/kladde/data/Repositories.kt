@@ -5,6 +5,7 @@ import de.steppicrew.kladde.model.DataPoint
 import de.steppicrew.kladde.model.DayState
 import de.steppicrew.kladde.model.DiaryDay
 import de.steppicrew.kladde.model.ExternalSource
+import de.steppicrew.kladde.model.OccurrenceNote
 import de.steppicrew.kladde.model.OccurrenceOverride
 import de.steppicrew.kladde.model.Routine
 import de.steppicrew.kladde.model.RoutineCompletion
@@ -279,6 +280,7 @@ class SubTypeLabelRepository(
     }
 }
 
+@Suppress("TooManyFunctions") // Routines and everything kept per occurrence: answers, moves, comments.
 class RoutineRepository(
     private val db: KladdeDatabase,
 ) {
@@ -342,6 +344,23 @@ class RoutineRepository(
         db.overrides().save(OccurrenceOverrideEntity(routineId, originalDate.toString(), newDate?.toString(), newTime?.toString()))
     }
 
+    fun observeNotes(): Flow<List<OccurrenceNote>> =
+        db.notes().observeAll().map { list -> list.map { OccurrenceNote(it.routineId, LocalDate.parse(it.originalDate), it.text) } }
+
+    /** Comments on the occurrence planned for [originalDate]; a blank [text] removes the comment. */
+    fun setNote(
+        routineId: String,
+        originalDate: LocalDate,
+        text: String?,
+    ) {
+        val trimmed = text?.trim().orEmpty()
+        if (trimmed.isEmpty()) {
+            db.notes().delete(routineId, originalDate.toString())
+        } else {
+            db.notes().save(OccurrenceNoteEntity(routineId, originalDate.toString(), trimmed))
+        }
+    }
+
     /** Takes back a move or a cancel: the occurrence is on its planned day again. */
     fun restore(
         routineId: String,
@@ -349,7 +368,7 @@ class RoutineRepository(
     ) = db.overrides().delete(routineId, originalDate.toString())
 
     /**
-     * Deletes the routine, what was ticked off for it, its single-day changes and every rule it is
+     * Deletes the routine, what was ticked off for it, its single-day changes and comments, and every rule it is
      * part of. It leaves the pauses naming it; one that named only it (no other routine, no group)
      * is deleted, as an empty one would mean all routines.
      */
@@ -365,6 +384,7 @@ class RoutineRepository(
             }
             db.routines().deleteCompletions(id)
             db.overrides().deleteAllOf(id)
+            db.notes().deleteAllOf(id)
             db.extras().removeAllOf(id)
             db.blockRules().deleteRulesWith(id)
             db.scheduleVersions().deleteAllOf(id)

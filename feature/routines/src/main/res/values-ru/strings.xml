@@ -24,6 +24,11 @@
     <string name="routines_time_clear">Убрать время</string>
     <string name="routines_checkable">Отмечать</string>
     <string name="routines_checkable_hint">Выключено для того, что просто происходит, например встречи</string>
+    <string name="routines_note">Комментарий</string>
+    <string name="routines_note_add">Добавить комментарий</string>
+    <string name="routines_note_change">Изменить комментарий</string>
+    <string name="routines_note_hint">Заметка к этому дню, например, как прошло</string>
+    <string name="routines_note_remove">Удалить комментарий</string>
     <string name="routines_save">Сохранить</string>
     <string name="routines_cancel">Отмена</string>
     <string name="routines_delete">Удалить</string>

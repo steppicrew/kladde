@@ -24,6 +24,11 @@
     <string name="routines_time_clear">Usuń godzinę</string>
     <string name="routines_checkable">Do odhaczenia</string>
     <string name="routines_checkable_hint">Wyłączone dla rzeczy, które po prostu się dzieją, jak spotkanie</string>
+    <string name="routines_note">Komentarz</string>
+    <string name="routines_note_add">Dodaj komentarz</string>
+    <string name="routines_note_change">Zmień komentarz</string>
+    <string name="routines_note_hint">Notatka do tego dnia, np. jak poszło</string>
+    <string name="routines_note_remove">Usuń komentarz</string>
     <string name="routines_save">Zapisz</string>
     <string name="routines_cancel">Anuluj</string>
     <string name="routines_delete">Usuń</string>

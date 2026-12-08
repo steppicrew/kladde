@@ -24,6 +24,11 @@
     <string name="routines_time_clear">移除时间</string>
     <string name="routines_checkable">需要勾选</string>
     <string name="routines_checkable_hint">对于自然发生的事（如预约）关闭</string>
+    <string name="routines_note">备注</string>
+    <string name="routines_note_add">添加备注</string>
+    <string name="routines_note_change">修改备注</string>
+    <string name="routines_note_hint">关于这一天的备注，例如进展如何</string>
+    <string name="routines_note_remove">删除备注</string>
     <string name="routines_save">保存</string>
     <string name="routines_cancel">取消</string>
     <string name="routines_delete">删除</string>

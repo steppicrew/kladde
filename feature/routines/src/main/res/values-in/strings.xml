@@ -24,6 +24,11 @@
     <string name="routines_time_clear">Hapus waktu</string>
     <string name="routines_checkable">Tandai selesai</string>
     <string name="routines_checkable_hint">Matikan untuk hal yang terjadi begitu saja, seperti janji temu</string>
+    <string name="routines_note">Komentar</string>
+    <string name="routines_note_add">Tambah komentar</string>
+    <string name="routines_note_change">Ubah komentar</string>
+    <string name="routines_note_hint">Catatan untuk hari ini, mis. bagaimana hasilnya</string>
+    <string name="routines_note_remove">Hapus komentar</string>
     <string name="routines_save">Simpan</string>
     <string name="routines_cancel">Batal</string>
     <string name="routines_delete">Hapus</string>

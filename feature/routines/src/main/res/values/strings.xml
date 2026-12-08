@@ -24,6 +24,11 @@
     <string name="routines_time_clear">Remove time</string>
     <string name="routines_checkable">Tick off</string>
     <string name="routines_checkable_hint">Off for things that just happen, like an appointment</string>
+    <string name="routines_note">Comment</string>
+    <string name="routines_note_add">Add comment</string>
+    <string name="routines_note_change">Change comment</string>
+    <string name="routines_note_hint">A note on this day, e.g. how it went</string>
+    <string name="routines_note_remove">Remove comment</string>
     <string name="routines_save">Save</string>
     <string name="routines_cancel">Cancel</string>
     <string name="routines_delete">Delete</string>

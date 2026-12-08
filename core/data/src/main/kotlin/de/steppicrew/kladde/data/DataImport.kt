@@ -83,6 +83,11 @@ class DataImport(
                     file.rows("routineBlockRules").map { BlockRuleEntity(it.getString("routineId"), it.getString("notOnDaysWith")) },
                 ),
                 dao.addOverrides(file.rows("routineMoves").map { it.move() }),
+                dao.addNotes(
+                    file.rows("routineComments").map {
+                        OccurrenceNoteEntity(it.getString("routineId"), it.getString("originalDate"), it.getString("text"))
+                    },
+                ),
                 dao.addExtras(file.rows("routineExtraDays").map { RoutineExtraEntity(it.getString("routineId"), it.getString("date")) }),
                 dao.addPauses(file.rows("routinePauses").map { it.pause() }),
             ).flatten()

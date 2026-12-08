@@ -21,11 +21,12 @@ import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
         OccurrenceOverrideEntity::class,
         RoutinePauseEntity::class,
         RoutineExtraEntity::class,
+        OccurrenceNoteEntity::class,
         ScheduleVersionEntity::class,
         RoutineGroupEntity::class,
         DiaryDayEntity::class,
     ],
-    version = 22,
+    version = 23,
     // Each step only adds: 2 sub_type_labels, 3 columns to it, 4 the routine tables, 5 block_rules,
     // 6 occurrence_overrides, 7 routine_pauses, 8 routine_extras, 9 routine_schedule_versions,
     // 10 routines.ignores_pauses, 11 occurrence_overrides.new_time and routine_completions.done_at,
@@ -34,7 +35,8 @@ import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
     // 17 routines.in_calendar and calendar_title, 18 the day page (trackers.on_day_page and role,
     // data_points.day, diary_days), 19 trackers.rating_style, diary_days.completed_at and
     // routines.day_page_offset, 20 data_points.import_system, import_app and import_value.
-    // 21 changes no table: new looks for two ratings ([MIGRATION_20_21]); 22 adds trackers.day_order.
+    // 21 changes no table: new looks for two ratings ([MIGRATION_20_21]); 22 adds trackers.day_order,
+    // 23 occurrence_notes.
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
@@ -55,6 +57,7 @@ import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
         AutoMigration(from = 18, to = 19),
         AutoMigration(from = 19, to = 20),
         AutoMigration(from = 21, to = 22),
+        AutoMigration(from = 22, to = 23),
     ],
 )
 @Suppress("TooManyFunctions") // Room wants one accessor per DAO.
@@ -70,6 +73,8 @@ abstract class KladdeDatabase : RoomDatabase() {
     internal abstract fun blockRules(): BlockRuleDao
 
     internal abstract fun overrides(): OccurrenceOverrideDao
+
+    internal abstract fun notes(): OccurrenceNoteDao
 
     internal abstract fun pauses(): RoutinePauseDao
 

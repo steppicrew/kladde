@@ -3,6 +3,13 @@ package de.steppicrew.kladde.model
 import java.time.LocalDate
 import java.time.LocalTime
 
+/** A comment of the user's on one occurrence, keyed by its planned day like answers and moves. */
+data class OccurrenceNote(
+    val routineId: String,
+    val originalDate: LocalDate,
+    val text: String,
+)
+
 /**
  * A change to one occurrence, keyed by the routine and the date it was planned for
  * ([originalDate]), like an iCalendar RECURRENCE-ID: moved to [newDate], or cancelled when that
@@ -61,6 +68,7 @@ data class RoutinePause(
  * single-day changes. All of it is worked out per day, never stored as dates: only a blocker that
  * takes place that day blocks, so moving or cancelling one carries through by itself.
  */
+@Suppress("LongParameterList") // One list per kind of stored data the plan is derived from.
 class RoutinePlan(
     val routines: List<Routine>,
     completions: List<RoutineCompletion>,
@@ -68,8 +76,10 @@ class RoutinePlan(
     overrides: List<OccurrenceOverride> = emptyList(),
     private val pauses: List<RoutinePause> = emptyList(),
     extras: List<RoutineExtra> = emptyList(),
+    notes: List<OccurrenceNote> = emptyList(),
 ) {
     private val completions = completions.associateBy { it.routineId to it.date }
+    private val notes = notes.associate { (it.routineId to it.originalDate) to it.text }
     private val byId = routines.associateBy { it.id }
     private val blockersOf = rules.groupBy({ it.routineId }, { it.blockerId })
     private val overrides = overrides.filter { it.routineId in byId }.associateBy { it.routineId to it.originalDate }
@@ -136,6 +146,7 @@ class RoutinePlan(
             }
         val extra = extrasOn[date].orEmpty().map { occurrence(it, date, today, isExtra = true) }
         return (planned.filterNotNull() + movedHere + extra)
+            .map { o -> notes[o.routine.id to o.originalDate]?.let { o.copy(note = it) } ?: o }
             .sortedWith(
                 compareBy(nullsFirst()) { occurrence: Occurrence -> occurrence.time }.thenBy { it.routine.title.lowercase() },
             )

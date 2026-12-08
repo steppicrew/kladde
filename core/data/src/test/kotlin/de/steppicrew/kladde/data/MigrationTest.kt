@@ -374,6 +374,15 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun `22 to 23 adds an empty table for comments`() {
+        helper.createDatabase(DB, 22).close()
+
+        helper.runMigrationsAndValidate(DB, 23, true).use { db ->
+            assertEquals(emptyList<String>(), db.rows("SELECT routine_id, text FROM occurrence_notes"))
+        }
+    }
+
     private fun androidx.sqlite.db.SupportSQLiteDatabase.rows(sql: String): List<String> =
         query(sql).use { cursor ->
             generateSequence {

@@ -174,6 +174,7 @@ internal fun ChangeOccurrence(
         onAddExtra = { date -> io { extraRepository.add(RoutineExtra(id, date)) } },
         onRemoveExtra = { io { extraRepository.remove(RoutineExtra(id, planned)) } },
         onEdit = onEdit,
+        onNote = { text -> io { repository.setNote(id, planned, text) } },
         onDismiss = onDismiss,
     )
 }
@@ -200,8 +201,9 @@ internal fun rememberPlan(
             range.start.plusYears(2).with(TemporalAdjusters.lastDayOfYear()),
         )
     }.collectAsStateWithLifecycle(emptyList())
-    return remember(routines, completions, rules, overrides, pauses, extras) {
-        RoutinePlan(routines, completions, rules, overrides, pauses, extras)
+    val notes by remember { repository.observeNotes() }.collectAsStateWithLifecycle(emptyList())
+    return remember(routines, completions, rules, overrides, pauses, extras, notes) {
+        RoutinePlan(routines, completions, rules, overrides, pauses, extras, notes)
     }
 }
 

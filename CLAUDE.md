@@ -190,6 +190,10 @@ empty RRULE).
   with Erledigt / Auslassen (checkable only) / "In 10 Min."; tapping it opens the routines tab.
   The sound is picked in the form for all reminders (`ReminderSound`: Android fixes a channel's
   sound, so a new choice makes a new channel). Deleting anything asks first (`DeleteButton`).
+  Comments (2026-12-08, DB 23): any occurrence can carry a comment of the user's, e.g. why it was
+  skipped (⋮ → "Kommentar hinzufügen"; `OccurrenceNote`, table `occurrence_notes` keyed by routine and
+  planned day like answers and moves, so it survives undo and follows a move; shown small and italic
+  under the row; exported as `routineComments`). Not yet on the "Einträge" day cards.
   Not yet: nagging, quiet hours, pending completions from a locked vault (a reminder or button
   while `LOCKED` is dropped; the alarms are set again on unlock).
   Views (2026-11-26): Liste (four weeks from a day, days with something on them, "Mehr anzeigen"),

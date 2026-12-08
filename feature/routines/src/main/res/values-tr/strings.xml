@@ -24,6 +24,11 @@
     <string name="routines_time_clear">Saati kaldır</string>
     <string name="routines_checkable">İşaretlenir</string>
     <string name="routines_checkable_hint">Randevu gibi kendiliğinden olan şeyler için kapalı</string>
+    <string name="routines_note">Yorum</string>
+    <string name="routines_note_add">Yorum ekle</string>
+    <string name="routines_note_change">Yorumu değiştir</string>
+    <string name="routines_note_hint">Bu güne bir not, ör. nasıl geçtiği</string>
+    <string name="routines_note_remove">Yorumu kaldır</string>
     <string name="routines_save">Kaydet</string>
     <string name="routines_cancel">İptal</string>
     <string name="routines_delete">Sil</string>
