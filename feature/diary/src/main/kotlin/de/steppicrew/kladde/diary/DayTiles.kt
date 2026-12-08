@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -228,8 +229,19 @@ private fun Tile(
                     androidx.compose.foundation.layout
                         .Spacer(Modifier.width(8.dp))
                 }
-                // A chosen option can be a few words ("Auf dem Weg zur Besserung").
-                Text(value ?: EMPTY_VALUE, style = MaterialTheme.typography.titleLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                // A chosen option or an illness can be a few words: smaller until it fits on its line (two lines
+                // would break words in half), cut off only past the smallest size.
+                Text(
+                    value ?: EMPTY_VALUE,
+                    style = MaterialTheme.typography.titleLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    autoSize =
+                        TextAutoSize.StepBased(
+                            minFontSize = TILE_MIN_TEXT,
+                            maxFontSize = MaterialTheme.typography.titleLarge.fontSize,
+                        ),
+                )
             }
         }
     }
@@ -237,6 +249,9 @@ private fun Tile(
 
 private val TILE_EMOJI = 32.sp
 private const val EMPTY_VALUE = "–"
+
+/** The smallest a tile's value gets before it is cut off. */
+private val TILE_MIN_TEXT = 12.sp
 
 /** A tile's label, emoji and value text, from its fields' values. */
 @Composable
