@@ -694,6 +694,10 @@ End-to-end tests against ADX use the sample sender from `../android-apx`
 - When something here is marked **(proposed)** or **(open)** and your change depends on
   it, ask instead of deciding silently.
 - Keep this file up to date when decisions are made.
+- Keep `README.md` (the public overview: what the app does, building, layout, docs) up to date
+  (owner, 2026-12-09): in the same commit or branch when a user-visible feature ships, a module or
+  doc is added, the build requirements change, or the licence / ADX status changes. It stays short;
+  details belong here and in `docs/`.
 ## Ideas
 
 Ideas not decided yet live in `docs/ideas.md` (collected 2026-12-08): the owner's priorities (learning,
