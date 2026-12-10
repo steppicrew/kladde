@@ -72,6 +72,9 @@ fun RoutinesScreen(
     }
     val current = editing
     when {
+        // Opened from the day page, the screen is new: wait for the routines, or the form would start
+        // empty and keep that (and saving it would make a new routine).
+        current != null && loaded == null -> Unit
         current != null ->
             EditRoutine(current, today, editingFrom?.let(LocalDate::parse) ?: today, routines, rules, repository, ::io) { editing = null }
         page == Page.ALL ->
