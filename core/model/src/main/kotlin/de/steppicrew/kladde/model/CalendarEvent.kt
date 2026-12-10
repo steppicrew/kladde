@@ -17,8 +17,12 @@ data class CalendarEvent(
     val zone: ZoneId,
 )
 
-/** Occurrences that don't take place get no event; done, skipped and missed ones keep theirs. */
-private val NOT_IN_CALENDAR = setOf(OccurrenceStatus.CANCELLED, OccurrenceStatus.PAUSED, OccurrenceStatus.BLOCKED)
+/**
+ * Occurrences that don't take place get no event, skipped ones included (owner, 2026-12-10: skipping
+ * today's means it won't happen); done, open and missed ones keep theirs.
+ */
+private val NOT_IN_CALENDAR =
+    setOf(OccurrenceStatus.CANCELLED, OccurrenceStatus.PAUSED, OccurrenceStatus.BLOCKED, OccurrenceStatus.SKIPPED)
 
 /**
  * The calendar events of the routines copied into the calendar, for the days from [from] to

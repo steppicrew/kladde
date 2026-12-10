@@ -436,7 +436,7 @@ names, labels and the stream → tracker mapping. It must stay readable while lo
 (`ACCOUNT_TYPE_LOCAL`, account = the app label, "[D] Kladde" in debug; read-only in calendar apps), one way, per routine
 ("Im Kalender zeigen", off by default) with an optional calendar title (blank = the routine's
 name, `Routine.calendarTitle`, DB 17). `calendarEvents` in `core/model` derives the events (no
-event for cancelled / paused / blocked days; keyed `routineId/originalDate` in `SYNC_DATA1`);
+event for cancelled / paused / blocked / skipped days; keyed `routineId/originalDate` in `SYNC_DATA1`);
 `CalendarMirror` in `feature/routines` writes a week back to 8 weeks ahead after every change
 (`Reminders.onChange`), boot and zone change, diffing against what is stored; with no routine
 chosen it deletes the calendar. Timed events last 30 min (routines have no length), all-day

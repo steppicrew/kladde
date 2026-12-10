@@ -2,7 +2,6 @@ package de.steppicrew.kladde.model
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.Instant
 import java.time.LocalDate
@@ -109,13 +108,16 @@ class CalendarEventTest {
     }
 
     @Test
-    fun `a routine ticked off keeps its event`() {
+    fun `a day done keeps its event, a skipped one loses it`() {
         val plan =
             RoutinePlan(
                 listOf(routine()),
-                listOf(RoutineCompletion("sport", wednesday, CompletionStatus.SKIPPED, Instant.EPOCH, berlin)),
+                listOf(
+                    RoutineCompletion("sport", wednesday, CompletionStatus.DONE, Instant.EPOCH, berlin),
+                    RoutineCompletion("sport", wednesday.plusDays(1), CompletionStatus.SKIPPED, Instant.EPOCH, berlin),
+                ),
             )
 
-        assertTrue(events(plan).isNotEmpty())
+        assertEquals(listOf(wednesday, wednesday.plusDays(2)), events(plan, days = 2).map { it.date })
     }
 }
