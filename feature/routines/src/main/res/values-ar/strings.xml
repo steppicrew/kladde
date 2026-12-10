@@ -69,6 +69,20 @@
     <string name="routines_add_extra">في يوم آخر أيضًا …</string>
     <string name="routines_remove_extra">إزالة هذا اليوم الإضافي</string>
     <string name="routines_extra">إضافي</string>
+    <string name="routines_catch_up">يمكن تعويضه</string>
+    <string name="routines_catch_up_hint">يبقى اليوم غير المُنجز مفتوحًا بعد انتهائه ويظهر في صفحة اليوم حتى تُعلّمه أو تتخطاه، مثل لغز يومي.</string>
+    <plurals name="routines_overdue_title">
+        <item quantity="zero">لا يزال مفتوحًا من أيام سابقة: %d</item>
+        <item quantity="one">لا يزال مفتوحًا من أيام سابقة: %d</item>
+        <item quantity="two">لا يزال مفتوحًا من أيام سابقة: %d</item>
+        <item quantity="few">لا يزال مفتوحًا من أيام سابقة: %d</item>
+        <item quantity="many">لا يزال مفتوحًا من أيام سابقة: %d</item>
+        <item quantity="other">لا يزال مفتوحًا من أيام سابقة: %d</item>
+    </plurals>
+    <string name="routines_overdue_show_all">عرض الكل</string>
+    <string name="routines_overdue_close_all">إغلاق الكل</string>
+    <string name="routines_overdue_close_title">إغلاق كل الأيام المفتوحة؟</string>
+    <string name="routines_overdue_close_text">ستُعلَّم كمتخطاة. لا يزال بإمكانك تعليمها لاحقًا في الروتين.</string>
     <string name="routines_ignores_pauses">يستمر أثناء الإيقاف المؤقت</string>
     <string name="routines_ignores_pauses_hint">لا يتأثر بإيقاف كل الروتين، مثل دواء أثناء الإجازة. الإيقاف الذي يسمّيه يوقفه رغم ذلك.</string>
     <string name="routines_pause_all_but">كل الروتين عدا %1$s</string>

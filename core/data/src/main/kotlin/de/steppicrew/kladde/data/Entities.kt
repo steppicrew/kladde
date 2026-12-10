@@ -125,6 +125,8 @@ internal data class RoutineEntity(
     @ColumnInfo(name = "calendar_title") val calendarTitle: String? = null,
     /** Linked to the day page of the occurrence's day minus this many days; null for no link. */
     @ColumnInfo(name = "day_page_offset") val dayPageOffset: Int? = null,
+    /** A day not done stays open after it is over. */
+    @ColumnInfo(name = "catch_up", defaultValue = "0") val catchUp: Boolean = false,
 )
 
 /** Done or skipped for one occurrence; the date is ISO yyyy-MM-dd, so text order is date order. */

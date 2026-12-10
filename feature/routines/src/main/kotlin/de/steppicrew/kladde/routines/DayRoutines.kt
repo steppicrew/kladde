@@ -15,6 +15,7 @@ import de.steppicrew.kladde.data.RoutineExtraRepository
 import de.steppicrew.kladde.data.RoutinePauseRepository
 import de.steppicrew.kladde.data.RoutineRepository
 import de.steppicrew.kladde.model.Occurrence
+import de.steppicrew.kladde.model.overdue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -22,7 +23,8 @@ import java.time.LocalDate
 /**
  * The routines of [date] on the day page: ticked off there like in the routines tab, and a tap opens
  * the same menu (move, cancel, change). Routines answered by the day page itself are left out: completing
- * the page ticks them off. Nothing is shown while there are no routines at all.
+ * the page ticks them off. Nothing is shown while there are no routines at all. Today's page lists
+ * the days still open of routines that can be caught up first ([OverdueTasks]).
  */
 @Composable
 fun DayRoutines(
@@ -43,22 +45,29 @@ fun DayRoutines(
     val extras by extraRepository.observeAll().collectAsStateWithLifecycle(emptyList())
     val plan = rememberPlan(repository, date..date, all, rules, overrides, pauses, extras)
     val occurrences = remember(plan, date, today) { plan.day(date, today).filter { it.routine.dayPageOffset == null } }
+    val overdue =
+        remember(plan, date, today) {
+            if (date == today) plan.overdue(today).filter { it.routine.dayPageOffset == null } else emptyList()
+        }
     val scope = rememberCoroutineScope()
     val io = { block: () -> Unit -> scope.launch(Dispatchers.IO) { block() } }
     var menuFor by remember { mutableStateOf<Occurrence?>(null) }
+    val callbacks =
+        RowCallbacks(
+            onAction = { tapped, action -> io { repository.act(tapped, action) } },
+            onDoneAt = { tapped, time -> io { repository.doneAt(tapped, time) } },
+            onOpen = { menuFor = it },
+        )
     Column {
         Text(stringResource(R.string.routines_day_title), style = MaterialTheme.typography.titleMedium)
+        if (overdue.isNotEmpty()) {
+            OverdueTasks(overdue, today, callbacks) { io { overdue.forEach { repository.act(it, RowAction.SKIP) } } }
+        }
         if (occurrences.isEmpty()) {
             Text(stringResource(R.string.routines_day_free), style = MaterialTheme.typography.bodySmall)
         }
         for (occurrence in occurrences) {
-            OccurrenceRow(
-                occurrence,
-                rowActions(occurrence, today),
-                onAction = { tapped, action -> io { repository.act(tapped, action) } },
-                onDoneAt = { tapped, time -> io { repository.doneAt(tapped, time) } },
-                onOpen = { menuFor = it },
-            )
+            OccurrenceRow(occurrence, rowActions(occurrence, today), callbacks.onAction, callbacks.onDoneAt, callbacks.onOpen)
         }
     }
     menuFor?.let { occurrence ->

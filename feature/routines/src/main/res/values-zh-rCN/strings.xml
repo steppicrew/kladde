@@ -69,6 +69,15 @@
     <string name="routines_add_extra">另一天也进行 …</string>
     <string name="routines_remove_extra">移除这个额外日期</string>
     <string name="routines_extra">额外</string>
+    <string name="routines_catch_up">可补做</string>
+    <string name="routines_catch_up_hint">未完成的一天之后仍保持打开，并显示在今天的页面上，直到你勾选或跳过它，例如每日谜题。</string>
+    <plurals name="routines_overdue_title">
+        <item quantity="other">之前几天仍未完成：%d</item>
+    </plurals>
+    <string name="routines_overdue_show_all">全部显示</string>
+    <string name="routines_overdue_close_all">全部关闭</string>
+    <string name="routines_overdue_close_title">关闭所有未完成的日子？</string>
+    <string name="routines_overdue_close_text">它们会被标记为已跳过。之后仍可在“例行事项”中勾选。</string>
     <string name="routines_ignores_pauses">暂停期间继续</string>
     <string name="routines_ignores_pauses_hint">针对所有例行事项的暂停不影响它，例如假期中的用药。点名它的暂停仍会让它暂停。</string>
     <string name="routines_pause_all_but">除 %1$s 外的所有例行事项</string>

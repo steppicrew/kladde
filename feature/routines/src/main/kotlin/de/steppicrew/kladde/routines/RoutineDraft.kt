@@ -30,6 +30,8 @@ internal data class RoutineDraft(
     val calendarTitle: String = "",
     /** Linked to the day page of its day minus this many days ([Routine.dayPageOffset]); null for none. */
     val dayPageOffset: Int? = null,
+    /** A day not done stays open after it is over ([Routine.catchUp]). */
+    val catchUp: Boolean = false,
 ) {
     /** Whether a card starts on the same day as another one. */
     fun sharesDay(card: ScheduleDraft): Boolean = schedules.count { it.validFrom == card.validFrom } > 1
@@ -103,6 +105,8 @@ internal data class RoutineDraft(
             inCalendar = inCalendar,
             calendarTitle = calendarTitle.trim().ifEmpty { null },
             dayPageOffset = dayPageOffset,
+            // Only something ticked off can be left open.
+            catchUp = catchUp && checkable,
         )
     }
 
@@ -125,6 +129,7 @@ internal data class RoutineDraft(
             inCalendar = routine.inCalendar,
             calendarTitle = routine.calendarTitle.orEmpty(),
             dayPageOffset = routine.dayPageOffset,
+            catchUp = routine.catchUp,
             blockers = rules.filter { it.routineId == routine.id }.mapTo(HashSet()) { it.blockerId },
         )
     }

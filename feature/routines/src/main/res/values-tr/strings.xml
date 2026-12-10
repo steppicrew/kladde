@@ -69,6 +69,16 @@
     <string name="routines_add_extra">Başka bir gün de …</string>
     <string name="routines_remove_extra">Bu ek günü kaldır</string>
     <string name="routines_extra">Ek</string>
+    <string name="routines_catch_up">Telafi edilebilir</string>
+    <string name="routines_catch_up_hint">Yapılmayan bir gün sonrasında açık kalır ve sen işaretleyene veya atlayana kadar bugünün sayfasında görünür, ör. günlük bir bulmaca.</string>
+    <plurals name="routines_overdue_title">
+        <item quantity="one">Önceki günlerden hâlâ açık: %d</item>
+        <item quantity="other">Önceki günlerden hâlâ açık: %d</item>
+    </plurals>
+    <string name="routines_overdue_show_all">Tümünü göster</string>
+    <string name="routines_overdue_close_all">Tümünü kapat</string>
+    <string name="routines_overdue_close_title">Tüm açık günler kapatılsın mı?</string>
+    <string name="routines_overdue_close_text">Atlandı olarak işaretlenirler. Daha sonra Rutinler altında yine de işaretleyebilirsin.</string>
     <string name="routines_ignores_pauses">Aralarda devam et</string>
     <string name="routines_ignores_pauses_hint">Tüm rutinler için bir ara buna dokunmaz, örn. tatilde bir ilaç. Adını anan bir ara yine de durdurur.</string>
     <string name="routines_pause_all_but">%1$s dışındaki tüm rutinler</string>

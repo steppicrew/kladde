@@ -69,6 +69,16 @@
     <string name="routines_add_extra">Ook op een andere dag …</string>
     <string name="routines_remove_extra">Deze extra dag verwijderen</string>
     <string name="routines_extra">Extra</string>
+    <string name="routines_catch_up">Kan ingehaald worden</string>
+    <string name="routines_catch_up_hint">Een dag die niet gedaan is blijft daarna open en staat op de pagina van vandaag tot je hem afvinkt of overslaat, bijv. een dagelijkse puzzel.</string>
+    <plurals name="routines_overdue_title">
+        <item quantity="one">Nog open van eerdere dagen: %d</item>
+        <item quantity="other">Nog open van eerdere dagen: %d</item>
+    </plurals>
+    <string name="routines_overdue_show_all">Alles tonen</string>
+    <string name="routines_overdue_close_all">Alles sluiten</string>
+    <string name="routines_overdue_close_title">Alle open dagen sluiten?</string>
+    <string name="routines_overdue_close_text">Ze worden als overgeslagen gemarkeerd. Je kunt ze later nog afvinken onder Routines.</string>
     <string name="routines_ignores_pauses">Doorgaan tijdens pauzes</string>
     <string name="routines_ignores_pauses_hint">Een pauze voor alle routines laat hem met rust, bijv. een medicijn op vakantie. Een pauze die hem noemt, pauzeert hem wel.</string>
     <string name="routines_pause_all_but">Alle routines behalve %1$s</string>

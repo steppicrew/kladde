@@ -33,6 +33,14 @@ class RowActionsTest {
     }
 
     @Test
+    fun `a past day of a routine that can be caught up stays open until skipped`() {
+        assertEquals(
+            listOf(RowAction.DONE, RowAction.DONE_AT, RowAction.SKIP),
+            actions(OccurrenceStatus.MISSED, today.minusDays(1), sport.copy(catchUp = true)),
+        )
+    }
+
+    @Test
     fun `a day still to come can only be skipped, which cancels it`() {
         assertEquals(listOf(RowAction.CANCEL_ONCE), actions(OccurrenceStatus.OPEN, today.plusDays(1)))
         assertEquals(listOf(RowAction.RESTORE), actions(OccurrenceStatus.CANCELLED, today.plusDays(1)))

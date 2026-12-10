@@ -32,6 +32,7 @@ internal fun RoutineEntity.toModel(
             inCalendar = inCalendar,
             calendarTitle = calendarTitle,
             dayPageOffset = dayPageOffset,
+            catchUp = catchUp,
             // A zone this device doesn't know falls back to floating time rather than losing the routine.
             timeZone = timeZone?.let { runCatching { ZoneId.of(it) }.getOrNull() },
             changes =
@@ -62,6 +63,7 @@ internal fun Routine.toEntity() =
         inCalendar = inCalendar,
         calendarTitle = calendarTitle?.takeIf { it.isNotBlank() }?.trim(),
         dayPageOffset = dayPageOffset,
+        catchUp = catchUp,
     )
 
 internal fun RoutineCompletionEntity.toModel() =

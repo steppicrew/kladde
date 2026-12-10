@@ -12,8 +12,9 @@ no internet permission, no ads, no analytics, and its database is encrypted.
   ratings, numbers, counts (− / +), yes/no, text and choices. Ready-made fields for the day's
   weather, health (how you feel, the illness and its kind) and sleep.
 - **Routines:** recurring tasks and events ("sport every day at 18:00 except Wednesday"), ticked off
-  as done or skipped, with comments, conditions ("not on days with …"), single moves and
-  cancellations, pauses and vacations, reminders, and an optional local calendar.
+  as done or skipped, with comments, days that can be caught up later, conditions ("not on days
+  with …"), single moves and cancellations, pauses and vacations, reminders, and an optional local
+  calendar.
 - **Entries:** one card per day with the rating, the fields, the text, routines and entries from
   other apps.
 - **Health Connect (opt-in):** reads last night's sleep and rates it.

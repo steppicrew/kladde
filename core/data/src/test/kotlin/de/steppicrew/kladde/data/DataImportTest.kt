@@ -85,7 +85,8 @@ class DataImportTest {
         )
         val routines = RoutineRepository(old)
         routines.save(
-            Routine("r", "Sport", Recurrence.Daily, day, LocalTime.of(18, 0), true, Instant.EPOCH, groups = setOf("Privat")),
+            Routine("r", "Sport", Recurrence.Daily, day, LocalTime.of(18, 0), true, Instant.EPOCH, groups = setOf("Privat"))
+                .copy(catchUp = true),
             blockers = setOf("choir"),
         )
         routines.complete(RoutineCompletion("r", day, CompletionStatus.DONE, at, zone, at))

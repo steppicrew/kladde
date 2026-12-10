@@ -160,7 +160,7 @@ empty RRULE).
   RRULE subset), `BlockRule`, `OccurrenceOverride`, `RoutinePause` and `RoutinePlan`
   (which derives every day's status) in `core/model`; tables `routines`,
   `routine_completions` (DB 4), `block_rules` (5), `occurrence_overrides` (6),
-  `routine_pauses` (7), `routine_extras` (8), `routine_schedule_versions` (9),
+  `routine_pauses` (7), `routine_extras` (8), `routine_schedule_versions` (9), `routines.catch_up` (24),
   `routines.ignores_pauses` (10), `occurrence_overrides.new_time` + `routine_completions.done_at`
   (11), `routines.time_zone` (12), `routine_groups` (13), `routine_pauses.groups` (14); DB 15
   turned schedules around (16 adds `routines.remind_before`): the `routines` row holds the base schedule (from `start_date`),
@@ -194,6 +194,12 @@ empty RRULE).
   skipped (⋮ → "Kommentar hinzufügen"; `OccurrenceNote`, table `occurrence_notes` keyed by routine and
   planned day like answers and moves, so it survives undo and follows a move; shown small and italic
   under the row; exported as `routineComments`). Not yet on the "Einträge" day cards.
+  Catching up (2026-12-10, DB 24): a checkable routine can be "Nachholen möglich" (`Routine.catchUp`,
+  `routines.catch_up`), e.g. Advent of Code. A past day of it not ticked off stays open (overdue, red,
+  with Auslassen) instead of counting as skipped, and today's page lists those of the last
+  `OVERDUE_DAYS` (60) on top of its routines ("N noch offen von früheren Tagen", `RoutinePlan.overdue`,
+  `OverdueTasks`), with "Alle schließen" (skips them all after asking; they can still be done later).
+  Skipped days leave the calendar mirror (owner, 2026-12-10).
   Not yet: nagging, quiet hours, pending completions from a locked vault (a reminder or button
   while `LOCKED` is dropped; the alarms are set again on unlock).
   Views (2026-11-26): Liste (four weeks from a day, days with something on them, "Mehr anzeigen"),

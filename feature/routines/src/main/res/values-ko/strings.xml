@@ -69,6 +69,15 @@
     <string name="routines_add_extra">다른 날에도 …</string>
     <string name="routines_remove_extra">이 추가 날짜 삭제</string>
     <string name="routines_extra">추가</string>
+    <string name="routines_catch_up">나중에 할 수 있음</string>
+    <string name="routines_catch_up_hint">하지 못한 날은 그 후에도 열려 있고, 체크하거나 건너뛸 때까지 오늘 페이지에 표시됩니다(예: 매일 퍼즐).</string>
+    <plurals name="routines_overdue_title">
+        <item quantity="other">이전 날부터 아직 열림: %d</item>
+    </plurals>
+    <string name="routines_overdue_show_all">모두 보기</string>
+    <string name="routines_overdue_close_all">모두 닫기</string>
+    <string name="routines_overdue_close_title">열린 날을 모두 닫을까요?</string>
+    <string name="routines_overdue_close_text">건너뜀으로 표시됩니다. 나중에 루틴에서 체크할 수도 있습니다.</string>
     <string name="routines_ignores_pauses">일시 중지 중에도 계속</string>
     <string name="routines_ignores_pauses_hint">모든 루틴의 일시 중지에 영향을 받지 않습니다(예: 휴가 중 복용하는 약). 이름을 지정한 일시 중지에서는 멈춥니다.</string>
     <string name="routines_pause_all_but">%1$s 외 모든 루틴</string>

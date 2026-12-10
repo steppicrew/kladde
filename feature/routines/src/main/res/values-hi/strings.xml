@@ -69,6 +69,16 @@
     <string name="routines_add_extra">किसी और दिन भी …</string>
     <string name="routines_remove_extra">यह अतिरिक्त दिन हटाएँ</string>
     <string name="routines_extra">अतिरिक्त</string>
+    <string name="routines_catch_up">बाद में पूरा कर सकते हैं</string>
+    <string name="routines_catch_up_hint">जो दिन पूरा नहीं हुआ, वह बाद में भी खुला रहता है और आज के पेज पर तब तक दिखता है जब तक आप उसे टिक या छोड़ न दें, जैसे रोज़ की पहेली।</string>
+    <plurals name="routines_overdue_title">
+        <item quantity="one">पिछले दिनों से अभी भी खुले: %d</item>
+        <item quantity="other">पिछले दिनों से अभी भी खुले: %d</item>
+    </plurals>
+    <string name="routines_overdue_show_all">सभी दिखाएँ</string>
+    <string name="routines_overdue_close_all">सभी बंद करें</string>
+    <string name="routines_overdue_close_title">सभी खुले दिन बंद करें?</string>
+    <string name="routines_overdue_close_text">इन्हें छोड़ा गया चिह्नित किया जाएगा। बाद में भी आप इन्हें दिनचर्या में टिक कर सकते हैं।</string>
     <string name="routines_ignores_pauses">विराम में भी जारी रखें</string>
     <string name="routines_ignores_pauses_hint">सभी दिनचर्याओं वाला विराम इस पर असर नहीं डालता, जैसे छुट्टी में दवा। जिस विराम में इसका नाम हो, वह इसे फिर भी रोकता है।</string>
     <string name="routines_pause_all_but">%1$s को छोड़कर सभी दिनचर्याएँ</string>

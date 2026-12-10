@@ -69,6 +69,17 @@
     <string name="routines_add_extra">Anche un altro giorno …</string>
     <string name="routines_remove_extra">Rimuovi questo giorno extra</string>
     <string name="routines_extra">Extra</string>
+    <string name="routines_catch_up">Recuperabile</string>
+    <string name="routines_catch_up_hint">Un giorno non fatto resta aperto anche dopo e compare nella pagina di oggi finché non lo spunti o lo salti, ad es. un enigma quotidiano.</string>
+    <plurals name="routines_overdue_title">
+        <item quantity="one">Ancora aperti dai giorni precedenti: %d</item>
+        <item quantity="many">Ancora aperti dai giorni precedenti: %d</item>
+        <item quantity="other">Ancora aperti dai giorni precedenti: %d</item>
+    </plurals>
+    <string name="routines_overdue_show_all">Mostra tutti</string>
+    <string name="routines_overdue_close_all">Chiudi tutti</string>
+    <string name="routines_overdue_close_title">Chiudere tutti i giorni aperti?</string>
+    <string name="routines_overdue_close_text">Vengono segnati come saltati. Puoi ancora spuntarli più tardi in Routine.</string>
     <string name="routines_ignores_pauses">Continua durante le pause</string>
     <string name="routines_ignores_pauses_hint">Una pausa di tutte le routine non la tocca, ad es. un farmaco in vacanza. Una pausa che la nomina la mette comunque in pausa.</string>
     <string name="routines_pause_all_but">Tutte le routine tranne %1$s</string>

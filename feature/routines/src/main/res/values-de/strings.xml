@@ -69,6 +69,16 @@
     <string name="routines_add_extra">Zusätzlich am …</string>
     <string name="routines_remove_extra">Zusatztermin entfernen</string>
     <string name="routines_extra">Zusätzlich</string>
+    <string name="routines_catch_up">Nachholen möglich</string>
+    <string name="routines_catch_up_hint">Ein nicht erledigter Tag bleibt danach offen und steht auf der Seite von heute, bis du ihn abhakst oder auslässt, z. B. ein tägliches Rätsel.</string>
+    <plurals name="routines_overdue_title">
+        <item quantity="one">%d noch offen von früheren Tagen</item>
+        <item quantity="other">%d noch offen von früheren Tagen</item>
+    </plurals>
+    <string name="routines_overdue_show_all">Alle anzeigen</string>
+    <string name="routines_overdue_close_all">Alle schließen</string>
+    <string name="routines_overdue_close_title">Alle offenen Tage schließen?</string>
+    <string name="routines_overdue_close_text">Sie werden als ausgelassen markiert. Abhaken kannst du sie später noch unter Routinen.</string>
     <string name="routines_ignores_pauses">Läuft in Pausen weiter</string>
     <string name="routines_ignores_pauses_hint">Eine Pause für alle Routinen lässt sie aus, z. B. Tabletten im Urlaub. Eine Pause, die sie ausdrücklich nennt, pausiert sie trotzdem.</string>
     <string name="routines_pause_all_but">Alle Routinen außer %1$s</string>

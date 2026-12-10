@@ -38,6 +38,12 @@ class OverdueTest {
     }
 
     @Test
+    fun `a missed day stays overdue only for a routine that can be caught up`() {
+        assertTrue(Occurrence(workout.copy(catchUp = true), day, OccurrenceStatus.MISSED).isOverdue(at(9)))
+        assertFalse(Occurrence(workout.copy(catchUp = true), day, OccurrenceStatus.SKIPPED).isOverdue(at(9)))
+    }
+
+    @Test
     fun `without a time it is not overdue on its day`() {
         assertFalse(open(workout.copy(time = null)).isOverdue(at(23, 59)))
     }

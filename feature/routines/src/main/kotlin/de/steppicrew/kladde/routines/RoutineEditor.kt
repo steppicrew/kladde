@@ -104,6 +104,9 @@ private fun ZoneAndTicking(
             ReminderFields(draft.remindBefore) { onChange(draft.copy(remindBefore = it)) }
         }
         SwitchRow(R.string.routines_checkable, R.string.routines_checkable_hint, draft.checkable) { onChange(draft.copy(checkable = it)) }
+        if (draft.checkable) {
+            SwitchRow(R.string.routines_catch_up, R.string.routines_catch_up_hint, draft.catchUp) { onChange(draft.copy(catchUp = it)) }
+        }
         SwitchRow(R.string.routines_ignores_pauses, R.string.routines_ignores_pauses_hint, draft.ignoresPauses) {
             onChange(draft.copy(ignoresPauses = it))
         }
@@ -203,6 +206,7 @@ private val DraftSaver =
                 it.inCalendar,
                 it.calendarTitle,
                 it.dayPageOffset,
+                it.catchUp,
             )
         },
         restore = { values ->
@@ -219,6 +223,7 @@ private val DraftSaver =
                 inCalendar = values[8] as Boolean,
                 calendarTitle = values[9] as String,
                 dayPageOffset = values[10] as Int?,
+                catchUp = values[11] as Boolean,
             )
         },
     )

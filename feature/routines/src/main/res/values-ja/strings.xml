@@ -69,6 +69,15 @@
     <string name="routines_add_extra">別の日にも …</string>
     <string name="routines_remove_extra">この追加日を削除</string>
     <string name="routines_extra">追加</string>
+    <string name="routines_catch_up">あとで取り戻せる</string>
+    <string name="routines_catch_up_hint">終わらなかった日はその後も開いたままになり、チェックするかスキップするまで今日のページに表示されます（例：毎日のパズル）。</string>
+    <plurals name="routines_overdue_title">
+        <item quantity="other">前の日から未完了：%d</item>
+    </plurals>
+    <string name="routines_overdue_show_all">すべて表示</string>
+    <string name="routines_overdue_close_all">すべて閉じる</string>
+    <string name="routines_overdue_close_title">未完了の日をすべて閉じますか？</string>
+    <string name="routines_overdue_close_text">スキップ済みになります。あとからルーティンでチェックすることもできます。</string>
     <string name="routines_ignores_pauses">休止中も続ける</string>
     <string name="routines_ignores_pauses_hint">すべてのルーティンの休止の影響を受けません（例: 休暇中の薬）。名前を指定した休止では休止します。</string>
     <string name="routines_pause_all_but">%1$s 以外のすべてのルーティン</string>

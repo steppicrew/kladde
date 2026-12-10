@@ -69,6 +69,15 @@
     <string name="routines_add_extra">Juga di hari lain …</string>
     <string name="routines_remove_extra">Hapus hari tambahan ini</string>
     <string name="routines_extra">tambahan</string>
+    <string name="routines_catch_up">Bisa disusul</string>
+    <string name="routines_catch_up_hint">Hari yang belum selesai tetap terbuka setelahnya dan muncul di halaman hari ini sampai kamu mencentang atau melewatinya, mis. teka-teki harian.</string>
+    <plurals name="routines_overdue_title">
+        <item quantity="other">Masih terbuka dari hari sebelumnya: %d</item>
+    </plurals>
+    <string name="routines_overdue_show_all">Tampilkan semua</string>
+    <string name="routines_overdue_close_all">Tutup semua</string>
+    <string name="routines_overdue_close_title">Tutup semua hari yang terbuka?</string>
+    <string name="routines_overdue_close_text">Semuanya ditandai dilewati. Kamu masih bisa mencentangnya nanti di Rutinitas.</string>
     <string name="routines_ignores_pauses">Tetap jalan saat jeda</string>
     <string name="routines_ignores_pauses_hint">Jeda untuk semua rutinitas tidak memengaruhinya, misalnya obat saat liburan. Jeda yang menyebut namanya tetap menjedanya.</string>
     <string name="routines_pause_all_but">Semua rutinitas kecuali %1$s</string>

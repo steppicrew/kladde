@@ -383,6 +383,20 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun `23 to 24 keeps routines, none of them caught up`() {
+        helper.createDatabase(DB, 23).use { db ->
+            db.execSQL(
+                "INSERT INTO routines (id, title, rrule, start_date, time, checkable, created_at, ignores_pauses) " +
+                    "VALUES ('r1', 'Advent of Code', 'FREQ=DAILY', '2026-12-01', NULL, 1, 0, 0)",
+            )
+        }
+
+        helper.runMigrationsAndValidate(DB, 24, true).use { db ->
+            assertEquals(listOf("Advent of Code|0"), db.rows("SELECT title, catch_up FROM routines"))
+        }
+    }
+
     private fun androidx.sqlite.db.SupportSQLiteDatabase.rows(sql: String): List<String> =
         query(sql).use { cursor ->
             generateSequence {

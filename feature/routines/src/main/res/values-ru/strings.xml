@@ -69,6 +69,18 @@
     <string name="routines_add_extra">Ещё и в другой день …</string>
     <string name="routines_remove_extra">Убрать этот дополнительный день</string>
     <string name="routines_extra">Доп.</string>
+    <string name="routines_catch_up">Можно наверстать</string>
+    <string name="routines_catch_up_hint">Невыполненный день остаётся открытым и после и показывается на сегодняшней странице, пока ты его не отметишь или не пропустишь, напр. ежедневная головоломка.</string>
+    <plurals name="routines_overdue_title">
+        <item quantity="one">Ещё открыто с прошлых дней: %d</item>
+        <item quantity="few">Ещё открыто с прошлых дней: %d</item>
+        <item quantity="many">Ещё открыто с прошлых дней: %d</item>
+        <item quantity="other">Ещё открыто с прошлых дней: %d</item>
+    </plurals>
+    <string name="routines_overdue_show_all">Показать все</string>
+    <string name="routines_overdue_close_all">Закрыть все</string>
+    <string name="routines_overdue_close_title">Закрыть все открытые дни?</string>
+    <string name="routines_overdue_close_text">Они будут отмечены как пропущенные. Отметить их выполненными можно и позже в разделе «Рутины».</string>
     <string name="routines_ignores_pauses">Продолжать во время перерывов</string>
     <string name="routines_ignores_pauses_hint">Перерыв для всех рутин её не затрагивает, например лекарство в отпуске. Перерыв, где она названа, всё же её приостанавливает.</string>
     <string name="routines_pause_all_but">Все рутины, кроме %1$s</string>

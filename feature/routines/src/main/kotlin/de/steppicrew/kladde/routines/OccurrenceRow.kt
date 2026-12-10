@@ -235,8 +235,10 @@ internal fun rowActions(
                 else -> listOf(RowAction.CANCEL_ONCE)
             }
         // A past day not ticked off counts as skipped, and can still be done later; so can one
-        // skipped on purpose once its day is over.
-        OccurrenceStatus.MISSED -> listOf(RowAction.DONE, RowAction.DONE_AT)
+        // skipped on purpose once its day is over. One that can be caught up stays open until skipped.
+        OccurrenceStatus.MISSED ->
+            listOf(RowAction.DONE, RowAction.DONE_AT) +
+                listOfNotNull(RowAction.SKIP.takeIf { occurrence.routine.catchUp })
         OccurrenceStatus.SKIPPED ->
             if (occurrence.date.isBefore(today)) listOf(RowAction.DONE, RowAction.DONE_AT) else listOf(RowAction.UNDO)
         // The clock changes when it was done.
@@ -277,7 +279,9 @@ private fun statusText(occurrence: Occurrence): String? =
         OccurrenceStatus.BLOCKED -> stringResource(R.string.routines_status_blocked, occurrence.blockedBy.joinToString(", ") { it.title })
         OccurrenceStatus.DONE ->
             occurrence.doneAt?.let { doneAtText(it, occurrence.date) } ?: stringResource(R.string.routines_status_done)
-        OccurrenceStatus.SKIPPED, OccurrenceStatus.MISSED -> stringResource(R.string.routines_status_skipped)
+        OccurrenceStatus.SKIPPED -> stringResource(R.string.routines_status_skipped)
+        // Still open when it can be caught up: the title says "Überfällig".
+        OccurrenceStatus.MISSED -> if (occurrence.routine.catchUp) null else stringResource(R.string.routines_status_skipped)
         OccurrenceStatus.CANCELLED -> stringResource(R.string.routines_status_cancelled)
         OccurrenceStatus.PAUSED ->
             occurrence.pausedBy

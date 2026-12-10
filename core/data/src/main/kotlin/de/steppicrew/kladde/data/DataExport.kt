@@ -143,6 +143,7 @@ private fun RoutineEntity.json() =
         "inCalendar" to inCalendar,
         "calendarTitle" to calendarTitle,
         "dayPageOffset" to dayPageOffset,
+        "catchUp" to catchUp,
     )
 
 private fun ScheduleVersionEntity.json() = obj("routineId" to routineId, "validFrom" to validFrom, "rrule" to rrule, "time" to time)

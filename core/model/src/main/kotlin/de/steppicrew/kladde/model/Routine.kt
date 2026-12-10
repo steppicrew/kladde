@@ -66,6 +66,11 @@ data class Routine(
      * days (0 that day, 1 the day before), and completing that page ticks it off. Null: no link.
      */
     val dayPageOffset: Int? = null,
+    /**
+     * A day not done stays open after it is over ("Nachholen möglich", e.g. a daily puzzle): it is
+     * listed as overdue on today's page until it is done or closed ([RoutinePlan.overdue]).
+     */
+    val catchUp: Boolean = false,
 ) {
     /** The title in the phone's calendar. */
     val calendarName: String get() = calendarTitle?.takeIf { it.isNotBlank() }?.trim() ?: title
@@ -230,9 +235,12 @@ fun Occurrence.shownTime(here: ZoneId): ShownTime? {
 /**
  * Still open while its time has passed: due, not ticked off, and [now] is after its time (in the
  * routine's own zone if it has one, else wherever [now] is). Untimed ones are never overdue on their day;
- * once the day is over an open one counts as missed ([OccurrenceStatus.MISSED]) instead.
+ * once the day is over an open one counts as missed ([OccurrenceStatus.MISSED]) instead, which stays
+ * overdue for a routine that can be caught up ([Routine.catchUp]).
  */
-fun Occurrence.isOverdue(now: ZonedDateTime): Boolean {
-    val time = time.takeIf { status == OccurrenceStatus.OPEN } ?: return false
-    return date.atTime(time).atZone(routine.timeZone ?: now.zone).isBefore(now)
-}
+fun Occurrence.isOverdue(now: ZonedDateTime): Boolean =
+    when (status) {
+        OccurrenceStatus.MISSED -> routine.catchUp
+        OccurrenceStatus.OPEN -> time?.let { date.atTime(it).atZone(routine.timeZone ?: now.zone).isBefore(now) } == true
+        else -> false
+    }

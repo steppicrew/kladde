@@ -40,7 +40,7 @@ Every field is always present; absent values are `null`. Times are ISO-8601 inst
 | `dataPoints` | value or event | `id`, `trackerId`, `at`, `zone`, `day` (set for day-page values), `value`, `high`, `end`, `unit`, `subType` (for the weather sky: `sunny`, `partly_cloudy`, `cloudy`, `fog`, `rain`, `snow`, `storm`), `note`, `deleted`, `source` (`package`, `stream`, `id`, `rev`, `raw`: the sender's full op), `imported` (`system`, `app`, `value`: what Health Connect gave before any change by hand) |
 | `diaryDays` | day with text or completed | `date`, `text` (Markdown), `updatedAt`, `completedAt` |
 | `labels` | entry type another app sent | `id`, `trackerId`, `key`, `status`, `createdAt`, `displayName`, `defaults`, `attrKeys`, `source`, `senderLabel`, `senderDefaults` |
-| `routines` | routine | `id`, `title`, `rrule` (RFC 5545 subset; `X-KLADDE-SPAN=MMDD/MMDD` for yearly spans across months), `startDate`, `time`, `timeZone` (null = floating), `checkable`, `createdAt`, `ignoresPauses`, `remindMinutesBefore`, `inCalendar`, `calendarTitle`, `dayPageOffset` |
+| `routines` | routine | `id`, `title`, `rrule` (RFC 5545 subset; `X-KLADDE-SPAN=MMDD/MMDD` for yearly spans across months), `startDate`, `time`, `timeZone` (null = floating), `checkable`, `createdAt`, `ignoresPauses`, `remindMinutesBefore`, `inCalendar`, `calendarTitle`, `dayPageOffset`, `catchUp` |
 | `routineScheduleChanges` | later schedule | `routineId`, `validFrom`, `rrule` (empty = not planned), `time` |
 | `routineGroups` | routine in a group | `routineId`, `name` |
 | `routineCompletions` | ticked occurrence | `routineId`, `date` (the planned day), `status` (`DONE`, `SKIPPED`), `recordedAt`, `zone`, `doneAt` |

@@ -69,6 +69,16 @@
     <string name="routines_add_extra">Also on another day …</string>
     <string name="routines_remove_extra">Remove this extra day</string>
     <string name="routines_extra">Extra</string>
+    <string name="routines_catch_up">Can be caught up</string>
+    <string name="routines_catch_up_hint">A day not done stays open after it is over and is shown on today\'s page until you tick it off or skip it, e.g. a daily puzzle.</string>
+    <plurals name="routines_overdue_title">
+        <item quantity="one">%d still open from earlier days</item>
+        <item quantity="other">%d still open from earlier days</item>
+    </plurals>
+    <string name="routines_overdue_show_all">Show all</string>
+    <string name="routines_overdue_close_all">Close all</string>
+    <string name="routines_overdue_close_title">Close all open days?</string>
+    <string name="routines_overdue_close_text">They are marked as skipped. You can still tick them off later under Routines.</string>
     <string name="routines_ignores_pauses">Go on during pauses</string>
     <string name="routines_ignores_pauses_hint">A pause for all routines leaves it alone, e.g. a medicine on vacation. A pause that names it still pauses it.</string>
     <string name="routines_pause_all_but">All routines except %1$s</string>

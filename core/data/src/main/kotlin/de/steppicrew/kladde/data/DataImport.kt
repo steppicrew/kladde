@@ -230,6 +230,7 @@ private fun JSONObject.routine() =
         inCalendar = optBoolean("inCalendar"),
         calendarTitle = text("calendarTitle"),
         dayPageOffset = int("dayPageOffset"),
+        catchUp = optBoolean("catchUp"),
     )
 
 private fun JSONObject.scheduleChange() =
