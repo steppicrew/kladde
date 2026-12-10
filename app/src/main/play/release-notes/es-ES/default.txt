@@ -1,2 +1,2 @@
-• Nuevo tipo de campo «Selección» con tus propias opciones, y el campo «Salud»: de 💪 en forma a 🛌 K.O., con el tipo y el nombre de una enfermedad
-• Comentarios en las rutinas, p. ej. por qué se omitió una
+• Rutinas que «se pueden recuperar»: un día no hecho sigue abierto y aparece en la página de hoy hasta que lo marques o lo cierres
+• Los días omitidos desaparecen del calendario

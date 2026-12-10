@@ -1,2 +1,2 @@
-• Neuer Feldtyp „Auswahl“ mit eigenen Optionen, und das fertige Feld „Gesundheit“: von 💪 Fit bis 🛌 K.O., mit Art und Name einer Krankheit
-• Kommentare zu Routinen, z. B. warum eine ausgelassen wurde
+• Routinen „Nachholen möglich“: ein nicht erledigter Tag bleibt offen und steht auf der Seite von heute, bis du ihn abhakst oder schließt
+• Ausgelassene Tage verschwinden aus dem Kalender

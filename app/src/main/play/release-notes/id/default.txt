@@ -1,2 +1,2 @@
-• Tipe kolom baru “Pilihan” dengan opsi Anda sendiri, dan kolom siap pakai “Kesehatan”: dari 💪 bugar hingga 🛌 tumbang, dengan jenis dan nama penyakit
-• Komentar pada rutinitas, mis. mengapa satu dilewati
+• Rutinitas yang bisa disusul: hari yang belum selesai tetap terbuka dan muncul di halaman hari ini sampai kamu mencentang atau menutupnya
+• Hari yang dilewati hilang dari kalender

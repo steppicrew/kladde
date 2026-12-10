@@ -1,2 +1,2 @@
-• New field type “Choice” with your own options, and the ready-made field “Health”: from 💪 fit to 🛌 knocked out, with the kind and name of an illness
-• Comments on routines, e.g. why one was skipped
+• Routines that “can be caught up”: a day not done stays open and is shown on today’s page until you tick it off or close it
+• Skipped days leave the calendar

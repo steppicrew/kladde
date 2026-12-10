@@ -1,2 +1,2 @@
-• Nieuw veldtype ‘Keuze’ met eigen opties, en het kant-en-klare veld ‘Gezondheid’: van 💪 fit tot 🛌 knock-out, met soort en naam van een ziekte
-• Opmerkingen bij routines, bijv. waarom er een is overgeslagen
+• Routines die je kunt inhalen: een dag die niet gedaan is blijft open en staat op de pagina van vandaag tot je hem afvinkt of sluit
+• Overgeslagen dagen verdwijnen uit de agenda

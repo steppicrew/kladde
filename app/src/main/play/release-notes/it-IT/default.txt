@@ -1,2 +1,2 @@
-• Nuovo tipo di campo «Scelta» con opzioni tue, e il campo «Salute»: da 💪 in forma a 🛌 K.O., con tipo e nome di una malattia
-• Commenti alle routine, es. perché ne hai saltata una
+• Routine «recuperabili»: un giorno non fatto resta aperto e compare nella pagina di oggi finché non lo spunti o lo chiudi
+• I giorni saltati spariscono dal calendario

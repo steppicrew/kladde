@@ -1,2 +1,2 @@
-• Kendi seçeneklerinle yeni “Seçim” alan türü ve hazır “Sağlık” alanı: 💪 formdadan 🛌 nakavta, hastalığın türü ve adıyla
-• Rutinlere yorumlar, ör. birinin neden atlandığı
+• Telafi edilebilen rutinler: yapılmayan bir gün açık kalır ve sen işaretleyene veya kapatana kadar bugünün sayfasında görünür
+• Atlanan günler takvimden kalkar

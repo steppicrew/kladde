@@ -1,2 +1,2 @@
-• Nouveau type de champ « Choix » avec vos propres options, et le champ « Santé » : de 💪 en forme à 🛌 K.-O., avec le type et le nom d’une maladie
-• Commentaires sur les routines, p. ex. pourquoi l’une a été sautée
+• Routines « rattrapables » : un jour non fait reste ouvert et figure sur la page d’aujourd’hui jusqu’à ce que tu le coches ou le fermes
+• Les jours que tu as passés disparaissent du calendrier

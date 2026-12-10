@@ -1,2 +1,2 @@
-• Novo tipo de campo “Escolha” com suas próprias opções, e o campo “Saúde”: de 💪 em forma a 🛌 nocauteado, com o tipo e o nome de uma doença
-• Comentários nas rotinas, ex.: por que uma foi pulada
+• Rotinas que “podem ser recuperadas”: um dia não feito continua aberto e aparece na página de hoje até você marcá-lo ou fechá-lo
+• Dias pulados saem do calendário

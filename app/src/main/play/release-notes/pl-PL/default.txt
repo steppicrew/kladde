@@ -1,2 +1,2 @@
-• Nowy typ pola „Wybór” z własnymi opcjami oraz gotowe pole „Zdrowie”: od 💪 w formie do 🛌 rozłożony, z rodzajem i nazwą choroby
-• Komentarze do rutyn, np. dlaczego jakąś pominięto
+• Rutyny, które można nadrobić: niewykonany dzień pozostaje otwarty i widać go na dzisiejszej stronie, dopóki go nie odhaczysz lub nie zamkniesz
+• Pominięte dni znikają z kalendarza
