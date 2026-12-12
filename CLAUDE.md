@@ -433,6 +433,11 @@ What Kladde does (`integration/adx`):
   main screen shows a counter while labels are open. Sender values always beat a label's
   defaults. The notification permission is asked for on Allow in `ConnectActivity`.
 - Revoking a sender: "Andere Apps" in the menu (`OtherAppsScreen`, `AdxReceiver.revoke`).
+- **Backfill** (2026-12-12): an op sent with `origin = BACKFILL` (a sender resending its history) that
+  has no entry under its id takes over a *live* entry of the same sender, stream, sub and instant
+  (`DataPointRepository.upsertBackfill`, `findBySameTime`), so history sent under new ids adds no
+  duplicates; later changes then follow the rev rule under the backfill id. Debug: `cmd adx:live` and
+  `cmd adx:backfill` play a made-up beer counter (`DemoBackfill`, log "adx demo: X of Y sent").
 
 **Locked vault — current behaviour (option B):** while the vault is locked, every
 `AdxStore` call throws `AdxBusyException`; the sender keeps the ops in its outbox and
