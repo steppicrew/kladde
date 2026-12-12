@@ -1,2 +1,3 @@
-• Routine «recuperabili»: un giorno non fatto resta aperto e compare nella pagina di oggi finché non lo spunti o lo chiudi
-• I giorni saltati spariscono dal calendario
+• Più promemoria per routine, anche giorni prima e a un orario proprio, così anche le routine senza orario possono ricordare
+• I giorni ancora da venire si possono spuntare in anticipo
+• Nel calendario una routine è ora un evento ricorrente invece di tanti eventi singoli

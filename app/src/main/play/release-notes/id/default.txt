@@ -1,2 +1,3 @@
-• Rutinitas yang bisa disusul: hari yang belum selesai tetap terbuka dan muncul di halaman hari ini sampai kamu mencentang atau menutupnya
-• Hari yang dilewati hilang dari kalender
+• Beberapa pengingat per rutinitas, juga beberapa hari sebelumnya dan pada waktunya sendiri, jadi rutinitas tanpa waktu pun bisa mengingatkan
+• Hari yang belum tiba bisa dicentang lebih awal
+• Di kalender, rutinitas kini satu acara berulang, bukan banyak acara terpisah

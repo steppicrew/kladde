@@ -1,2 +1,3 @@
-• Routines that “can be caught up”: a day not done stays open and is shown on today’s page until you tick it off or close it
-• Skipped days leave the calendar
+• Several reminders per routine, also days ahead and at a time of their own, so routines without a time can remind too
+• Days still to come can be ticked off ahead
+• In the calendar a routine is now one recurring event instead of many single ones

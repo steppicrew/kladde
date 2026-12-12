@@ -1,2 +1,3 @@
-• Rotinas que “podem ser recuperadas”: um dia não feito continua aberto e aparece na página de hoje até você marcá-lo ou fechá-lo
-• Dias pulados saem do calendário
+• Vários lembretes por rotina, também dias antes e em um horário próprio, assim rotinas sem horário também lembram
+• Dias que ainda virão podem ser marcados como feitos antes
+• No calendário, uma rotina agora é um evento recorrente em vez de muitos eventos avulsos

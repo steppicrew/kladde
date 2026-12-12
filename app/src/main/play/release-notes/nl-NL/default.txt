@@ -1,2 +1,3 @@
-• Routines die je kunt inhalen: een dag die niet gedaan is blijft open en staat op de pagina van vandaag tot je hem afvinkt of sluit
-• Overgeslagen dagen verdwijnen uit de agenda
+• Meerdere herinneringen per routine, ook dagen van tevoren en op een eigen tijd, zodat ook routines zonder tijd herinneren
+• Dagen die nog komen kun je al vooraf afvinken
+• In de agenda is een routine nu één terugkerende afspraak in plaats van veel losse

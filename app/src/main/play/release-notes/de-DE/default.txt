@@ -1,2 +1,3 @@
-• Routinen „Nachholen möglich“: ein nicht erledigter Tag bleibt offen und steht auf der Seite von heute, bis du ihn abhakst oder schließt
-• Ausgelassene Tage verschwinden aus dem Kalender
+• Mehrere Erinnerungen pro Routine, auch Tage vorher und zu einer eigenen Uhrzeit, so erinnern auch Routinen ohne Uhrzeit
+• Kommende Tage lassen sich schon vorher abhaken
+• Im Kalender ist eine Routine jetzt ein wiederkehrender Termin statt vieler einzelner

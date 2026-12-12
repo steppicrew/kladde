@@ -1,2 +1,3 @@
-• Telafi edilebilen rutinler: yapılmayan bir gün açık kalır ve sen işaretleyene veya kapatana kadar bugünün sayfasında görünür
-• Atlanan günler takvimden kalkar
+• Rutin başına birden fazla hatırlatıcı, günler öncesinden ve kendi saatinde de; böylece saati olmayan rutinler de hatırlatır
+• Henüz gelmemiş günler önceden işaretlenebilir
+• Takvimde bir rutin artık birçok tekil etkinlik yerine tek bir yinelenen etkinlik

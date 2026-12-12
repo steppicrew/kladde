@@ -1,2 +1,3 @@
-• Rutyny, które można nadrobić: niewykonany dzień pozostaje otwarty i widać go na dzisiejszej stronie, dopóki go nie odhaczysz lub nie zamkniesz
-• Pominięte dni znikają z kalendarza
+• Kilka przypomnień na rutynę, także kilka dni wcześniej i o własnej godzinie, więc przypominają też rutyny bez godziny
+• Nadchodzące dni można odhaczyć z wyprzedzeniem
+• W kalendarzu rutyna jest teraz jednym wydarzeniem cyklicznym zamiast wielu pojedynczych

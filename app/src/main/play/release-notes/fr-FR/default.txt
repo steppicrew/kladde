@@ -1,2 +1,3 @@
-• Routines « rattrapables » : un jour non fait reste ouvert et figure sur la page d’aujourd’hui jusqu’à ce que tu le coches ou le fermes
-• Les jours que tu as passés disparaissent du calendrier
+• Plusieurs rappels par routine, aussi des jours avant et à une heure à eux, ainsi les routines sans heure peuvent aussi rappeler
+• Les jours à venir peuvent être cochés à l’avance
+• Dans le calendrier, une routine est maintenant un événement récurrent au lieu de nombreux événements séparés
