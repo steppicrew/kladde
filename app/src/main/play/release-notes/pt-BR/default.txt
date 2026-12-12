@@ -1,3 +1,4 @@
 • Vários lembretes por rotina, também dias antes e em um horário próprio, assim rotinas sem horário também lembram
 • Dias que ainda virão podem ser marcados como feitos antes
 • No calendário, uma rotina agora é um evento recorrente em vez de muitos eventos avulsos
+• Registros de outros apps, ex. bebidas do Beer Counter, agora também no fim da página do dia

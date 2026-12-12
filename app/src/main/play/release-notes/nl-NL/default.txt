@@ -1,3 +1,4 @@
 • Meerdere herinneringen per routine, ook dagen van tevoren en op een eigen tijd, zodat ook routines zonder tijd herinneren
 • Dagen die nog komen kun je al vooraf afvinken
 • In de agenda is een routine nu één terugkerende afspraak in plaats van veel losse
+• Items van andere apps, bijv. drankjes uit Beer Counter, nu ook onderaan de dagpagina

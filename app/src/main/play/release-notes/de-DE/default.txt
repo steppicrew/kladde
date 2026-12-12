@@ -1,3 +1,4 @@
 • Mehrere Erinnerungen pro Routine, auch Tage vorher und zu einer eigenen Uhrzeit, so erinnern auch Routinen ohne Uhrzeit
 • Kommende Tage lassen sich schon vorher abhaken
 • Im Kalender ist eine Routine jetzt ein wiederkehrender Termin statt vieler einzelner
+• Einträge anderer Apps, z. B. Getränke aus Beer Counter, jetzt auch unten auf der Tagesseite

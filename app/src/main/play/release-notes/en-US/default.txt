@@ -1,3 +1,4 @@
 • Several reminders per routine, also days ahead and at a time of their own, so routines without a time can remind too
 • Days still to come can be ticked off ahead
 • In the calendar a routine is now one recurring event instead of many single ones
+• Entries from other apps, e.g. drinks from Beer Counter, now also at the bottom of the day page

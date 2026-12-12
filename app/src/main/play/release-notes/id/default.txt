@@ -1,3 +1,4 @@
 • Beberapa pengingat per rutinitas, juga beberapa hari sebelumnya dan pada waktunya sendiri, jadi rutinitas tanpa waktu pun bisa mengingatkan
 • Hari yang belum tiba bisa dicentang lebih awal
 • Di kalender, rutinitas kini satu acara berulang, bukan banyak acara terpisah
+• Entri dari aplikasi lain, mis. minuman dari Beer Counter, kini juga di bawah halaman hari

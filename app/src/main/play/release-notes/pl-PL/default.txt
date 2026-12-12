@@ -1,3 +1,4 @@
 • Kilka przypomnień na rutynę, także kilka dni wcześniej i o własnej godzinie, więc przypominają też rutyny bez godziny
 • Nadchodzące dni można odhaczyć z wyprzedzeniem
 • W kalendarzu rutyna jest teraz jednym wydarzeniem cyklicznym zamiast wielu pojedynczych
+• Wpisy z innych aplikacji, np. napoje z Beer Counter, teraz także na dole strony dnia

@@ -1,3 +1,4 @@
 • Più promemoria per routine, anche giorni prima e a un orario proprio, così anche le routine senza orario possono ricordare
 • I giorni ancora da venire si possono spuntare in anticipo
 • Nel calendario una routine è ora un evento ricorrente invece di tanti eventi singoli
+• Le voci di altre app, ad es. le bevande di Beer Counter, ora anche in fondo alla pagina del giorno

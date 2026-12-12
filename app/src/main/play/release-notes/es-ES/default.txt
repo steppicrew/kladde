@@ -1,3 +1,4 @@
 • Varios recordatorios por rutina, también días antes y a una hora propia, así también avisan las rutinas sin hora
 • Los días que aún vienen se pueden marcar como hechos de antemano
 • En el calendario, una rutina es ahora un evento recurrente en lugar de muchos sueltos
+• Las entradas de otras apps, p. ej. bebidas de Beer Counter, ahora también al final de la página del día
