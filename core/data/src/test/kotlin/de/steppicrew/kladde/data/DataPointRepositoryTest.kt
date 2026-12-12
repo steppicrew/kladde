@@ -99,4 +99,34 @@ class DataPointRepositoryTest {
 
         assertEquals(setOf("spare", "inside", "d$from", "d$to"), found)
     }
+
+    @Test
+    fun `a backfilled entry with a lost id takes over the live one at the same time, a second one stays its own`() {
+        val live = beer("p1", 1, "Pils").copy(source = ExternalSource("beer.app", "drinks.beer", "uuid-1", 1, "{}"))
+        points.upsertExternal(live)
+        val backfill = """{"origin":"backfill"}"""
+
+        fun sentAgain(
+            id: String,
+            sub: String = "Pils",
+        ) = beer(id, 1, sub).copy(source = ExternalSource("beer.app", "drinks.beer", "pils@$id", 1, backfill))
+
+        points.upsertBackfill(sentAgain("b1"))
+        assertEquals(listOf("p1"), recent().map { it.id })
+        assertEquals(1L, points.externalRev("beer.app", "drinks.beer", "pils@b1"))
+
+        // The same again: still one. A second drink at the same moment, or another sub-type, is added.
+        points.upsertBackfill(sentAgain("b1"))
+        points.upsertBackfill(sentAgain("b2"))
+        points.upsertBackfill(sentAgain("b3", sub = "Weizen"))
+        assertEquals(setOf("p1", "b2", "b3"), recent().map { it.id }.toSet())
+    }
+
+    @Test
+    fun `a live entry with a new id is never merged, even at the same time`() {
+        points.upsertExternal(beer("p1", 1, "Pils"))
+        points.upsertExternal(beer("p2", 1, "Pils").copy(source = ExternalSource("beer.app", "drinks.beer", "e2", 1, "{}")))
+
+        assertEquals(2, recent().size)
+    }
 }

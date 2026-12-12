@@ -100,6 +100,18 @@ internal interface DataPointDao {
     @Query("SELECT * FROM data_points WHERE deleted = 0 ORDER BY at DESC LIMIT :limit")
     fun observeRecent(limit: Int): Flow<List<DataPointEntity>>
 
+    /** Another app's live entries of [stream] at [at] (ms) with sub-type [subType] (null matches null), first stored first. */
+    @Query(
+        "SELECT * FROM data_points WHERE source_package = :packageName AND source_stream = :stream AND at = :at " +
+            "AND sub_type IS :subType AND deleted = 0 ORDER BY rowid",
+    )
+    fun findBySameTime(
+        packageName: String,
+        stream: String,
+        at: Long,
+        subType: String?,
+    ): List<DataPointEntity>
+
     @Query("SELECT * FROM data_points WHERE source_package = :packageName AND source_stream = :stream AND source_id = :sourceId")
     fun findBySource(
         packageName: String,

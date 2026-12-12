@@ -2,6 +2,7 @@ package de.steppicrew.kladde.adx
 
 import de.steppicrew.adx.AdxCodec
 import de.steppicrew.adx.AdxDelete
+import de.steppicrew.adx.AdxOrigin
 import de.steppicrew.adx.AdxUpsert
 import de.steppicrew.adx.receiver.AdxBusyException
 import de.steppicrew.adx.receiver.AdxConsent
@@ -55,7 +56,9 @@ class KladdeAdxStore(
         val tracker = trackerFor(sender, stream)
         val withSub = tracker.withSubType(op.sub)
         if (withSub !== tracker) trackers.save(withSub)
-        points.upsertExternal(AdxMapping.dataPoint(sender.packageName, tracker.id, tracker.unit, op, AdxCodec.encodeOp(op)))
+        val point = AdxMapping.dataPoint(sender.packageName, tracker.id, tracker.unit, op, AdxCodec.encodeOp(op))
+        // Sent again from the sender's history: may be an entry Kladde has under an id the sender lost.
+        if (op.origin == AdxOrigin.BACKFILL) points.upsertBackfill(point) else points.upsertExternal(point)
         op.sub?.let { key -> noteLabel(sender, stream, tracker, key) }
     }
 

@@ -206,6 +206,27 @@ class DataPointRepository(
         }
     }
 
+    /**
+     * Like [upsertExternal], for an entry another app sends again from its history (ADX backfill).
+     * One whose id is new here but that matches an entry of the same app and stream, with the same
+     * sub-type and time to the millisecond, is taken as that entry, sent live before under an id the
+     * app has since lost (Beer Counter dropped ids when it archived a round): it takes that entry over
+     * instead of adding a second one. An entry that came in by backfill itself is never taken over,
+     * so two drinks at the same moment stay two.
+     */
+    fun upsertBackfill(point: DataPoint) {
+        val source = requireNotNull(point.source) { "not an external data point" }
+        db.runInTransaction {
+            val dao = db.dataPoints()
+            val existing =
+                dao.findBySource(source.packageName, source.stream, source.externalId)
+                    ?: dao
+                        .findBySameTime(source.packageName, source.stream, point.at.toEpochMilli(), point.subType)
+                        .firstOrNull { !it.cameByBackfill() }
+            dao.save(point.copy(id = existing?.id ?: point.id).toEntity())
+        }
+    }
+
     /** Turns another app's entry into a tombstone that keeps [source]'s rev; values are cleared. */
     fun deleteExternal(
         newId: String,
@@ -442,3 +463,7 @@ class RoutineHistoryRepository(
     fun observeRecentDone(limit: Int): Flow<List<RoutineCompletion>> =
         db.routines().observeRecentDone(limit).map { list -> list.map { it.toModel() } }
 }
+
+/** Whether the op this entry was stored from was a backfill ("origin": "backfill" in ADX). */
+private fun DataPointEntity.cameByBackfill(): Boolean =
+    sourceRaw?.let { runCatching { org.json.JSONObject(it).optString("origin") == "backfill" }.getOrDefault(false) } == true
