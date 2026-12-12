@@ -2,3 +2,4 @@
 • Los días que aún vienen se pueden marcar como hechos de antemano
 • En el calendario, una rutina es ahora un evento recurrente en lugar de muchos sueltos
 • Las entradas de otras apps, p. ej. bebidas de Beer Counter, ahora también al final de la página del día
+• Hoy aparece en un círculo en la barra de días y el día elegido enmarcado; un texto abierto de noche se queda en su día

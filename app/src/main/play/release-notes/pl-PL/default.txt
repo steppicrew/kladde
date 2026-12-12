@@ -2,3 +2,4 @@
 • Nadchodzące dni można odhaczyć z wyprzedzeniem
 • W kalendarzu rutyna jest teraz jednym wydarzeniem cyklicznym zamiast wielu pojedynczych
 • Wpisy z innych aplikacji, np. napoje z Beer Counter, teraz także na dole strony dnia
+• Dziś jest zakreślone w pasku dni, wybrany dzień w ramce; tekst otwarty przez noc zostaje przy swoim dniu

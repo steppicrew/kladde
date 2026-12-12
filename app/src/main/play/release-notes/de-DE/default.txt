@@ -2,3 +2,4 @@
 • Kommende Tage lassen sich schon vorher abhaken
 • Im Kalender ist eine Routine jetzt ein wiederkehrender Termin statt vieler einzelner
 • Einträge anderer Apps, z. B. Getränke aus Beer Counter, jetzt auch unten auf der Tagesseite
+• Heute ist in der Tagesleiste eingekreist, der gewählte Tag umrandet; ein über Nacht offener Text bleibt beim richtigen Tag

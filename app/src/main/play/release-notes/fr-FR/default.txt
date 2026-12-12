@@ -2,3 +2,4 @@
 • Les jours à venir peuvent être cochés à l’avance
 • Dans le calendrier, une routine est maintenant un événement récurrent au lieu de nombreux événements séparés
 • Les entrées d'autres apps, p. ex. les boissons de Beer Counter, aussi en bas de la page du jour
+• Aujourd'hui est entouré, le jour choisi encadré ; un texte ouvert la nuit reste sur son jour

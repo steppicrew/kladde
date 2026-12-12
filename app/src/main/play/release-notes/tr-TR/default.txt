@@ -2,3 +2,4 @@
 • Henüz gelmemiş günler önceden işaretlenebilir
 • Takvimde bir rutin artık birçok tekil etkinlik yerine tek bir yinelenen etkinlik
 • Diğer uygulamalardan gelen kayıtlar, ör. Beer Counter'dan içecekler, artık gün sayfasının altında da
+• Gün şeridinde bugün daire içinde, seçilen gün çerçeveli; gece açık kalan metin kendi gününde kalır

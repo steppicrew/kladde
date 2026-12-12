@@ -2,3 +2,4 @@
 • Dias que ainda virão podem ser marcados como feitos antes
 • No calendário, uma rotina agora é um evento recorrente em vez de muitos eventos avulsos
 • Registros de outros apps, ex. bebidas do Beer Counter, agora também no fim da página do dia
+• Hoje aparece circulado na barra de dias e o dia escolhido emoldurado; um texto aberto durante a noite fica no seu dia

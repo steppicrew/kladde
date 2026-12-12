@@ -2,3 +2,4 @@
 • Days still to come can be ticked off ahead
 • In the calendar a routine is now one recurring event instead of many single ones
 • Entries from other apps, e.g. drinks from Beer Counter, now also at the bottom of the day page
+• Today is circled in the day strip, the chosen day framed; a text left open overnight stays on its day

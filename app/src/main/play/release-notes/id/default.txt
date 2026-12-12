@@ -2,3 +2,4 @@
 • Hari yang belum tiba bisa dicentang lebih awal
 • Di kalender, rutinitas kini satu acara berulang, bukan banyak acara terpisah
 • Entri dari aplikasi lain, mis. minuman dari Beer Counter, kini juga di bawah halaman hari
+• Hari ini dilingkari di bilah hari, hari yang dipilih diberi bingkai; teks yang terbuka semalaman tetap di harinya

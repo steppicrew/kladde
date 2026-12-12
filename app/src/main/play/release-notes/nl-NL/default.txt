@@ -2,3 +2,4 @@
 • Dagen die nog komen kun je al vooraf afvinken
 • In de agenda is een routine nu één terugkerende afspraak in plaats van veel losse
 • Items van andere apps, bijv. drankjes uit Beer Counter, nu ook onderaan de dagpagina
+• Vandaag is omcirkeld in de dagbalk, de gekozen dag omkaderd; een tekst die 's nachts open bleef blijft bij zijn dag
