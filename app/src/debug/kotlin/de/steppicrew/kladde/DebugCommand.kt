@@ -59,10 +59,19 @@ object DebugCommand {
                     .edit()
                     .putString("view", cmd.removePrefix("view:").uppercase())
                     .commit()
-            else -> if (tab == null) Log.w(TAG, "unknown cmd $cmd")
+            else -> other(app, cmd, tab)
         }
         Log.i(TAG, "cmd $cmd: vault ${app.vault.state.value}, gate ${if (app.gate.passed) "passed" else "closed"}")
         return tab
+    }
+
+    /** A tab, the beer counter demo ([DemoBackfill]), or a cmd nobody knows. */
+    private fun other(
+        app: KladdeApp,
+        cmd: String,
+        tab: MainTab?,
+    ) {
+        if (tab == null && !DemoBackfill.run(app, cmd)) Log.w(TAG, "unknown cmd $cmd")
     }
 
     /**
