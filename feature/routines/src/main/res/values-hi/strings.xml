@@ -120,6 +120,15 @@
         <item quantity="one">%d मिनट पहले</item>
         <item quantity="other">%d मिनट पहले</item>
     </plurals>
+    <string name="routines_remind_add">रिमाइंडर जोड़ें</string>
+    <string name="routines_remind_on_day">उसी दिन</string>
+    <plurals name="routines_remind_days_before">
+        <item quantity="one">%d दिन पहले</item>
+        <item quantity="other">%d दिन पहले</item>
+    </plurals>
+    <string name="routines_remind_clock">%1$s बजे</string>
+    <string name="routines_remind_other_time">दूसरा समय…</string>
+    <string name="routines_remind_remove">रिमाइंडर हटाएँ</string>
     <string name="routines_remind_later">10 मिनट में</string>
     <string name="routines_reminder_channel">रिमाइंडर</string>
     <string name="routines_reminder_channel_description">दिनचर्या के रिमाइंडर, हो गया और छोड़ें के साथ</string>

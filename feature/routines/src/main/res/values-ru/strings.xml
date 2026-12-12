@@ -124,6 +124,17 @@
         <item quantity="many">За %d минут</item>
         <item quantity="other">За %d минуты</item>
     </plurals>
+    <string name="routines_remind_add">Добавить напоминание</string>
+    <string name="routines_remind_on_day">В тот же день</string>
+    <plurals name="routines_remind_days_before">
+        <item quantity="one">За %d день</item>
+        <item quantity="few">За %d дня</item>
+        <item quantity="many">За %d дней</item>
+        <item quantity="other">За %d дня</item>
+    </plurals>
+    <string name="routines_remind_clock">В %1$s</string>
+    <string name="routines_remind_other_time">Другое время…</string>
+    <string name="routines_remind_remove">Удалить напоминание</string>
     <string name="routines_remind_later">Через 10 мин</string>
     <string name="routines_reminder_channel">Напоминания</string>
     <string name="routines_reminder_channel_description">Напоминания о рутинах, с «Сделано» и «Пропустить»</string>

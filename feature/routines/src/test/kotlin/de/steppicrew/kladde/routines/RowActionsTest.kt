@@ -41,14 +41,14 @@ class RowActionsTest {
     }
 
     @Test
-    fun `a day still to come can only be skipped, which cancels it`() {
-        assertEquals(listOf(RowAction.CANCEL_ONCE), actions(OccurrenceStatus.OPEN, today.plusDays(1)))
+    fun `a day still to come can be done ahead, or skipped, which cancels it`() {
+        assertEquals(listOf(RowAction.DONE, RowAction.CANCEL_ONCE), actions(OccurrenceStatus.OPEN, today.plusDays(2)))
         assertEquals(listOf(RowAction.RESTORE), actions(OccurrenceStatus.CANCELLED, today.plusDays(1)))
     }
 
     @Test
-    fun `an extra day still to come has no button, it is removed from its menu`() {
-        assertEquals(emptyList<RowAction>(), actions(OccurrenceStatus.OPEN, today.plusDays(1), isExtra = true))
+    fun `an extra day still to come can be done ahead, it is removed from its menu`() {
+        assertEquals(listOf(RowAction.DONE), actions(OccurrenceStatus.OPEN, today.plusDays(1), isExtra = true))
     }
 
     @Test

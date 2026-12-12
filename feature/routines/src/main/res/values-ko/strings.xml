@@ -118,6 +118,14 @@
     <plurals name="routines_remind_minutes_before">
         <item quantity="other">%d분 전</item>
     </plurals>
+    <string name="routines_remind_add">알림 추가</string>
+    <string name="routines_remind_on_day">당일</string>
+    <plurals name="routines_remind_days_before">
+        <item quantity="other">%d일 전</item>
+    </plurals>
+    <string name="routines_remind_clock">%1$s에</string>
+    <string name="routines_remind_other_time">다른 시간…</string>
+    <string name="routines_remind_remove">알림 삭제</string>
     <string name="routines_remind_later">10분 후</string>
     <string name="routines_reminder_channel">알림</string>
     <string name="routines_reminder_channel_description">루틴 알림(완료, 건너뛰기 포함)</string>

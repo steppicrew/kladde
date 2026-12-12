@@ -117,7 +117,7 @@ internal data class RoutineEntity(
     @ColumnInfo(name = "ignores_pauses", defaultValue = "0") val ignoresPauses: Boolean,
     /** A zone ID for a routine bound to a zone; null for floating time. */
     @ColumnInfo(name = "time_zone") val timeZone: String? = null,
-    /** Minutes before its time a reminder comes; null for no reminder. */
+    /** Unused since 25, always null: up to 24 the one reminder, in minutes before the time; now in [reminders]. */
     @ColumnInfo(name = "remind_before") val remindBefore: Int? = null,
     /** Copied into the phone's calendar. */
     @ColumnInfo(name = "in_calendar", defaultValue = "0") val inCalendar: Boolean = false,
@@ -127,6 +127,8 @@ internal data class RoutineEntity(
     @ColumnInfo(name = "day_page_offset") val dayPageOffset: Int? = null,
     /** A day not done stays open after it is over. */
     @ColumnInfo(name = "catch_up", defaultValue = "0") val catchUp: Boolean = false,
+    /** Its reminders, written by [encodeReminders]; null for none. */
+    val reminders: String? = null,
 )
 
 /** Done or skipped for one occurrence; the date is ISO yyyy-MM-dd, so text order is date order. */

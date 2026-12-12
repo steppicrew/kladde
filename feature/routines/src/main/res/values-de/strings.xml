@@ -120,6 +120,15 @@
         <item quantity="one">%d Minute vorher</item>
         <item quantity="other">%d Minuten vorher</item>
     </plurals>
+    <string name="routines_remind_add">Erinnerung hinzufügen</string>
+    <string name="routines_remind_on_day">Am Tag</string>
+    <plurals name="routines_remind_days_before">
+        <item quantity="one">%d Tag vorher</item>
+        <item quantity="other">%d Tage vorher</item>
+    </plurals>
+    <string name="routines_remind_clock">Um %1$s</string>
+    <string name="routines_remind_other_time">Andere Uhrzeit …</string>
+    <string name="routines_remind_remove">Erinnerung entfernen</string>
     <string name="routines_remind_later">In 10 Min.</string>
     <string name="routines_reminder_channel">Erinnerungen</string>
     <string name="routines_reminder_channel_description">Erinnerungen an Routinen, mit Erledigt und Auslassen</string>

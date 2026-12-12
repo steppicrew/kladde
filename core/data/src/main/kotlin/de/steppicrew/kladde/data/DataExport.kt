@@ -139,7 +139,14 @@ private fun RoutineEntity.json() =
         "checkable" to checkable,
         "createdAt" to createdAt.instant(),
         "ignoresPauses" to ignoresPauses,
-        "remindMinutesBefore" to remindBefore,
+        "reminders" to
+            decodeReminders(reminders).array {
+                obj(
+                    "daysBefore" to it.daysBefore,
+                    "at" to it.at?.toString(),
+                    "minutesBefore" to if (it.at == null) it.minutesBefore else null,
+                )
+            },
         "inCalendar" to inCalendar,
         "calendarTitle" to calendarTitle,
         "dayPageOffset" to dayPageOffset,

@@ -122,6 +122,16 @@
         <item quantity="many">%d minuti prima</item>
         <item quantity="other">%d minuti prima</item>
     </plurals>
+    <string name="routines_remind_add">Aggiungi promemoria</string>
+    <string name="routines_remind_on_day">Il giorno stesso</string>
+    <plurals name="routines_remind_days_before">
+        <item quantity="one">%d giorno prima</item>
+        <item quantity="many">%d giorni prima</item>
+        <item quantity="other">%d giorni prima</item>
+    </plurals>
+    <string name="routines_remind_clock">Alle %1$s</string>
+    <string name="routines_remind_other_time">Altro orario…</string>
+    <string name="routines_remind_remove">Rimuovi promemoria</string>
     <string name="routines_remind_later">Tra 10 min</string>
     <string name="routines_reminder_channel">Promemoria</string>
     <string name="routines_reminder_channel_description">Promemoria delle routine, con Fatto e Salta</string>

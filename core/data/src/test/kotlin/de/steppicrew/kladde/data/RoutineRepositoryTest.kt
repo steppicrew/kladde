@@ -9,6 +9,7 @@ import de.steppicrew.kladde.model.Routine
 import de.steppicrew.kladde.model.RoutineCompletion
 import de.steppicrew.kladde.model.RoutineExtra
 import de.steppicrew.kladde.model.RoutinePause
+import de.steppicrew.kladde.model.RoutineReminder
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -19,7 +20,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.time.DayOfWeek
-import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -100,10 +100,19 @@ class RoutineRepositoryTest {
     }
 
     @Test
-    fun `a reminder is stored in minutes before the time`() {
-        routines.save(sport.copy(remindBefore = Duration.ofMinutes(15)))
+    fun `reminders are stored, before the time and at a clock time days before`() {
+        val reminders = listOf(RoutineReminder(minutesBefore = 15), RoutineReminder(daysBefore = 2, at = LocalTime.of(9, 0)))
+        routines.save(sport.copy(reminders = reminders))
 
-        assertEquals(Duration.ofMinutes(15), all().single().remindBefore)
+        assertEquals(reminders, all().single().reminders)
+        routines.save(sport.copy(reminders = emptyList()))
+        assertEquals(emptyList<RoutineReminder>(), all().single().reminders)
+    }
+
+    @Test
+    fun `an unreadable stored reminder is left out, the rest kept`() {
+        assertEquals(listOf(RoutineReminder(1, LocalTime.of(8, 30))), decodeReminders("x9,d1@08:30,d-1m5"))
+        assertEquals(emptyList<RoutineReminder>(), decodeReminders(null))
     }
 
     @Test

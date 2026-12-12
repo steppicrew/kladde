@@ -120,6 +120,15 @@
         <item quantity="one">%d dakika önce</item>
         <item quantity="other">%d dakika önce</item>
     </plurals>
+    <string name="routines_remind_add">Hatırlatıcı ekle</string>
+    <string name="routines_remind_on_day">O gün</string>
+    <plurals name="routines_remind_days_before">
+        <item quantity="one">%d gün önce</item>
+        <item quantity="other">%d gün önce</item>
+    </plurals>
+    <string name="routines_remind_clock">Saat %1$s</string>
+    <string name="routines_remind_other_time">Başka saat…</string>
+    <string name="routines_remind_remove">Hatırlatıcıyı kaldır</string>
     <string name="routines_remind_later">10 dk sonra</string>
     <string name="routines_reminder_channel">Hatırlatıcılar</string>
     <string name="routines_reminder_channel_description">Rutin hatırlatıcıları, Yapıldı ve Atla ile</string>

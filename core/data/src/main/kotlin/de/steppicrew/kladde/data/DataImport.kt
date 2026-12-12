@@ -2,9 +2,11 @@
 
 package de.steppicrew.kladde.data
 
+import de.steppicrew.kladde.model.RoutineReminder
 import org.json.JSONException
 import org.json.JSONObject
 import java.time.Instant
+import java.time.LocalTime
 import java.time.format.DateTimeParseException
 
 /**
@@ -226,12 +228,26 @@ private fun JSONObject.routine() =
         createdAt = millis("createdAt"),
         ignoresPauses = optBoolean("ignoresPauses"),
         timeZone = text("timeZone"),
-        remindBefore = int("remindMinutesBefore"),
+        reminders = reminders(),
         inCalendar = optBoolean("inCalendar"),
         calendarTitle = text("calendarTitle"),
         dayPageOffset = int("dayPageOffset"),
         catchUp = optBoolean("catchUp"),
     )
+
+/** "reminders", or the one "remindMinutesBefore" of a file from before 1.0.6. */
+private fun JSONObject.reminders(): String? =
+    if (has("reminders")) {
+        encodeReminders(
+            rows("reminders").mapNotNull {
+                runCatching {
+                    RoutineReminder(it.optInt("daysBefore"), it.text("at")?.let(LocalTime::parse), it.int("minutesBefore") ?: 0)
+                }.getOrNull()
+            },
+        )
+    } else {
+        int("remindMinutesBefore")?.let { encodeReminders(listOf(RoutineReminder(minutesBefore = it))) }
+    }
 
 private fun JSONObject.scheduleChange() =
     ScheduleVersionEntity(getString("routineId"), getString("validFrom"), getString("rrule"), text("time"))

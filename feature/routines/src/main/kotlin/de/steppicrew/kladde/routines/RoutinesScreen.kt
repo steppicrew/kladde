@@ -23,6 +23,7 @@ import de.steppicrew.kladde.model.RoutineCompletion
 import de.steppicrew.kladde.model.RoutineExtra
 import de.steppicrew.kladde.model.RoutinePause
 import de.steppicrew.kladde.model.RoutinePlan
+import de.steppicrew.kladde.model.canRemind
 import de.steppicrew.kladde.model.wouldCycle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -98,7 +99,7 @@ fun RoutinesScreen(
                 activePause = pauses.firstOrNull { it.isOn(today) },
                 repository,
                 extraRepository,
-                hints = { ReminderHints(reminders, routines.any(Routine::reminds)) },
+                hints = { ReminderHints(reminders, routines.any { it.canRemind() }) },
                 io = ::io,
                 onOpenDay = onOpenDay,
                 onPage = { page = it },
@@ -210,9 +211,6 @@ internal fun rememberPlan(
     }
 }
 
-/** Has a reminder that can come: one set, and a time on some schedule. */
-private fun Routine.reminds(): Boolean = remindBefore != null && schedules.any { it.time != null }
-
 private const val MINUTE_MS = 60_000L
 
 /** Today, moving on to the next day at midnight while the screen is open. */
@@ -227,14 +225,17 @@ internal fun rememberToday(): LocalDate {
     return today
 }
 
-/** Records done at [time] on the occurrence's day, e.g. earlier than "Erledigt" was tapped. */
+/** Records done at [time] on the occurrence's day (or the day it was done ahead), e.g. earlier than "Erledigt" was tapped. */
 internal fun RoutineRepository.doneAt(
     occurrence: Occurrence,
     time: LocalTime,
 ) {
     val zone = ZoneId.systemDefault()
+    val today = LocalDate.now(zone)
+    // Done ahead of its day: on the day it was done, not on one still to come.
+    val day = if (occurrence.date.isAfter(today)) occurrence.doneAt?.atZone(zone)?.toLocalDate() ?: today else occurrence.date
     val at =
-        occurrence.date
+        day
             .atTime(time)
             .atZone(zone)
             .toInstant()

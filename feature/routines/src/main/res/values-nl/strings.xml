@@ -120,6 +120,15 @@
         <item quantity="one">%d minuut van tevoren</item>
         <item quantity="other">%d minuten van tevoren</item>
     </plurals>
+    <string name="routines_remind_add">Herinnering toevoegen</string>
+    <string name="routines_remind_on_day">Op de dag zelf</string>
+    <plurals name="routines_remind_days_before">
+        <item quantity="one">%d dag ervoor</item>
+        <item quantity="other">%d dagen ervoor</item>
+    </plurals>
+    <string name="routines_remind_clock">Om %1$s</string>
+    <string name="routines_remind_other_time">Andere tijd…</string>
+    <string name="routines_remind_remove">Herinnering verwijderen</string>
     <string name="routines_remind_later">Over 10 min</string>
     <string name="routines_reminder_channel">Herinneringen</string>
     <string name="routines_reminder_channel_description">Herinneringen voor routines, met Gedaan en Overslaan</string>

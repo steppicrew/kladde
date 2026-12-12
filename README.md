@@ -13,7 +13,7 @@ no internet permission, no ads, no analytics, and its database is encrypted.
   weather, health (how you feel, the illness and its kind) and sleep.
 - **Routines:** recurring tasks and events ("sport every day at 18:00 except Wednesday"), ticked off
   as done or skipped, with comments, days that can be caught up later, conditions ("not on days
-  with …"), single moves and cancellations, pauses and vacations, reminders, and an optional local
+  with …"), single moves and cancellations, pauses and vacations, reminders (several per routine, also days ahead), and an optional local
   calendar.
 - **Entries:** one card per day with the rating, the fields, the text, routines and entries from
   other apps.

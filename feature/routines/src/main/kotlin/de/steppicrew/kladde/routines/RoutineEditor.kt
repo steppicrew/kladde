@@ -26,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import de.steppicrew.kladde.model.Routine
+import de.steppicrew.kladde.model.RoutineReminder
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalTime
@@ -87,7 +88,7 @@ internal fun RoutineEditor(
     }
 }
 
-/** What holds for every schedule: the time zone and reminder (when some card has a time), ticking off, pauses. */
+/** What holds for every schedule: the time zone (when some card has a time), reminders, ticking off, pauses. */
 @Composable
 private fun ZoneAndTicking(
     draft: RoutineDraft,
@@ -101,8 +102,8 @@ private fun ZoneAndTicking(
                 onChange(draft.copy(timeZone = if (bound) ZoneId.systemDefault().id else null))
             }
             if (zone != null) OutlinedButton(onClick = onPickZone) { Text(zone) }
-            ReminderFields(draft.remindBefore) { onChange(draft.copy(remindBefore = it)) }
         }
+        ReminderFields(draft.reminders, draft.hasTime) { onChange(draft.copy(reminders = it)) }
         SwitchRow(R.string.routines_checkable, R.string.routines_checkable_hint, draft.checkable) { onChange(draft.copy(checkable = it)) }
         if (draft.checkable) {
             SwitchRow(R.string.routines_catch_up, R.string.routines_catch_up_hint, draft.catchUp) { onChange(draft.copy(catchUp = it)) }
@@ -202,7 +203,7 @@ private val DraftSaver =
                 it.timeZone,
                 it.blockers.toList(),
                 it.groups.toList(),
-                it.remindBefore,
+                it.reminders.map { r -> listOf(r.daysBefore, r.at?.toString(), r.minutesBefore) },
                 it.inCalendar,
                 it.calendarTitle,
                 it.dayPageOffset,
@@ -219,7 +220,10 @@ private val DraftSaver =
                 timeZone = values[4] as String?,
                 blockers = (values[5] as List<String>).toSet(),
                 groups = (values[6] as List<String>).toSet(),
-                remindBefore = values[7] as Int?,
+                reminders =
+                    (values[7] as List<List<Any?>>).map { (days, at, minutes) ->
+                        RoutineReminder(days as Int, (at as String?)?.let(LocalTime::parse), minutes as Int)
+                    },
                 inCalendar = values[8] as Boolean,
                 calendarTitle = values[9] as String,
                 dayPageOffset = values[10] as Int?,

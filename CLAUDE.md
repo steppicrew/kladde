@@ -160,7 +160,7 @@ empty RRULE).
   RRULE subset), `BlockRule`, `OccurrenceOverride`, `RoutinePause` and `RoutinePlan`
   (which derives every day's status) in `core/model`; tables `routines`,
   `routine_completions` (DB 4), `block_rules` (5), `occurrence_overrides` (6),
-  `routine_pauses` (7), `routine_extras` (8), `routine_schedule_versions` (9), `routines.catch_up` (24),
+  `routine_pauses` (7), `routine_extras` (8), `routine_schedule_versions` (9), `routines.catch_up` (24), `routines.reminders` (25),
   `routines.ignores_pauses` (10), `occurrence_overrides.new_time` + `routine_completions.done_at`
   (11), `routines.time_zone` (12), `routine_groups` (13), `routine_pauses.groups` (14); DB 15
   turned schedules around (16 adds `routines.remind_before`): the `routines` row holds the base schedule (from `start_date`),
@@ -181,7 +181,14 @@ empty RRULE).
   "Erledigt"; so can a past `SKIPPED` one.
   Reminders (DB 16, `routines.remind_before` in minutes, null = off; decided 2026-11-26): per
   routine on/off and at the time or 5/15/30/60 min before, only for routines with a time; new
-  routines default on, existing ones stayed off. `nextReminders` in `core/model` finds each
+  routines default on, existing ones stayed off. Several reminders per routine (2026-12-12, DB 25,
+  `routines.reminders`, `RoutineReminder`; remind_before moved there and is unused): each on the day
+  or 1/2/3/7 days before, at the routine's time minus 0–60 min or at a clock time of its own, so a
+  routine without a time can remind too ("Steuererklärung" on the 10th: 2 days, 1 day before and on
+  the day at 9:00). Only the occurrence's next reminder has an alarm; one notification per
+  occurrence, so a later reminder while the last is still on show updates it quietly
+  (`setOnlyAlertOnce`), and one swiped away comes back with sound. Done or skipped ends them; a day
+  still to come can be ticked "Erledigt" ahead (in the app and from the notification). `nextReminders` in `core/model` finds each
   routine's next open occurrence or event (moved time, own zone if bound); `Reminders` keeps one
   `AlarmManager` alarm per routine, set again on every change to routines (watched in `KladdeApp`),
   boot, update, clock/zone change and exact-alarm permission change (`RescheduleReceiver`). Exact

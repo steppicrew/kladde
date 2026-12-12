@@ -71,7 +71,7 @@ private fun routineSummary(
     return listOfNotNull(
         repeatText(card),
         schedule.time?.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)),
-        stringResource(R.string.routines_all_reminder).takeIf { routine.remindBefore != null && schedule.time != null },
+        stringResource(R.string.routines_all_reminder).takeIf { routine.reminders.any { !it.isRelative || schedule.time != null } },
         stringResource(R.string.routines_all_calendar).takeIf { routine.inCalendar },
         routine.groups
             .sorted()

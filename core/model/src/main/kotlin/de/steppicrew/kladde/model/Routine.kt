@@ -1,6 +1,5 @@
 package de.steppicrew.kladde.model
 
-import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -55,8 +54,8 @@ data class Routine(
     val timeZone: ZoneId? = null,
     /** Groups such as "Arbeit" or "Privat", e.g. to pause all work routines at once. */
     val groups: Set<String> = emptySet(),
-    /** How long before its time a reminder comes (zero: at the time); null for no reminder. Needs a time. */
-    val remindBefore: Duration? = null,
+    /** Its reminders, each for every occurrence ([RoutineReminder]); empty for none. */
+    val reminders: List<RoutineReminder> = emptyList(),
     /** Copied into the phone's calendar (one way, see [calendarEvents]); off unless the user turns it on. */
     val inCalendar: Boolean = false,
     /** The title its calendar events get in place of [title], e.g. a vaguer one; null or blank for [title]. */
@@ -117,6 +116,24 @@ data class Routine(
         val start = maxOf(from, startDate)
         return withSchedules(schedules.filter { it.validFrom.isBefore(start) } + ScheduleVersion(start, recurrence, time))
     }
+}
+
+/**
+ * One reminder of a routine, [daysBefore] days before an occurrence's day: at the clock time [at]
+ * (wall-clock time wherever the device is), or with [at] null [minutesBefore] minutes before the
+ * occurrence's own time, which needs a routine with a time.
+ */
+data class RoutineReminder(
+    val daysBefore: Int = 0,
+    val at: LocalTime? = null,
+    val minutesBefore: Int = 0,
+) {
+    init {
+        require(daysBefore >= 0 && minutesBefore >= 0) { "a reminder comes before, not after" }
+    }
+
+    /** Needs the occurrence's own time. */
+    val isRelative: Boolean get() = at == null
 }
 
 enum class CompletionStatus {

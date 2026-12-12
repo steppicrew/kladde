@@ -15,6 +15,7 @@ import de.steppicrew.kladde.model.Recurrence
 import de.steppicrew.kladde.model.Routine
 import de.steppicrew.kladde.model.RoutineCompletion
 import de.steppicrew.kladde.model.RoutinePause
+import de.steppicrew.kladde.model.RoutineReminder
 import de.steppicrew.kladde.model.Tracker
 import de.steppicrew.kladde.model.TrackerRole
 import de.steppicrew.kladde.model.TrackerSource
@@ -23,7 +24,6 @@ import de.steppicrew.kladde.model.WEATHER_SKIES
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import java.time.DayOfWeek
-import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -117,14 +117,14 @@ object DemoData {
                 recurrence: Recurrence,
                 time: LocalTime?,
                 checkable: Boolean = true,
-            ) = Routine(id, title, recurrence, start, time, checkable, created, remindBefore = Duration.ZERO)
+            ) = Routine(id, title, recurrence, start, time, checkable, created, reminders = listOf(RoutineReminder()))
 
             val routines =
                 listOf(
                     routine("sport", sport, Recurrence.Daily, LocalTime.of(18, 0)),
                     routine("choir", choir, Recurrence.Weekly(setOf(DayOfWeek.WEDNESDAY)), LocalTime.of(19, 30), checkable = false),
                     routine("pressure", pressure, Recurrence.Daily, LocalTime.of(8, 0)),
-                    routine("reading", reading, Recurrence.Daily, LocalTime.of(21, 30)).copy(remindBefore = null),
+                    routine("reading", reading, Recurrence.Daily, LocalTime.of(21, 30)).copy(reminders = emptyList()),
                     routine(
                         "bins",
                         bins,

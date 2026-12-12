@@ -118,6 +118,14 @@
     <plurals name="routines_remind_minutes_before">
         <item quantity="other">%d menit sebelumnya</item>
     </plurals>
+    <string name="routines_remind_add">Tambah pengingat</string>
+    <string name="routines_remind_on_day">Pada harinya</string>
+    <plurals name="routines_remind_days_before">
+        <item quantity="other">%d hari sebelumnya</item>
+    </plurals>
+    <string name="routines_remind_clock">Pukul %1$s</string>
+    <string name="routines_remind_other_time">Waktu lain…</string>
+    <string name="routines_remind_remove">Hapus pengingat</string>
     <string name="routines_remind_later">Dalam 10 menit</string>
     <string name="routines_reminder_channel">Pengingat</string>
     <string name="routines_reminder_channel_description">Pengingat rutinitas dengan Selesai dan Lewati</string>

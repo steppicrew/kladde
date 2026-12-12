@@ -10,6 +10,7 @@ import de.steppicrew.kladde.model.Routine
 import de.steppicrew.kladde.model.RoutineCompletion
 import de.steppicrew.kladde.model.RoutineExtra
 import de.steppicrew.kladde.model.RoutinePause
+import de.steppicrew.kladde.model.RoutineReminder
 import de.steppicrew.kladde.model.SubTypeLabel
 import de.steppicrew.kladde.model.SubTypeLabelStatus
 import de.steppicrew.kladde.model.Tracker
@@ -86,7 +87,7 @@ class DataImportTest {
         val routines = RoutineRepository(old)
         routines.save(
             Routine("r", "Sport", Recurrence.Daily, day, LocalTime.of(18, 0), true, Instant.EPOCH, groups = setOf("Privat"))
-                .copy(catchUp = true),
+                .copy(catchUp = true, reminders = listOf(RoutineReminder(minutesBefore = 5), RoutineReminder(2, LocalTime.of(9, 0)))),
             blockers = setOf("choir"),
         )
         routines.complete(RoutineCompletion("r", day, CompletionStatus.DONE, at, zone, at))

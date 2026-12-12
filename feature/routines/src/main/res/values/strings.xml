@@ -120,6 +120,15 @@
         <item quantity="one">%d minute before</item>
         <item quantity="other">%d minutes before</item>
     </plurals>
+    <string name="routines_remind_add">Add reminder</string>
+    <string name="routines_remind_on_day">On the day</string>
+    <plurals name="routines_remind_days_before">
+        <item quantity="one">%d day before</item>
+        <item quantity="other">%d days before</item>
+    </plurals>
+    <string name="routines_remind_clock">At %1$s</string>
+    <string name="routines_remind_other_time">Other time…</string>
+    <string name="routines_remind_remove">Remove reminder</string>
     <string name="routines_remind_later">In 10 min</string>
     <string name="routines_reminder_channel">Reminders</string>
     <string name="routines_reminder_channel_description">Reminders for routines, with Done and Skip</string>

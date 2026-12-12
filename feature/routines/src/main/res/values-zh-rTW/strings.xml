@@ -118,6 +118,14 @@
     <plurals name="routines_remind_minutes_before">
         <item quantity="other">提前 %d 分鐘</item>
     </plurals>
+    <string name="routines_remind_add">新增提醒</string>
+    <string name="routines_remind_on_day">當天</string>
+    <plurals name="routines_remind_days_before">
+        <item quantity="other">提前 %d 天</item>
+    </plurals>
+    <string name="routines_remind_clock">%1$s</string>
+    <string name="routines_remind_other_time">其他時間…</string>
+    <string name="routines_remind_remove">移除提醒</string>
     <string name="routines_remind_later">10 分鐘後</string>
     <string name="routines_reminder_channel">提醒</string>
     <string name="routines_reminder_channel_description">例行事項提醒，附有「完成」和「略過」</string>

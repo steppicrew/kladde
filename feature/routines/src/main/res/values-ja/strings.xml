@@ -118,6 +118,14 @@
     <plurals name="routines_remind_minutes_before">
         <item quantity="other">%d 分前</item>
     </plurals>
+    <string name="routines_remind_add">リマインダーを追加</string>
+    <string name="routines_remind_on_day">当日</string>
+    <plurals name="routines_remind_days_before">
+        <item quantity="other">%d日前</item>
+    </plurals>
+    <string name="routines_remind_clock">%1$s に</string>
+    <string name="routines_remind_other_time">別の時刻…</string>
+    <string name="routines_remind_remove">リマインダーを削除</string>
     <string name="routines_remind_later">10 分後</string>
     <string name="routines_reminder_channel">リマインダー</string>
     <string name="routines_reminder_channel_description">ルーティンのリマインダー（完了・スキップ付き）</string>

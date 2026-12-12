@@ -3,6 +3,7 @@ package de.steppicrew.kladde.routines
 import de.steppicrew.kladde.model.BlockRule
 import de.steppicrew.kladde.model.NthWeekday
 import de.steppicrew.kladde.model.Recurrence
+import de.steppicrew.kladde.model.RoutineReminder
 import de.steppicrew.kladde.model.ScheduleVersion
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -10,7 +11,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.DayOfWeek
-import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -194,14 +194,16 @@ class RoutineFormTest {
     }
 
     @Test
-    fun `a reminder is kept through the form, and needs a time`() {
-        val timed = RoutineDraft("Sport", listOf(ScheduleDraft(today, time = LocalTime.of(18, 0))), remindBefore = 15)
+    fun `reminders are kept through the form, ones before the time need a time`() {
+        val before = RoutineReminder(minutesBefore = 15)
+        val ahead = RoutineReminder(daysBefore = 2, at = LocalTime.of(9, 0))
+        val timed = RoutineDraft("Sport", listOf(ScheduleDraft(today, time = LocalTime.of(18, 0))), reminders = listOf(before, ahead))
         val sport = timed.toRoutine("r1", now)!!
 
-        assertEquals(Duration.ofMinutes(15), sport.remindBefore)
+        assertEquals(listOf(before, ahead), sport.reminders)
         assertEquals(timed, RoutineDraft.of(sport))
-        assertNull(timed.copy(schedules = listOf(ScheduleDraft(today))).toRoutine("r1", now)!!.remindBefore)
-        assertEquals(0, RoutineDraft.new(today).remindBefore)
+        assertEquals(listOf(ahead), timed.copy(schedules = listOf(ScheduleDraft(today))).toRoutine("r1", now)!!.reminders)
+        assertEquals(listOf(RoutineReminder()), RoutineDraft.new(today).reminders)
     }
 
     @Test

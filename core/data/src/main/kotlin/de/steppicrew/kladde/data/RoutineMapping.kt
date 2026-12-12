@@ -5,8 +5,8 @@ import de.steppicrew.kladde.model.Recurrence
 import de.steppicrew.kladde.model.Routine
 import de.steppicrew.kladde.model.RoutineCompletion
 import de.steppicrew.kladde.model.RoutinePause
+import de.steppicrew.kladde.model.RoutineReminder
 import de.steppicrew.kladde.model.ScheduleVersion
-import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -28,7 +28,7 @@ internal fun RoutineEntity.toModel(
             createdAt = Instant.ofEpochMilli(createdAt),
             ignoresPauses = ignoresPauses,
             groups = groups,
-            remindBefore = remindBefore?.let { Duration.ofMinutes(it.toLong()) },
+            reminders = decodeReminders(reminders),
             inCalendar = inCalendar,
             calendarTitle = calendarTitle,
             dayPageOffset = dayPageOffset,
@@ -59,7 +59,7 @@ internal fun Routine.toEntity() =
         createdAt = createdAt.toEpochMilli(),
         ignoresPauses = ignoresPauses,
         timeZone = timeZone?.id,
-        remindBefore = remindBefore?.toMinutes()?.toInt(),
+        reminders = encodeReminders(reminders),
         inCalendar = inCalendar,
         calendarTitle = calendarTitle?.takeIf { it.isNotBlank() }?.trim(),
         dayPageOffset = dayPageOffset,
@@ -107,3 +107,25 @@ internal fun RoutinePause.toEntity() =
         note = note,
         groups = groups.sorted().joinToString(SUB_TYPE_SEPARATOR),
     )
+
+/**
+ * Reminders as stored: "d2@09:00" two days before at 9:00, "d0m15" on the day 15 minutes before
+ * the time, separated by commas; null for none.
+ */
+internal fun encodeReminders(reminders: List<RoutineReminder>): String? =
+    reminders.takeIf { it.isNotEmpty() }?.joinToString(",") { reminder ->
+        "d${reminder.daysBefore}" + (reminder.at?.let { "@$it" } ?: "m${reminder.minutesBefore}")
+    }
+
+private val REMINDER = Regex("""d(\d+)(?:@(\d\d:\d\d)|m(\d+))""")
+
+/** The reminders [encodeReminders] wrote; one this version can't read is left out. */
+internal fun decodeReminders(stored: String?): List<RoutineReminder> =
+    stored.orEmpty().split(',').mapNotNull { part ->
+        REMINDER.matchEntire(part.trim())?.let { match ->
+            val (days, at, minutes) = match.destructured
+            runCatching {
+                RoutineReminder(days.toInt(), at.takeIf { it.isNotEmpty() }?.let(LocalTime::parse), minutes.toIntOrNull() ?: 0)
+            }.getOrNull()
+        }
+    }

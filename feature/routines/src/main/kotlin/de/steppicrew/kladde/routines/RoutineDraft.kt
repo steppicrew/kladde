@@ -3,7 +3,7 @@ package de.steppicrew.kladde.routines
 import de.steppicrew.kladde.model.BlockRule
 import de.steppicrew.kladde.model.Recurrence
 import de.steppicrew.kladde.model.Routine
-import java.time.Duration
+import de.steppicrew.kladde.model.RoutineReminder
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -22,8 +22,8 @@ internal data class RoutineDraft(
     val blockers: Set<String> = emptySet(),
     /** Group names such as "Arbeit" ([Routine.groups]). */
     val groups: Set<String> = emptySet(),
-    /** Minutes before the time a reminder comes; null for none ([Routine.remindBefore]). */
-    val remindBefore: Int? = null,
+    /** Its reminders ([Routine.reminders]); ones before the time only count while a card has a time. */
+    val reminders: List<RoutineReminder> = emptyList(),
     /** Copied into the phone's calendar ([Routine.inCalendar]). */
     val inCalendar: Boolean = false,
     /** Its title there; blank for the routine's name. */
@@ -100,8 +100,8 @@ internal data class RoutineDraft(
             groups = groups.map { it.trim() }.filterTo(HashSet()) { it.isNotEmpty() },
             // Without a time there is nothing for a zone to bind.
             timeZone = timeZone?.takeIf { hasTime }?.let(ZoneId::of),
-            // Likewise for a reminder.
-            remindBefore = remindBefore?.takeIf { hasTime }?.let { Duration.ofMinutes(it.toLong()) },
+            // Likewise for a reminder before the time.
+            reminders = reminders.filter { hasTime || !it.isRelative }.distinct(),
             inCalendar = inCalendar,
             calendarTitle = calendarTitle.trim().ifEmpty { null },
             dayPageOffset = dayPageOffset,
@@ -112,7 +112,7 @@ internal data class RoutineDraft(
 
     companion object {
         /** A new routine: one card, every day from [today], reminding at its time once it has one. */
-        fun new(today: LocalDate) = RoutineDraft(schedules = listOf(ScheduleDraft(today)), remindBefore = 0)
+        fun new(today: LocalDate) = RoutineDraft(schedules = listOf(ScheduleDraft(today)), reminders = listOf(RoutineReminder()))
 
         /** The form for an existing [routine], with what it gives way to under [rules]. */
         fun of(
@@ -125,7 +125,7 @@ internal data class RoutineDraft(
             ignoresPauses = routine.ignoresPauses,
             timeZone = routine.timeZone?.id,
             groups = routine.groups,
-            remindBefore = routine.remindBefore?.toMinutes()?.toInt(),
+            reminders = routine.reminders,
             inCalendar = routine.inCalendar,
             calendarTitle = routine.calendarTitle.orEmpty(),
             dayPageOffset = routine.dayPageOffset,

@@ -45,6 +45,9 @@ internal class ReminderNotifications(
                 .setCategory(Notification.CATEGORY_REMINDER)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setAutoCancel(true)
+                // A reminder of the same day while the last one is still on show only updates it,
+                // quietly; one swiped away comes back with its sound.
+                .setOnlyAlertOnce(true)
                 .setContentIntent(openApp(key, occurrence.dayPage))
         if (routine.checkable) {
             builder.addAction(action(R.string.routines_done, ReminderReceiver.ACTION_DONE, key))
@@ -75,11 +78,33 @@ internal class ReminderNotifications(
         }
     }
 
-    /** "18:00", converted for a routine bound to another zone. */
+    /**
+     * "18:00", converted for a routine bound to another zone; for a day still to come, or one
+     * without a time, its day first: "Morgen, 10.12.2026 · 18:00".
+     */
     private fun timeText(occurrence: Occurrence): String {
-        val shown = occurrence.shownTime(ZoneId.systemDefault()) ?: return ""
-        val time = shown.time.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
-        return if (shown.dayShift == 0L) time else context.getString(R.string.routines_day_shift, time, "%+d".format(shown.dayShift))
+        val shown = occurrence.shownTime(ZoneId.systemDefault())
+        val time =
+            shown?.let {
+                val clock = it.time.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
+                if (it.dayShift == 0L) clock else context.getString(R.string.routines_day_shift, clock, "%+d".format(it.dayShift))
+            }
+        val today = LocalDate.now()
+        val day = occurrence.date.takeIf { it != today || time == null }?.let { dayText(it, today) }
+        return listOfNotNull(day, time).joinToString(" · ")
+    }
+
+    /** "Heute, 10.12.2026", "Morgen, …", else the weekday, as the day headings say it. */
+    private fun dayText(
+        date: LocalDate,
+        today: LocalDate,
+    ): String {
+        val formatted = date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
+        return when (date) {
+            today -> context.getString(R.string.routines_today, formatted)
+            today.plusDays(1) -> context.getString(R.string.routines_tomorrow, formatted)
+            else -> "${date.dayOfWeek.displayName()}, $formatted"
+        }
     }
 
     private fun action(

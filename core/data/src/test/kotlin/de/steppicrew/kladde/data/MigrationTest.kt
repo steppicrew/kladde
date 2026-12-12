@@ -397,6 +397,24 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun `24 to 25 moves the one reminder into the list`() {
+        helper.createDatabase(DB, 24).use { db ->
+            db.execSQL(
+                "INSERT INTO routines (id, title, rrule, start_date, time, checkable, created_at, ignores_pauses, remind_before) " +
+                    "VALUES ('r1', 'Sport', 'FREQ=DAILY', '2026-12-01', '18:00', 1, 0, 0, 15), " +
+                    "('r2', 'Lesen', 'FREQ=DAILY', '2026-12-01', NULL, 1, 0, 0, NULL)",
+            )
+        }
+
+        helper.runMigrationsAndValidate(DB, 25, true).use { db ->
+            assertEquals(
+                listOf("Lesen|null|null", "Sport|null|d0m15"),
+                db.rows("SELECT title, remind_before, reminders FROM routines ORDER BY title"),
+            )
+        }
+    }
+
     private fun androidx.sqlite.db.SupportSQLiteDatabase.rows(sql: String): List<String> =
         query(sql).use { cursor ->
             generateSequence {

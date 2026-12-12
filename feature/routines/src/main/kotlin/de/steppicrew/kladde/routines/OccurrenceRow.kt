@@ -218,9 +218,9 @@ private fun doneTimeToPick(occurrence: Occurrence): LocalTime {
 }
 
 /**
- * The buttons a row offers. Nothing still to come can be done yet: skipping it cancels it for
- * that day, so a blocker stops blocking. Done on vacation anyway counts; skipping a paused day
- * says nothing new. An extra day is removed from its menu, not skipped.
+ * The buttons a row offers. Something still to come can be done ahead (e.g. on the 8th for the
+ * 10th, which stops its reminders); skipping it cancels it for that day, so a blocker stops
+ * blocking. Done on vacation anyway counts; skipping a paused day says nothing new. An extra day is removed from its menu, not skipped.
  */
 internal fun rowActions(
     occurrence: Occurrence,
@@ -231,8 +231,8 @@ internal fun rowActions(
         OccurrenceStatus.OPEN ->
             when {
                 !future -> listOf(RowAction.DONE, RowAction.DONE_AT, RowAction.SKIP)
-                occurrence.isExtra -> emptyList()
-                else -> listOf(RowAction.CANCEL_ONCE)
+                occurrence.isExtra -> listOf(RowAction.DONE)
+                else -> listOf(RowAction.DONE, RowAction.CANCEL_ONCE)
             }
         // A past day not ticked off counts as skipped, and can still be done later; so can one
         // skipped on purpose once its day is over. One that can be caught up stays open until skipped.

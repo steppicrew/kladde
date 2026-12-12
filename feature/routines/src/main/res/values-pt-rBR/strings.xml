@@ -122,6 +122,16 @@
         <item quantity="many">%d minutos antes</item>
         <item quantity="other">%d minutos antes</item>
     </plurals>
+    <string name="routines_remind_add">Adicionar lembrete</string>
+    <string name="routines_remind_on_day">No dia</string>
+    <plurals name="routines_remind_days_before">
+        <item quantity="one">%d dia antes</item>
+        <item quantity="many">%d dias antes</item>
+        <item quantity="other">%d dias antes</item>
+    </plurals>
+    <string name="routines_remind_clock">Às %1$s</string>
+    <string name="routines_remind_other_time">Outro horário…</string>
+    <string name="routines_remind_remove">Remover lembrete</string>
     <string name="routines_remind_later">Em 10 min</string>
     <string name="routines_reminder_channel">Lembretes</string>
     <string name="routines_reminder_channel_description">Lembretes de rotinas, com Feito e Pular</string>

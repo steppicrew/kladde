@@ -128,6 +128,19 @@
         <item quantity="many">قبل %d دقيقة</item>
         <item quantity="other">قبل %d دقيقة</item>
     </plurals>
+    <string name="routines_remind_add">إضافة تذكير</string>
+    <string name="routines_remind_on_day">في اليوم نفسه</string>
+    <plurals name="routines_remind_days_before">
+        <item quantity="zero">قبل %d يوم</item>
+        <item quantity="one">قبل يوم واحد</item>
+        <item quantity="two">قبل يومين</item>
+        <item quantity="few">قبل %d أيام</item>
+        <item quantity="many">قبل %d يومًا</item>
+        <item quantity="other">قبل %d يوم</item>
+    </plurals>
+    <string name="routines_remind_clock">في %1$s</string>
+    <string name="routines_remind_other_time">وقت آخر…</string>
+    <string name="routines_remind_remove">إزالة التذكير</string>
     <string name="routines_remind_later">بعد 10 دقائق</string>
     <string name="routines_reminder_channel">التذكيرات</string>
     <string name="routines_reminder_channel_description">تذكيرات الروتين مع تم وتخطٍّ</string>
