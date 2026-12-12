@@ -99,7 +99,24 @@ fun DayScreen(
     // Null until loaded, so the "no fields yet" hint doesn't flash up on opening.
     val fields by stores.trackers.observeDayFields().collectAsStateWithLifecycle(null)
     ProvideOptionNames(stores.labels) {
-        DayContent(stores, date, today, fields, routines, onManageFields) { day ->
+        DayContent(
+            stores,
+            date,
+            today,
+            fields,
+            routines,
+            onManageFields,
+            // While something is open the page holds on to its day, so what is typed late in the
+            // evening and finished the next morning stays on its day, also after Android restored it.
+            // Let go, today goes back to following the clock; another day stays where it is.
+            onHold = { holding ->
+                if (holding) {
+                    picked = date.toString()
+                } else if (picked == today.toString()) {
+                    picked = null
+                }
+            },
+        ) { day ->
             picked = day.takeIf { it != today }?.toString()
         }
     }
@@ -114,6 +131,7 @@ private fun DayContent(
     loaded: List<Tracker>?,
     routines: @Composable (LocalDate) -> Unit,
     onManageFields: () -> Unit,
+    onHold: (Boolean) -> Unit,
     onPick: (LocalDate) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
@@ -126,6 +144,7 @@ private fun DayContent(
     val set = rememberDayValueSetter(stores, date, byTracker, fields) { io(it) }
     // One thing open at a time; opening another, or tapping beside it, closes it.
     var open by rememberSaveable(date) { mutableStateOf<String?>(null) }
+    LaunchedEffect(open) { onHold(open != null) }
     val focus = LocalFocusManager.current
     val close = {
         focus.clearFocus()
