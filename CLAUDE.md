@@ -384,7 +384,7 @@ Locked vault + notification actions:
    empty number or text "–", and a tap opens the input with the value selected ("Fertig" or leaving
    saves and closes); empty ratings, choices and yes/no stay open, and "Entfernen" clears a chosen one.
    The written day text reads as text until tapped. The strip scrolls a year back and ahead and follows
-   the chosen day; today is framed, "Heute" brings it back. Routine rows: menu behind ⋮, a routine
+   the chosen day; the chosen day is framed and today's date sits in a filled circle (owner, 2026-12-12), "Heute" brings it back. Routine rows: menu behind ⋮, a routine
    linked to the day page opens that day when its title is tapped. At the bottom, "Aus anderen Apps" lists the day's entries sent by other apps
    (`OtherAppEntries`, lines as on the day cards, "Getränke Pils ×3"), the first two and the rest
    behind "N weitere anzeigen" (owner, 2026-12-12). Still to do: a month view to jump to a day from the date.

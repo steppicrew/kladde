@@ -3,11 +3,14 @@ package de.steppicrew.kladde.diary
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -34,8 +37,8 @@ import java.time.temporal.ChronoUnit
 
 /**
  * A year back and a year ahead, scrolled so the chosen day is in the middle: completed (✓), started (●)
- * or nothing yet (○) up to today, nothing marked after it, and a faint tint by the day's mood. Today
- * stands out. Tapping a day opens it.
+ * or nothing yet (○) up to today, nothing marked after it, and a faint tint by the day's mood. Today's
+ * date sits in a filled circle, the chosen day is framed. Tapping a day opens it.
  */
 @Composable
 internal fun DayStrip(
@@ -77,17 +80,12 @@ private fun StripDay(
     val stateName = state?.let { stringResource(stateLabel(it)) }
     val description = listOfNotNull(day.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)), stateName).joinToString(": ")
     val isToday = day == today
+    val shape = RoundedCornerShape(8.dp)
     Column(
         Modifier
             .width(44.dp)
-            .background(
-                when {
-                    selected -> MaterialTheme.colorScheme.secondaryContainer
-                    mood != null -> moodColor(mood, Color.Transparent, STRIP_MOOD_ALPHA)
-                    else -> Color.Transparent
-                },
-                RoundedCornerShape(8.dp),
-            ).then(if (isToday) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(8.dp)) else Modifier)
+            .background(if (mood != null) moodColor(mood, Color.Transparent, STRIP_MOOD_ALPHA) else Color.Transparent, shape)
+            .then(if (selected) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, shape) else Modifier)
             .clickable(onClick = onClick)
             .semantics(mergeDescendants = true) { contentDescription = description }
             .padding(vertical = 6.dp),
@@ -95,12 +93,20 @@ private fun StripDay(
     ) {
         val accent = if (isToday) MaterialTheme.colorScheme.primary else Color.Unspecified
         Text(day.dayOfWeek.getDisplayName(TextStyle.SHORT, locale), style = MaterialTheme.typography.labelSmall, color = accent)
-        Text(
-            day.dayOfMonth.toString(),
-            style = MaterialTheme.typography.bodyMedium,
-            color = accent,
-            fontWeight = if (isToday) FontWeight.Bold else null,
-        )
+        // Today's date sits in a filled circle, as in calendar apps; the frame is for the chosen day.
+        Box(
+            Modifier
+                .size(28.dp)
+                .then(if (isToday) Modifier.background(MaterialTheme.colorScheme.primary, CircleShape) else Modifier),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                day.dayOfMonth.toString(),
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (isToday) MaterialTheme.colorScheme.onPrimary else Color.Unspecified,
+                fontWeight = if (isToday) FontWeight.Bold else null,
+            )
+        }
         Text(
             stateMark(state),
             color = if (state == DayState.COMPLETED) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -125,7 +131,7 @@ private fun stateMark(state: DayState?) =
         null -> " "
     }
 
-/** The strip's mood tint: fainter than the mood card's, so the selected day still stands out. */
+/** The strip's mood tint: fainter than the mood card's. */
 private const val STRIP_MOOD_ALPHA = 0.3f
 
 /** Days the strip reaches back and ahead of today. */
