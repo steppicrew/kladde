@@ -127,4 +127,10 @@
     <string name="diary_go_today">Bugün</string>
     <string name="diary_text_prompt">Günün hakkında birkaç söz …</string>
     <string name="diary_done">Tamam</string>
+    <string name="diary_other_apps">Diğer uygulamalardan</string>
+    <plurals name="diary_other_apps_more">
+        <item quantity="one">%d tane daha göster</item>
+        <item quantity="other">%d tane daha göster</item>
+    </plurals>
+    <string name="diary_other_apps_less">Daha az göster</string>
 </resources>

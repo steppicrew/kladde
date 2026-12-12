@@ -127,4 +127,12 @@
     <string name="diary_go_today">Сегодня</string>
     <string name="diary_text_prompt">Пара слов о вашем дне …</string>
     <string name="diary_done">Готово</string>
+    <string name="diary_other_apps">Из других приложений</string>
+    <plurals name="diary_other_apps_more">
+        <item quantity="one">Показать ещё %d</item>
+        <item quantity="few">Показать ещё %d</item>
+        <item quantity="many">Показать ещё %d</item>
+        <item quantity="other">Показать ещё %d</item>
+    </plurals>
+    <string name="diary_other_apps_less">Показать меньше</string>
 </resources>

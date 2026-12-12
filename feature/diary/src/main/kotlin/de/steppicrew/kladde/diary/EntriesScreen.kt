@@ -232,7 +232,7 @@ private fun summary(
 
 /** One tracker and sub-type of the day: `19:10–22:40  Bier Pils ×3`, or its values when they differ. */
 @Composable
-private fun EventLine(
+internal fun EventLine(
     group: EventGroup,
     tracker: Tracker?,
     names: Map<Pair<String, String>, String>,

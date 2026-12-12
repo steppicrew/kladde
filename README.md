@@ -10,7 +10,8 @@ no internet permission, no ads, no analytics, and its database is encrypted.
 
 - **Day page:** "How was your day?" as a 1–5 rating, the day's text, and fields of your own:
   ratings, numbers, counts (− / +), yes/no, text and choices. Ready-made fields for the day's
-  weather, health (how you feel, the illness and its kind) and sleep.
+  weather, health (how you feel, the illness and its kind) and sleep, and below them what other
+  apps sent that day.
 - **Routines:** recurring tasks and events ("sport every day at 18:00 except Wednesday"), ticked off
   as done or skipped, with comments, days that can be caught up later, conditions ("not on days
   with …"), single moves and cancellations, pauses and vacations, reminders (several per routine, also days ahead), and an optional local

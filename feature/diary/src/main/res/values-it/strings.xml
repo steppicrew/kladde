@@ -127,4 +127,11 @@
     <string name="diary_go_today">Oggi</string>
     <string name="diary_text_prompt">Due parole sulla tua giornata …</string>
     <string name="diary_done">Fatto</string>
+    <string name="diary_other_apps">Da altre app</string>
+    <plurals name="diary_other_apps_more">
+        <item quantity="one">Mostra altri %d</item>
+        <item quantity="many">Mostra altri %d</item>
+        <item quantity="other">Mostra altri %d</item>
+    </plurals>
+    <string name="diary_other_apps_less">Mostra meno</string>
 </resources>

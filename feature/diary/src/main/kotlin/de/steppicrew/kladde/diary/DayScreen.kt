@@ -105,7 +105,7 @@ fun DayScreen(
     }
 }
 
-/** The page of [date]: the strip, the day's weather and text, the user's fields and completing it. */
+/** The page of [date]: the strip, the day's weather and text, the user's fields, completing it, and what other apps sent. */
 @Composable
 private fun DayContent(
     stores: DiaryStores,
@@ -171,6 +171,7 @@ private fun DayContent(
                 if (completed) stores.onCompleted(date)
             }
         }
+        OtherAppEntries(stores, date)
     }
 }
 

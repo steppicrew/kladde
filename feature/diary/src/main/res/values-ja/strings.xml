@@ -127,4 +127,9 @@
     <string name="diary_go_today">今日</string>
     <string name="diary_text_prompt">今日のことを少しだけ …</string>
     <string name="diary_done">完了</string>
+    <string name="diary_other_apps">ほかのアプリから</string>
+    <plurals name="diary_other_apps_more">
+        <item quantity="other">さらに %d 件表示</item>
+    </plurals>
+    <string name="diary_other_apps_less">表示を減らす</string>
 </resources>

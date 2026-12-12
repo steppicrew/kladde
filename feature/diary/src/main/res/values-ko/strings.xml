@@ -127,4 +127,9 @@
     <string name="diary_go_today">오늘</string>
     <string name="diary_text_prompt">오늘 하루에 대해 몇 마디 …</string>
     <string name="diary_done">완료</string>
+    <string name="diary_other_apps">다른 앱에서</string>
+    <plurals name="diary_other_apps_more">
+        <item quantity="other">%d개 더 보기</item>
+    </plurals>
+    <string name="diary_other_apps_less">간략히 보기</string>
 </resources>

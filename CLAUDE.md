@@ -385,8 +385,9 @@ Locked vault + notification actions:
    saves and closes); empty ratings, choices and yes/no stay open, and "Entfernen" clears a chosen one.
    The written day text reads as text until tapped. The strip scrolls a year back and ahead and follows
    the chosen day; today is framed, "Heute" brings it back. Routine rows: menu behind ⋮, a routine
-   linked to the day page opens that day when its title is tapped. Still to do: entries from other apps (sleep, beers ×3) on the day page, a month view to
-   jump to a day from the date.
+   linked to the day page opens that day when its title is tapped. At the bottom, "Aus anderen Apps" lists the day's entries sent by other apps
+   (`OtherAppEntries`, lines as on the day cards, "Getränke Pils ×3"), the first two and the rest
+   behind "N weitere anzeigen" (owner, 2026-12-12). Still to do: a month view to jump to a day from the date.
 6. **TODO, after the day page: a home-screen widget** (decided 2026-12-05, Jetpack Glance). Today's rating
    or "noch offen", progress ("Routinen 2/4 · Felder 3/5"), the next routine's time; a row of the last
    days (rating emoji, ✓ completed), about 3 when narrow and 7 when wide. Tapping opens that day. Emoji

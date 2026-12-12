@@ -127,4 +127,9 @@
     <string name="diary_go_today">今天</string>
     <string name="diary_text_prompt">寫幾句關於今天的話 …</string>
     <string name="diary_done">完成</string>
+    <string name="diary_other_apps">來自其他應用程式</string>
+    <plurals name="diary_other_apps_more">
+        <item quantity="other">再顯示 %d 筆</item>
+    </plurals>
+    <string name="diary_other_apps_less">收合</string>
 </resources>
