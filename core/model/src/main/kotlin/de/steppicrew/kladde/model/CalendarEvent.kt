@@ -15,6 +15,18 @@ data class CalendarEvent(
     val start: Instant?,
     /** The zone its time belongs to: the routine's own, or the device's for floating time. */
     val zone: ZoneId,
+    /** For a series: from [date] on it repeats as this says; null for one day. */
+    val repeat: CalendarRepeat? = null,
+)
+
+/**
+ * How a series repeats: by [rrule] up to [last], both included, leaving out the [skipped] days the
+ * rule has but that don't take place there (cancelled, paused, blocked, skipped, moved away).
+ */
+data class CalendarRepeat(
+    val rrule: String,
+    val last: LocalDate,
+    val skipped: List<LocalDate>,
 )
 
 /**
@@ -28,6 +40,11 @@ private val NOT_IN_CALENDAR =
  * The calendar events of the routines copied into the calendar, for the days from [from] to
  * [until] (both included), for someone in [here]. A floating routine's events are written in
  * [here], so they have to be written again when the device's zone changes.
+ *
+ * The days a schedule has, on their planned day and time, become one repeating event per schedule
+ * (as a Google calendar has it), so apps reading the calendar see one recurring event, not one per
+ * day: an alarm clock then sets one alarm for the next day (owner, 2026-12-12). Moved and extra days
+ * are events of their own, and so is a schedule RRULE can't say (a yearly span across months).
  */
 fun RoutinePlan.calendarEvents(
     from: LocalDate,
@@ -36,14 +53,15 @@ fun RoutinePlan.calendarEvents(
     here: ZoneId,
 ): List<CalendarEvent> {
     if (routines.none { it.inCalendar }) return emptyList()
-    val events = ArrayList<CalendarEvent>()
+    val days = ArrayList<Pair<Occurrence, CalendarEvent>>()
     var date = from
     while (!date.isAfter(until)) {
         for (occurrence in day(date, today)) {
             val routine = occurrence.routine
             if (!routine.inCalendar || occurrence.status in NOT_IN_CALENDAR) continue
             val zone = routine.timeZone ?: here
-            events +=
+            days +=
+                occurrence to
                 CalendarEvent(
                     "${routine.id}/${occurrence.originalDate}",
                     routine.calendarName,
@@ -54,5 +72,36 @@ fun RoutinePlan.calendarEvents(
         }
         date = date.plusDays(1)
     }
-    return events
+    return days
+        .groupBy { it.first.routine.id }
+        .values
+        .flatMap { series(it) }
+        .sortedWith(compareBy({ it.date }, { it.key }))
+}
+
+/**
+ * One routine's days as events: those on their planned day and time under one schedule as one
+ * series, if there are two or more and RRULE can say the schedule; the rest one by one.
+ */
+private fun series(days: List<Pair<Occurrence, CalendarEvent>>): List<CalendarEvent> {
+    val routine = days.first().first.routine
+    val (regular, own) = days.partition { (occurrence, _) -> !occurrence.isMoved && !occurrence.isExtra }
+    val bySchedule = regular.groupBy { (occurrence, _) -> routine.schedules.last { !it.validFrom.isAfter(occurrence.date) } }
+    return own.map { it.second } +
+        bySchedule.flatMap { (schedule, inSchedule) ->
+            val rrule = schedule.recurrence.toRrule()
+            if (inSchedule.size < 2 || rrule.isEmpty() || "X-" in rrule) {
+                inSchedule.map { it.second }
+            } else {
+                val first = inSchedule.first().second
+                val dates = inSchedule.mapTo(HashSet()) { it.second.date }
+                val last = inSchedule.last().second.date
+                val skipped =
+                    generateSequence(first.date) { it.plusDays(1) }
+                        .takeWhile { !it.isAfter(last) }
+                        .filter { schedule.matches(it) && it !in dates }
+                        .toList()
+                listOf(first.copy(key = "${routine.id}/from/${schedule.validFrom}", repeat = CalendarRepeat(rrule, last, skipped)))
+            }
+        }
 }

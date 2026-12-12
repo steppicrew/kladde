@@ -22,11 +22,13 @@ import java.time.Duration
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
 
 /**
  * Copies the routines the user chose ([de.steppicrew.kladde.model.Routine.inCalendar]) into a
  * calendar of Kladde's own on this phone, one way: a local calendar that no account syncs, read
- * only in calendar apps. It holds the events from a week ago to [AHEAD] ahead and is written
+ * only in calendar apps. A routine's regular days are one recurring event per schedule (see
+ * [de.steppicrew.kladde.model.calendarEvents]). It holds the events from a week ago to [AHEAD] ahead and is written
  * again after every change; with no routine chosen it is removed. Without the calendar
  * permission nothing happens.
  */
@@ -161,11 +163,41 @@ class CalendarMirror(
             put(Events.CALENDAR_ID, calendar)
             put(Events.TITLE, event.title)
             put(Events.DTSTART, from)
-            put(Events.DTEND, until)
             put(Events.ALL_DAY, if (start == null) 1 else 0)
             put(Events.EVENT_TIMEZONE, if (start == null) "UTC" else event.zone.id)
             // Kladde reminds itself, with Erledigt / Auslassen: no second alarm from the calendar.
             put(Events.HAS_ALARM, 0)
+            val repeat = event.repeat
+            if (repeat == null) {
+                put(Events.DTEND, until)
+            } else {
+                // A recurring event has a length instead of an end, and its days as RRULE and EXDATE.
+                put(Events.DURATION, if (start == null) "P1D" else "PT${LENGTH.toMinutes()}M")
+                put(Events.RRULE, "${repeat.rrule};UNTIL=${stamp(event, repeat.last)}")
+                if (repeat.skipped.isNotEmpty()) put(Events.EXDATE, repeat.skipped.joinToString(",") { stamp(event, it, exact = true) })
+            }
+        }
+    }
+
+    /**
+     * The start of [event]'s day [date] in UTC as RFC 5545 writes it ("20261210T170000Z"); for an
+     * all-day event only the date, unless [exact] (EXDATE wants the instance's start).
+     */
+    private fun stamp(
+        event: CalendarEvent,
+        date: LocalDate,
+        exact: Boolean = false,
+    ): String {
+        val start = event.start
+        return when {
+            start != null ->
+                date
+                    .atTime(start.atZone(event.zone).toLocalTime())
+                    .atZone(event.zone)
+                    .withZoneSameInstant(ZoneOffset.UTC)
+                    .format(UTC_STAMP)
+            exact -> date.atStartOfDay(ZoneOffset.UTC).format(UTC_STAMP)
+            else -> date.format(DateTimeFormatter.BASIC_ISO_DATE)
         }
     }
 
@@ -207,7 +239,20 @@ class CalendarMirror(
 }
 
 /** The columns an event is written with besides its calendar and key, compared to tell whether it changed. */
-private val COMPARED = arrayOf(Events.TITLE, Events.DTSTART, Events.DTEND, Events.ALL_DAY, Events.EVENT_TIMEZONE, Events.HAS_ALARM)
+private val COMPARED =
+    arrayOf(
+        Events.TITLE,
+        Events.DTSTART,
+        Events.DTEND,
+        Events.DURATION,
+        Events.ALL_DAY,
+        Events.EVENT_TIMEZONE,
+        Events.HAS_ALARM,
+        Events.RRULE,
+        Events.EXDATE,
+    )
+
+private val UTC_STAMP: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss'Z'")
 
 private const val MILLIS = 1000L
 

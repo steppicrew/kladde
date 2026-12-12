@@ -452,7 +452,11 @@ name, `Routine.calendarTitle`, DB 17). `calendarEvents` in `core/model` derives 
 event for cancelled / paused / blocked / skipped days; keyed `routineId/originalDate` in `SYNC_DATA1`);
 `CalendarMirror` in `feature/routines` writes a week back to 8 weeks ahead after every change
 (`Reminders.onChange`), boot and zone change, diffing against what is stored; with no routine
-chosen it deletes the calendar. Timed events last 30 min (routines have no length), all-day
+chosen it deletes the calendar. A routine's regular days are **one recurring event per schedule**
+(RRULE + `UNTIL` at the window's end + `EXDATE` for cancelled / paused / blocked / skipped / moved-away
+days; owner, 2026-12-12: an alarm clock reading the calendar set one alarm per single event, as for a
+Google series it sets only the next); moved and extra days, and yearly spans across months (no RRULE
+form), stay single events. Timed events last 30 min (routines have no length), all-day
 without a time, no alarms (Kladde's own reminders stay). The permission is asked for when the
 switch is turned on. Not built: a user-picked synced calendar, generic-title-for-all, two-way.
 
@@ -472,8 +476,9 @@ Nextcloud via DAVx⁵).
 - **Floating time:** many calendars/servers (e.g. Google) don't support floating times. For
   floating routines the app writes events in the current device zone and rewrites
   upcoming events on time zone change (`ACTION_TIMEZONE_CHANGED`).
-- Write a rolling window (e.g. next 8 weeks) of single events rather than one recurring
-  event with exceptions — simpler and robust against calendar apps that mishandle exceptions.
+- Write a rolling window (e.g. next 8 weeks). First built as single events; since 2026-12-12 one
+  recurring event with exceptions per schedule (see above), as apps reading the calendar treat a
+  series as one thing.
 - The calendar can show the routines and remind about them, but **can't tick Done/Skip**.
   So the app's own reminders stay the default; the user can switch a routine's reminders
   to "calendar only" if they prefer.

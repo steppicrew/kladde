@@ -3,6 +3,7 @@ package de.steppicrew.kladde.model
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
+import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -42,13 +43,33 @@ class CalendarEventTest {
     ) = plan.calendarEvents(wednesday, wednesday.plusDays(days), wednesday, here)
 
     @Test
-    fun `only routines copied into the calendar get events, one per day`() {
+    fun `only routines copied into the calendar get events, their days as one repeating event`() {
         val plan = RoutinePlan(listOf(routine(), routine("Lesen", inCalendar = false)), emptyList())
 
-        val events = events(plan, days = 2)
+        val event = events(plan, days = 2).single()
 
-        assertEquals(listOf("sport/2026-11-25", "sport/2026-11-26", "sport/2026-11-27"), events.map { it.key })
-        assertEquals(ZonedDateTime.of(wednesday.atTime(18, 0), berlin).toInstant(), events.first().start)
+        assertEquals("sport/from/2026-11-18", event.key)
+        assertEquals(ZonedDateTime.of(wednesday.atTime(18, 0), berlin).toInstant(), event.start)
+        assertEquals(CalendarRepeat("FREQ=DAILY", wednesday.plusDays(2), emptyList()), event.repeat)
+    }
+
+    @Test
+    fun `a new schedule starts a new series, a moved day is left out of it and stands alone`() {
+        val thursday = wednesday.plusDays(1)
+        val mondayThursday = Recurrence.Weekly(setOf(DayOfWeek.MONDAY, DayOfWeek.THURSDAY))
+        val sport = routine().withSchedule(mondayThursday, LocalTime.of(7, 0), thursday)
+        // The Monday after → Tuesday.
+        val moved = OccurrenceOverride("sport", wednesday.plusDays(5), wednesday.plusDays(6), null)
+
+        val events = events(RoutinePlan(listOf(sport), emptyList(), overrides = listOf(moved)), days = 13)
+
+        assertEquals(listOf("sport/2026-11-25", "sport/from/2026-11-26", "sport/2026-11-30"), events.map { it.key })
+        assertNull(events[0].repeat)
+        assertEquals(
+            CalendarRepeat("FREQ=WEEKLY;BYDAY=MO,TH", wednesday.plusDays(12), listOf(wednesday.plusDays(5))),
+            events[1].repeat,
+        )
+        assertEquals(wednesday.plusDays(6), events[2].date)
     }
 
     @Test
@@ -118,6 +139,8 @@ class CalendarEventTest {
                 ),
             )
 
-        assertEquals(listOf(wednesday, wednesday.plusDays(2)), events(plan, days = 2).map { it.date })
+        val series = events(plan, days = 2).single()
+        assertEquals(wednesday, series.date)
+        assertEquals(CalendarRepeat("FREQ=DAILY", wednesday.plusDays(2), listOf(wednesday.plusDays(1))), series.repeat)
     }
 }
