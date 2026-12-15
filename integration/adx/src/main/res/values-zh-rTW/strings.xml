@@ -23,8 +23,8 @@
     <string name="adx_connect_stream_subs">包括：%1$s</string>
     <string name="adx_connect_close">關閉</string>
     <string name="adx_connect_labels_note">如果它傳來 Kladde 還不認得的紀錄類型，Kladde 會問你那是什麼；若你允許通知，會透過通知詢問。</string>
-    <string name="adx_labels_title">新的紀錄類型</string>
-    <string name="adx_labels_explainer">另一個應用程式首次傳來這些內容。替它們取個名字並說明是什麼，或略過；無論如何都會計數。</string>
+    <string name="adx_labels_title">紀錄類型</string>
+    <string name="adx_labels_explainer">依應用程式列出其他應用程式傳來的內容。你可以隨時替紀錄類型命名並設定數值；這也適用於它先前的紀錄。在此之前，它的紀錄只會被計數。</string>
     <string name="adx_labels_sent_as">以「%1$s」傳送</string>
     <string name="adx_labels_from">%1$s · 來自 %2$s</string>
     <string name="adx_labels_name">名稱</string>
@@ -37,7 +37,8 @@
     <string name="adx_labels_not_a_number">請輸入數字</string>
     <string name="adx_labels_save">儲存</string>
     <string name="adx_labels_ignore">略過</string>
-    <string name="adx_labels_done">沒有需要檢查的了。</string>
+    <string name="adx_labels_done">還沒有應用程式傳來紀錄類型。</string>
+    <string name="adx_labels_new">新</string>
     <string name="adx_labels_close">關閉</string>
     <string name="adx_labels_locked">請先解鎖 Kladde。</string>
     <plurals name="adx_labels_badge">
@@ -68,6 +69,11 @@
     <string name="adx_apps_revoked">已中斷連線。若要再次傳送，請從該應用程式重新連線。</string>
     <string name="adx_apps_revoke">中斷連線</string>
     <string name="adx_apps_revoke_question">要中斷 %1$s 的連線嗎？它將無法再傳送任何內容。已傳送的內容會保留在 Kladde 中。</string>
+    <string name="adx_apps_stream_hint">關閉後，紀錄仍會保存，但不會顯示。</string>
+    <string name="adx_apps_entry_types">紀錄類型</string>
+    <plurals name="adx_apps_entry_types_new">
+        <item quantity="other">紀錄類型（%d 個新的）</item>
+    </plurals>
     <string name="adx_apps_cancel">取消</string>
     <string name="adx_apps_more">可與 Kladde 搭配使用的應用程式</string>
     <string name="adx_apps_open">開啟</string>

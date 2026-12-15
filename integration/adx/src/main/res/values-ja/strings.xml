@@ -23,8 +23,8 @@
     <string name="adx_connect_stream_subs">含まれるもの: %1$s</string>
     <string name="adx_connect_close">閉じる</string>
     <string name="adx_connect_labels_note">Kladde がまだ知らない種類の記録が送られてきたら、Kladde がそれが何かを尋ねます。通知を許可していれば通知でお知らせします。</string>
-    <string name="adx_labels_title">新しい記録の種類</string>
-    <string name="adx_labels_explainer">ほかのアプリがこれらを初めて送ってきました。名前を付けて何かを指定するか、無視してください。いずれにしても数えられます。</string>
+    <string name="adx_labels_title">記録の種類</string>
+    <string name="adx_labels_explainer">ほかのアプリが送ってくるものを、アプリごとに表示します。記録の種類には、いつでも名前と値を付けられます。これまでの記録にも適用されます。それまでは単に数えられます。</string>
     <string name="adx_labels_sent_as">「%1$s」として送信</string>
     <string name="adx_labels_from">%1$s · %2$s より</string>
     <string name="adx_labels_name">名前</string>
@@ -37,7 +37,8 @@
     <string name="adx_labels_not_a_number">数値を入力してください</string>
     <string name="adx_labels_save">保存</string>
     <string name="adx_labels_ignore">無視</string>
-    <string name="adx_labels_done">確認するものはもうありません。</string>
+    <string name="adx_labels_done">まだどのアプリも記録の種類を送っていません。</string>
+    <string name="adx_labels_new">新規</string>
     <string name="adx_labels_close">閉じる</string>
     <string name="adx_labels_locked">まず Kladde のロックを解除してください。</string>
     <plurals name="adx_labels_badge">
@@ -68,6 +69,11 @@
     <string name="adx_apps_revoked">接続を解除しました。もう一度送るには、そのアプリから接続してください。</string>
     <string name="adx_apps_revoke">接続を解除</string>
     <string name="adx_apps_revoke_question">%1$s の接続を解除しますか？今後は何も送れなくなります。これまでに送られたものは Kladde に残ります。</string>
+    <string name="adx_apps_stream_hint">オフにすると、記録は保存されたまま表示されなくなります。</string>
+    <string name="adx_apps_entry_types">記録の種類</string>
+    <plurals name="adx_apps_entry_types_new">
+        <item quantity="other">記録の種類（新規 %d）</item>
+    </plurals>
     <string name="adx_apps_cancel">キャンセル</string>
     <string name="adx_apps_more">Kladde と連携するアプリ</string>
     <string name="adx_apps_open">開く</string>

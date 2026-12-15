@@ -23,8 +23,8 @@
     <string name="adx_connect_stream_subs">يشمل: %1$s</string>
     <string name="adx_connect_close">إغلاق</string>
     <string name="adx_connect_labels_note">إذا أرسل إدخالات لا يعرفها Kladde بعد، يسألك Kladde عنها، بإشعار إذا سمحت بذلك.</string>
-    <string name="adx_labels_title">أنواع إدخالات جديدة</string>
-    <string name="adx_labels_explainer">أرسل تطبيق آخر هذه لأول مرة. سمّها وحدّد ما هي، أو تجاهلها؛ ستُحتسب في كل الأحوال.</string>
+    <string name="adx_labels_title">أنواع الإدخالات</string>
+    <string name="adx_labels_explainer">ما ترسله التطبيقات الأخرى، مرتبًا حسب التطبيق. سمِّ نوع الإدخال وحدّد قيمه متى شئت؛ ينطبق ذلك على إدخالاته السابقة أيضًا. وحتى ذلك الحين تُحتسب إدخالاته فقط.</string>
     <string name="adx_labels_sent_as">أُرسل باسم «%1$s»</string>
     <string name="adx_labels_from">%1$s · من %2$s</string>
     <string name="adx_labels_name">الاسم</string>
@@ -37,7 +37,8 @@
     <string name="adx_labels_not_a_number">أدخل رقمًا</string>
     <string name="adx_labels_save">حفظ</string>
     <string name="adx_labels_ignore">تجاهل</string>
-    <string name="adx_labels_done">لم يبقَ شيء للمراجعة.</string>
+    <string name="adx_labels_done">لم يرسل أي تطبيق أنواع إدخالات بعد.</string>
+    <string name="adx_labels_new">جديد</string>
     <string name="adx_labels_close">إغلاق</string>
     <string name="adx_labels_locked">افتح قفل Kladde أولًا.</string>
     <plurals name="adx_labels_badge">
@@ -78,6 +79,16 @@
     <string name="adx_apps_revoked">تم قطع الاتصال. لإرسال البيانات مجددًا، اربطه من داخل التطبيق.</string>
     <string name="adx_apps_revoke">قطع الاتصال</string>
     <string name="adx_apps_revoke_question">هل تريد قطع الاتصال بـ %1$s؟ لن يتمكن من إرسال أي شيء بعد الآن. ما أرسله حتى الآن يبقى في Kladde.</string>
+    <string name="adx_apps_stream_hint">عند الإيقاف تبقى الإدخالات محفوظة لكنها لا تُعرض.</string>
+    <string name="adx_apps_entry_types">أنواع الإدخالات</string>
+    <plurals name="adx_apps_entry_types_new">
+        <item quantity="zero">أنواع الإدخالات (%d جديد)</item>
+        <item quantity="one">أنواع الإدخالات (%d جديد)</item>
+        <item quantity="two">أنواع الإدخالات (%d جديدان)</item>
+        <item quantity="few">أنواع الإدخالات (%d جديدة)</item>
+        <item quantity="many">أنواع الإدخالات (%d جديدًا)</item>
+        <item quantity="other">أنواع الإدخالات (%d جديد)</item>
+    </plurals>
     <string name="adx_apps_cancel">إلغاء</string>
     <string name="adx_apps_more">تطبيقات تعمل مع Kladde</string>
     <string name="adx_apps_open">فتح</string>

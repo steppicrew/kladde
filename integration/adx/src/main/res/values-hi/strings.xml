@@ -23,8 +23,8 @@
     <string name="adx_connect_stream_subs">शामिल: %1$s</string>
     <string name="adx_connect_close">बंद करें</string>
     <string name="adx_connect_labels_note">अगर यह ऐसी प्रविष्टि भेजता है जिसे Kladde अभी नहीं जानता, तो Kladde आपसे पूछता है कि यह क्या है, सूचनाओं की अनुमति हो तो सूचना से।</string>
-    <string name="adx_labels_title">नए प्रविष्टि प्रकार</string>
-    <string name="adx_labels_explainer">किसी दूसरे ऐप ने इन्हें पहली बार भेजा है। इन्हें नाम दें और बताएँ कि ये क्या हैं, या अनदेखा करें; ये हर हाल में गिने जाते हैं।</string>
+    <string name="adx_labels_title">प्रविष्टि प्रकार</string>
+    <string name="adx_labels_explainer">दूसरे ऐप जो भेजते हैं, ऐप के अनुसार। किसी प्रविष्टि प्रकार को जब चाहें नाम और मान दें; यह उसकी पिछली प्रविष्टियों पर भी लागू होता है। तब तक उसकी प्रविष्टियाँ बस गिनी जाती हैं।</string>
     <string name="adx_labels_sent_as">“%1$s” के रूप में भेजा गया</string>
     <string name="adx_labels_from">%1$s · %2$s से</string>
     <string name="adx_labels_name">नाम</string>
@@ -37,7 +37,8 @@
     <string name="adx_labels_not_a_number">एक संख्या डालें</string>
     <string name="adx_labels_save">सहेजें</string>
     <string name="adx_labels_ignore">अनदेखा करें</string>
-    <string name="adx_labels_done">जाँचने को कुछ नहीं बचा।</string>
+    <string name="adx_labels_done">अभी तक किसी ऐप ने प्रविष्टि प्रकार नहीं भेजे।</string>
+    <string name="adx_labels_new">नया</string>
     <string name="adx_labels_close">बंद करें</string>
     <string name="adx_labels_locked">पहले Kladde अनलॉक करें।</string>
     <plurals name="adx_labels_badge">
@@ -70,6 +71,12 @@
     <string name="adx_apps_revoked">डिस्कनेक्ट किया गया। फिर से भेजने के लिए उसे उसी ऐप से जोड़ें।</string>
     <string name="adx_apps_revoke">डिस्कनेक्ट करें</string>
     <string name="adx_apps_revoke_question">%1$s को डिस्कनेक्ट करें? यह अब कुछ नहीं भेज पाएगा। अब तक भेजा गया सब Kladde में रहेगा।</string>
+    <string name="adx_apps_stream_hint">बंद करने पर प्रविष्टियाँ सहेजी रहती हैं, पर दिखाई नहीं जातीं।</string>
+    <string name="adx_apps_entry_types">प्रविष्टि प्रकार</string>
+    <plurals name="adx_apps_entry_types_new">
+        <item quantity="one">प्रविष्टि प्रकार (%d नया)</item>
+        <item quantity="other">प्रविष्टि प्रकार (%d नए)</item>
+    </plurals>
     <string name="adx_apps_cancel">रद्द करें</string>
     <string name="adx_apps_more">Kladde के साथ काम करने वाले ऐप</string>
     <string name="adx_apps_open">खोलें</string>

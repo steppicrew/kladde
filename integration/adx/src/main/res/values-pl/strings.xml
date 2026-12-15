@@ -23,8 +23,8 @@
     <string name="adx_connect_stream_subs">Zawiera: %1$s</string>
     <string name="adx_connect_close">Zamknij</string>
     <string name="adx_connect_labels_note">Jeśli wyśle rodzaj wpisu, którego Kladde jeszcze nie zna, Kladde zapyta Cię, co to jest, powiadomieniem, jeśli na nie zezwalasz.</string>
-    <string name="adx_labels_title">Nowe rodzaje wpisów</string>
-    <string name="adx_labels_explainer">Inna aplikacja wysłała je po raz pierwszy. Nadaj im nazwę i określ, czym są, albo je zignoruj; i tak są liczone.</string>
+    <string name="adx_labels_title">Rodzaje wpisów</string>
+    <string name="adx_labels_explainer">To, co wysyłają inne aplikacje, według aplikacji. Nadaj rodzajowi wpisu nazwę i wartości, kiedy chcesz; dotyczy to także wcześniejszych wpisów. Do tego czasu wpisy są po prostu liczone.</string>
     <string name="adx_labels_sent_as">Wysłane jako „%1$s”</string>
     <string name="adx_labels_from">%1$s · z %2$s</string>
     <string name="adx_labels_name">Nazwa</string>
@@ -37,7 +37,8 @@
     <string name="adx_labels_not_a_number">Wpisz liczbę</string>
     <string name="adx_labels_save">Zapisz</string>
     <string name="adx_labels_ignore">Ignoruj</string>
-    <string name="adx_labels_done">Nie ma nic więcej do sprawdzenia.</string>
+    <string name="adx_labels_done">Żadna aplikacja nie wysłała jeszcze rodzajów wpisów.</string>
+    <string name="adx_labels_new">Nowy</string>
     <string name="adx_labels_close">Zamknij</string>
     <string name="adx_labels_locked">Najpierw odblokuj Kladde.</string>
     <plurals name="adx_labels_badge">
@@ -74,6 +75,14 @@
     <string name="adx_apps_revoked">Rozłączona. Aby znów wysyłać, połącz ją z poziomu aplikacji.</string>
     <string name="adx_apps_revoke">Rozłącz</string>
     <string name="adx_apps_revoke_question">Rozłączyć %1$s? Nie będzie mogła już nic wysyłać. To, co wysłała do tej pory, zostaje w Kladde.</string>
+    <string name="adx_apps_stream_hint">Po wyłączeniu wpisy pozostają zapisane, ale nie są pokazywane.</string>
+    <string name="adx_apps_entry_types">Rodzaje wpisów</string>
+    <plurals name="adx_apps_entry_types_new">
+        <item quantity="one">Rodzaje wpisów (%d nowy)</item>
+        <item quantity="few">Rodzaje wpisów (%d nowe)</item>
+        <item quantity="many">Rodzaje wpisów (%d nowych)</item>
+        <item quantity="other">Rodzaje wpisów (%d nowego)</item>
+    </plurals>
     <string name="adx_apps_cancel">Anuluj</string>
     <string name="adx_apps_more">Aplikacje współpracujące z Kladde</string>
     <string name="adx_apps_open">Otwórz</string>

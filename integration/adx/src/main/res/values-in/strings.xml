@@ -23,8 +23,8 @@
     <string name="adx_connect_stream_subs">Termasuk: %1$s</string>
     <string name="adx_connect_close">Tutup</string>
     <string name="adx_connect_labels_note">Jika aplikasi ini mengirim catatan yang belum dikenal Kladde, Kladde menanyakan apa itu, lewat notifikasi jika Anda mengizinkannya.</string>
-    <string name="adx_labels_title">Jenis catatan baru</string>
-    <string name="adx_labels_explainer">Aplikasi lain mengirim ini untuk pertama kalinya. Beri nama dan tentukan jenisnya, atau abaikan; bagaimanapun tetap dihitung.</string>
+    <string name="adx_labels_title">Jenis catatan</string>
+    <string name="adx_labels_explainer">Yang dikirim aplikasi lain, per aplikasi. Beri nama dan nilai pada jenis catatan kapan saja; ini juga berlaku untuk catatan sebelumnya. Sampai saat itu catatannya hanya dihitung.</string>
     <string name="adx_labels_sent_as">Dikirim sebagai “%1$s”</string>
     <string name="adx_labels_from">%1$s · dari %2$s</string>
     <string name="adx_labels_name">Nama</string>
@@ -37,7 +37,8 @@
     <string name="adx_labels_not_a_number">Masukkan angka</string>
     <string name="adx_labels_save">Simpan</string>
     <string name="adx_labels_ignore">Abaikan</string>
-    <string name="adx_labels_done">Tidak ada lagi yang perlu diperiksa.</string>
+    <string name="adx_labels_done">Belum ada aplikasi yang mengirim jenis catatan.</string>
+    <string name="adx_labels_new">Baru</string>
     <string name="adx_labels_close">Tutup</string>
     <string name="adx_labels_locked">Buka kunci Kladde dulu.</string>
     <plurals name="adx_labels_badge">
@@ -68,6 +69,11 @@
     <string name="adx_apps_revoked">Terputus. Untuk mengirim lagi, sambungkan dari aplikasinya.</string>
     <string name="adx_apps_revoke">Putuskan</string>
     <string name="adx_apps_revoke_question">Putuskan %1$s? Aplikasi itu tidak dapat mengirim apa pun lagi. Yang sudah dikirim tetap ada di Kladde.</string>
+    <string name="adx_apps_stream_hint">Jika dimatikan, catatannya tetap tersimpan tetapi tidak ditampilkan.</string>
+    <string name="adx_apps_entry_types">Jenis catatan</string>
+    <plurals name="adx_apps_entry_types_new">
+        <item quantity="other">Jenis catatan (%d baru)</item>
+    </plurals>
     <string name="adx_apps_cancel">Batal</string>
     <string name="adx_apps_more">Aplikasi yang bekerja dengan Kladde</string>
     <string name="adx_apps_open">Buka</string>

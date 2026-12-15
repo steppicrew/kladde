@@ -23,8 +23,8 @@
     <string name="adx_connect_stream_subs">İçerir: %1$s</string>
     <string name="adx_connect_close">Kapat</string>
     <string name="adx_connect_labels_note">Kladde\'nin henüz tanımadığı bir giriş türü gönderirse, Kladde sana bunun ne olduğunu sorar; bildirimlere izin verirsen bir bildirimle.</string>
-    <string name="adx_labels_title">Yeni giriş türleri</string>
-    <string name="adx_labels_explainer">Başka bir uygulama bunları ilk kez gönderdi. Onlara bir ad ver ve ne olduklarını söyle ya da yok say; her durumda sayılırlar.</string>
+    <string name="adx_labels_title">Giriş türleri</string>
+    <string name="adx_labels_explainer">Diğer uygulamaların gönderdikleri, uygulamaya göre. Bir giriş türüne istediğin zaman ad ve değer ver; bu önceki girişleri için de geçerlidir. O zamana kadar girişleri yalnızca sayılır.</string>
     <string name="adx_labels_sent_as">“%1$s” olarak gönderildi</string>
     <string name="adx_labels_from">%1$s · %2$s\'den</string>
     <string name="adx_labels_name">Ad</string>
@@ -37,7 +37,8 @@
     <string name="adx_labels_not_a_number">Bir sayı gir</string>
     <string name="adx_labels_save">Kaydet</string>
     <string name="adx_labels_ignore">Yok say</string>
-    <string name="adx_labels_done">Kontrol edilecek bir şey kalmadı.</string>
+    <string name="adx_labels_done">Henüz hiçbir uygulama giriş türü göndermedi.</string>
+    <string name="adx_labels_new">Yeni</string>
     <string name="adx_labels_close">Kapat</string>
     <string name="adx_labels_locked">Önce Kladde\'nin kilidini aç.</string>
     <plurals name="adx_labels_badge">
@@ -70,6 +71,12 @@
     <string name="adx_apps_revoked">Bağlantı kesildi. Yeniden göndermek için uygulamanın içinden bağla.</string>
     <string name="adx_apps_revoke">Bağlantıyı kes</string>
     <string name="adx_apps_revoke_question">%1$s bağlantısı kesilsin mi? Artık hiçbir şey gönderemez. Şimdiye kadar gönderdikleri Kladde’de kalır.</string>
+    <string name="adx_apps_stream_hint">Kapalıyken girişleri saklanır ama gösterilmez.</string>
+    <string name="adx_apps_entry_types">Giriş türleri</string>
+    <plurals name="adx_apps_entry_types_new">
+        <item quantity="one">Giriş türleri (%d yeni)</item>
+        <item quantity="other">Giriş türleri (%d yeni)</item>
+    </plurals>
     <string name="adx_apps_cancel">İptal</string>
     <string name="adx_apps_more">Kladde ile çalışan uygulamalar</string>
     <string name="adx_apps_open">Aç</string>

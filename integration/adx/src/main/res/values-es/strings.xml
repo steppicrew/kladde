@@ -23,8 +23,8 @@
     <string name="adx_connect_stream_subs">Incluye: %1$s</string>
     <string name="adx_connect_close">Cerrar</string>
     <string name="adx_connect_labels_note">Si envía un tipo de entrada que Kladde aún no conoce, Kladde te pregunta qué es, con una notificación si las permites.</string>
-    <string name="adx_labels_title">Nuevos tipos de entrada</string>
-    <string name="adx_labels_explainer">Otra app los envió por primera vez. Ponles un nombre y di qué son, o ignóralos; se cuentan de todos modos.</string>
+    <string name="adx_labels_title">Tipos de entrada</string>
+    <string name="adx_labels_explainer">Lo que envían otras apps, por app. Ponle nombre y valores a un tipo de entrada cuando quieras; también vale para sus entradas anteriores. Hasta entonces sus entradas simplemente se cuentan.</string>
     <string name="adx_labels_sent_as">Enviado como «%1$s»</string>
     <string name="adx_labels_from">%1$s · de %2$s</string>
     <string name="adx_labels_name">Nombre</string>
@@ -37,7 +37,8 @@
     <string name="adx_labels_not_a_number">Introduce un número</string>
     <string name="adx_labels_save">Guardar</string>
     <string name="adx_labels_ignore">Ignorar</string>
-    <string name="adx_labels_done">No queda nada por revisar.</string>
+    <string name="adx_labels_done">Ninguna app ha enviado tipos de entrada todavía.</string>
+    <string name="adx_labels_new">Nuevo</string>
     <string name="adx_labels_close">Cerrar</string>
     <string name="adx_labels_locked">Desbloquea Kladde primero.</string>
     <plurals name="adx_labels_badge">
@@ -72,6 +73,13 @@
     <string name="adx_apps_revoked">Desconectada. Para volver a enviar, conéctala desde la app.</string>
     <string name="adx_apps_revoke">Desconectar</string>
     <string name="adx_apps_revoke_question">¿Desconectar %1$s? Ya no podrá enviar nada. Lo que ha enviado hasta ahora se queda en Kladde.</string>
+    <string name="adx_apps_stream_hint">Desactivado, sus entradas se guardan pero no se muestran.</string>
+    <string name="adx_apps_entry_types">Tipos de entrada</string>
+    <plurals name="adx_apps_entry_types_new">
+        <item quantity="one">Tipos de entrada (%d nuevo)</item>
+        <item quantity="many">Tipos de entrada (%d nuevos)</item>
+        <item quantity="other">Tipos de entrada (%d nuevos)</item>
+    </plurals>
     <string name="adx_apps_cancel">Cancelar</string>
     <string name="adx_apps_more">Apps que funcionan con Kladde</string>
     <string name="adx_apps_open">Abrir</string>

@@ -23,8 +23,8 @@
     <string name="adx_connect_stream_subs">Bevat: %1$s</string>
     <string name="adx_connect_close">Sluiten</string>
     <string name="adx_connect_labels_note">Als hij een soort item stuurt dat Kladde nog niet kent, vraagt Kladde je wat het is, met een melding als je die toestaat.</string>
-    <string name="adx_labels_title">Nieuwe soorten items</string>
-    <string name="adx_labels_explainer">Een andere app stuurde deze voor het eerst. Geef ze een naam en zeg wat ze zijn, of negeer ze; ze worden hoe dan ook geteld.</string>
+    <string name="adx_labels_title">Soorten items</string>
+    <string name="adx_labels_explainer">Wat andere apps sturen, per app. Geef een soort item een naam en waarden wanneer je wilt; dat geldt ook voor eerdere items. Tot dan worden ze gewoon geteld.</string>
     <string name="adx_labels_sent_as">Verstuurd als ‘%1$s’</string>
     <string name="adx_labels_from">%1$s · van %2$s</string>
     <string name="adx_labels_name">Naam</string>
@@ -37,7 +37,8 @@
     <string name="adx_labels_not_a_number">Voer een getal in</string>
     <string name="adx_labels_save">Opslaan</string>
     <string name="adx_labels_ignore">Negeren</string>
-    <string name="adx_labels_done">Niets meer te controleren.</string>
+    <string name="adx_labels_done">Nog geen app heeft soorten items gestuurd.</string>
+    <string name="adx_labels_new">Nieuw</string>
     <string name="adx_labels_close">Sluiten</string>
     <string name="adx_labels_locked">Ontgrendel Kladde eerst.</string>
     <plurals name="adx_labels_badge">
@@ -70,6 +71,12 @@
     <string name="adx_apps_revoked">Losgekoppeld. Om weer te sturen, verbind je hem vanuit de app.</string>
     <string name="adx_apps_revoke">Loskoppelen</string>
     <string name="adx_apps_revoke_question">%1$s loskoppelen? De app kan dan niets meer sturen. Wat hij tot nu toe stuurde, blijft in Kladde.</string>
+    <string name="adx_apps_stream_hint">Uitgeschakeld blijven de items bewaard, maar worden ze niet getoond.</string>
+    <string name="adx_apps_entry_types">Soorten items</string>
+    <plurals name="adx_apps_entry_types_new">
+        <item quantity="one">Soorten items (%d nieuw)</item>
+        <item quantity="other">Soorten items (%d nieuw)</item>
+    </plurals>
     <string name="adx_apps_cancel">Annuleren</string>
     <string name="adx_apps_more">Apps die met Kladde werken</string>
     <string name="adx_apps_open">Openen</string>

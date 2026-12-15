@@ -23,8 +23,8 @@
     <string name="adx_connect_stream_subs">Include: %1$s</string>
     <string name="adx_connect_close">Chiudi</string>
     <string name="adx_connect_labels_note">Se invia un tipo di voce che Kladde non conosce ancora, Kladde ti chiede cos\'è, con una notifica se le consenti.</string>
-    <string name="adx_labels_title">Nuovi tipi di voce</string>
-    <string name="adx_labels_explainer">Un\'altra app li ha inviati per la prima volta. Dai loro un nome e di\' cosa sono, oppure ignorali; vengono contati in ogni caso.</string>
+    <string name="adx_labels_title">Tipi di voce</string>
+    <string name="adx_labels_explainer">Ciò che inviano le altre app, per app. Dai un nome e dei valori a un tipo di voce quando vuoi; vale anche per le sue voci passate. Fino ad allora le sue voci vengono semplicemente contate.</string>
     <string name="adx_labels_sent_as">Inviato come «%1$s»</string>
     <string name="adx_labels_from">%1$s · da %2$s</string>
     <string name="adx_labels_name">Nome</string>
@@ -37,7 +37,8 @@
     <string name="adx_labels_not_a_number">Inserisci un numero</string>
     <string name="adx_labels_save">Salva</string>
     <string name="adx_labels_ignore">Ignora</string>
-    <string name="adx_labels_done">Non resta niente da controllare.</string>
+    <string name="adx_labels_done">Nessuna app ha ancora inviato tipi di voce.</string>
+    <string name="adx_labels_new">Nuovo</string>
     <string name="adx_labels_close">Chiudi</string>
     <string name="adx_labels_locked">Sblocca prima Kladde.</string>
     <plurals name="adx_labels_badge">
@@ -72,6 +73,13 @@
     <string name="adx_apps_revoked">Disconnessa. Per inviare di nuovo, connettila dall’app.</string>
     <string name="adx_apps_revoke">Disconnetti</string>
     <string name="adx_apps_revoke_question">Disconnettere %1$s? Non potrà più inviare nulla. Ciò che ha inviato finora resta in Kladde.</string>
+    <string name="adx_apps_stream_hint">Disattivato, le sue voci restano salvate ma non vengono mostrate.</string>
+    <string name="adx_apps_entry_types">Tipi di voce</string>
+    <plurals name="adx_apps_entry_types_new">
+        <item quantity="one">Tipi di voce (%d nuovo)</item>
+        <item quantity="many">Tipi di voce (%d nuovi)</item>
+        <item quantity="other">Tipi di voce (%d nuovi)</item>
+    </plurals>
     <string name="adx_apps_cancel">Annulla</string>
     <string name="adx_apps_more">App che funzionano con Kladde</string>
     <string name="adx_apps_open">Apri</string>

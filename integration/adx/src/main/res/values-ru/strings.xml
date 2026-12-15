@@ -23,8 +23,8 @@
     <string name="adx_connect_stream_subs">Включает: %1$s</string>
     <string name="adx_connect_close">Закрыть</string>
     <string name="adx_connect_labels_note">Если оно пришлёт тип записи, который Kladde ещё не знает, Kladde спросит вас, что это, уведомлением, если вы их разрешаете.</string>
-    <string name="adx_labels_title">Новые типы записей</string>
-    <string name="adx_labels_explainer">Другое приложение прислало их впервые. Дайте им название и укажите, что это, или пропустите; они учитываются в любом случае.</string>
+    <string name="adx_labels_title">Типы записей</string>
+    <string name="adx_labels_explainer">То, что присылают другие приложения, по приложениям. Задайте типу записи название и значения, когда захотите; это относится и к прошлым записям. До тех пор его записи просто учитываются.</string>
     <string name="adx_labels_sent_as">Прислано как «%1$s»</string>
     <string name="adx_labels_from">%1$s · из %2$s</string>
     <string name="adx_labels_name">Название</string>
@@ -37,7 +37,8 @@
     <string name="adx_labels_not_a_number">Введите число</string>
     <string name="adx_labels_save">Сохранить</string>
     <string name="adx_labels_ignore">Пропустить</string>
-    <string name="adx_labels_done">Проверять больше нечего.</string>
+    <string name="adx_labels_done">Ни одно приложение ещё не присылало типы записей.</string>
+    <string name="adx_labels_new">Новый</string>
     <string name="adx_labels_close">Закрыть</string>
     <string name="adx_labels_locked">Сначала разблокируйте Kladde.</string>
     <plurals name="adx_labels_badge">
@@ -74,6 +75,14 @@
     <string name="adx_apps_revoked">Отключено. Чтобы снова отправлять, подключите его из самого приложения.</string>
     <string name="adx_apps_revoke">Отключить</string>
     <string name="adx_apps_revoke_question">Отключить %1$s? Оно больше ничего не сможет отправить. То, что оно уже отправило, останется в Kladde.</string>
+    <string name="adx_apps_stream_hint">Если выключить, записи сохраняются, но не показываются.</string>
+    <string name="adx_apps_entry_types">Типы записей</string>
+    <plurals name="adx_apps_entry_types_new">
+        <item quantity="one">Типы записей (%d новый)</item>
+        <item quantity="few">Типы записей (%d новых)</item>
+        <item quantity="many">Типы записей (%d новых)</item>
+        <item quantity="other">Типы записей (%d новых)</item>
+    </plurals>
     <string name="adx_apps_cancel">Отмена</string>
     <string name="adx_apps_more">Приложения, работающие с Kladde</string>
     <string name="adx_apps_open">Открыть</string>

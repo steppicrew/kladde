@@ -23,8 +23,8 @@
     <string name="adx_connect_stream_subs">Comprend : %1$s</string>
     <string name="adx_connect_close">Fermer</string>
     <string name="adx_connect_labels_note">Si elle envoie un type d\'entrée que Kladde ne connaît pas encore, Kladde vous demande ce que c\'est, par une notification si vous les autorisez.</string>
-    <string name="adx_labels_title">Nouveaux types d\'entrée</string>
-    <string name="adx_labels_explainer">Une autre application les a envoyés pour la première fois. Donnez-leur un nom et dites ce que c\'est, ou ignorez-les ; ils sont comptés dans tous les cas.</string>
+    <string name="adx_labels_title">Types d\'entrée</string>
+    <string name="adx_labels_explainer">Ce que les autres applications envoient, par application. Donnez un nom et des valeurs à un type d\'entrée quand vous voulez ; cela vaut aussi pour ses entrées passées. D\'ici là, ses entrées sont simplement comptées.</string>
     <string name="adx_labels_sent_as">Envoyé comme « %1$s »</string>
     <string name="adx_labels_from">%1$s · de %2$s</string>
     <string name="adx_labels_name">Nom</string>
@@ -37,7 +37,8 @@
     <string name="adx_labels_not_a_number">Saisissez un nombre</string>
     <string name="adx_labels_save">Enregistrer</string>
     <string name="adx_labels_ignore">Ignorer</string>
-    <string name="adx_labels_done">Plus rien à vérifier.</string>
+    <string name="adx_labels_done">Aucune application n\'a encore envoyé de types d\'entrée.</string>
+    <string name="adx_labels_new">Nouveau</string>
     <string name="adx_labels_close">Fermer</string>
     <string name="adx_labels_locked">Déverrouillez d\'abord Kladde.</string>
     <plurals name="adx_labels_badge">
@@ -72,6 +73,13 @@
     <string name="adx_apps_revoked">Déconnectée. Pour envoyer à nouveau, connectez-la depuis l’app.</string>
     <string name="adx_apps_revoke">Déconnecter</string>
     <string name="adx_apps_revoke_question">Déconnecter %1$s ? Elle ne pourra plus rien envoyer. Ce qu’elle a envoyé jusqu’ici reste dans Kladde.</string>
+    <string name="adx_apps_stream_hint">Désactivé, ses entrées restent enregistrées mais ne sont pas affichées.</string>
+    <string name="adx_apps_entry_types">Types d\'entrée</string>
+    <plurals name="adx_apps_entry_types_new">
+        <item quantity="one">Types d\'entrée (%d nouveau)</item>
+        <item quantity="many">Types d\'entrée (%d nouveaux)</item>
+        <item quantity="other">Types d\'entrée (%d nouveaux)</item>
+    </plurals>
     <string name="adx_apps_cancel">Annuler</string>
     <string name="adx_apps_more">Apps compatibles avec Kladde</string>
     <string name="adx_apps_open">Ouvrir</string>
