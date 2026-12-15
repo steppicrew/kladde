@@ -1,3 +1,4 @@
 • Les quantités d'autres apps, p. ex. des boissons en ml, s'affichent en un total par jour ; touchez-le pour le détail
-• Kladde ne pose plus de questions sur les nouveaux types d'entrée d'autres apps. Dans « Autres apps », vous pouvez couper les flux d'une app, nommer ses types d'entrée et leur donner des valeurs à tout moment, aussi pour les entrées passées
+• Kladde ne pose plus de questions sur les nouveaux types d'entrée d'autres apps. Dans « Autres apps », vous pouvez couper les flux d'une app, nommer ses types d'entrée et leur donner des valeurs à tout moment, même après coup
 • Le badge des nouveaux types d'entrée ne repousse plus les icônes de la page du jour
+• Un rappel retenu par le téléphone n'indique plus un jour suivant

@@ -1,3 +1,4 @@
 • Amounts from other apps, e.g. drinks in ml, show as one total per day; tap it for the details
 • Kladde no longer asks about new entry types from other apps. Under “Other apps” you can turn off an app's streams and name its entry types and give them values at any time, also for past entries
 • The badge for new entry types no longer pushes the day page's icons away
+• A reminder held back by the phone no longer names a later day

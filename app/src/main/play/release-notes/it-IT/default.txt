@@ -1,3 +1,4 @@
 • Le quantità di altre app, ad es. bevande in ml, appaiono come un totale al giorno; toccalo per i dettagli
 • Kladde non chiede più dei nuovi tipi di voce di altre app. In «Altre app» puoi disattivare i flussi di un'app e dare nome e valori ai suoi tipi di voce in qualsiasi momento, anche per le voci passate
 • Il badge dei nuovi tipi di voce non spinge più via le icone della pagina del giorno
+• Un promemoria trattenuto dal telefono non indica più un giorno successivo

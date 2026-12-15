@@ -1,3 +1,4 @@
 • Diğer uygulamalardan gelen miktarlar, ör. ml cinsinden içecekler, günlük tek bir toplam olarak görünür; ayrıntılar için dokunun
-• Kladde artık diğer uygulamaların yeni giriş türlerini sormuyor. “Diğer uygulamalar” altında bir uygulamanın akışlarını kapatabilir, giriş türlerine istediğiniz zaman ad ve değer verebilirsiniz; geçmiş kayıtlar için de geçerli
+• Kladde artık diğer uygulamaların yeni giriş türlerini sormuyor. “Diğer uygulamalar” altında bir uygulamanın akışlarını kapatabilir, giriş türlerine istediğiniz zaman ad ve değer verebilirsiniz, geriye dönük de
 • Yeni giriş türleri rozeti artık gün sayfasının simgelerini kaydırmıyor
+• Telefonun beklettiği bir hatırlatıcı artık sonraki bir günü göstermiyor

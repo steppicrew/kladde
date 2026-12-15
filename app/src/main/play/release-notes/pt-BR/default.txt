@@ -1,3 +1,4 @@
 • Quantidades de outros apps, ex. bebidas em ml, aparecem como um total por dia; toque para ver os detalhes
 • O Kladde não pergunta mais sobre novos tipos de entrada de outros apps. Em “Outros apps” você pode desligar os fluxos de um app e dar nome e valores aos seus tipos de entrada a qualquer momento, também para registros anteriores
 • O selo de novos tipos de entrada não empurra mais os ícones da página do dia
+• Um lembrete retido pelo celular não mostra mais um dia posterior

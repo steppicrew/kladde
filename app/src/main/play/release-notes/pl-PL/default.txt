@@ -1,3 +1,4 @@
 • Ilości z innych aplikacji, np. napoje w ml, widać jako jedną sumę na dzień; dotknij, by zobaczyć szczegóły
 • Kladde nie pyta już o nowe rodzaje wpisów z innych aplikacji. W „Inne aplikacje” możesz wyłączyć strumienie aplikacji oraz w każdej chwili nazwać jej rodzaje wpisów i nadać im wartości, także dla wcześniejszych wpisów
 • Plakietka nowych rodzajów wpisów nie wypycha już ikon strony dnia
+• Przypomnienie wstrzymane przez telefon nie pokazuje już późniejszego dnia

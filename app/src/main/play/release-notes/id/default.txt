@@ -1,3 +1,4 @@
 • Jumlah dari aplikasi lain, mis. minuman dalam ml, tampil sebagai satu total per hari; ketuk untuk rinciannya
 • Kladde tidak lagi bertanya tentang jenis catatan baru dari aplikasi lain. Di “Aplikasi lain” Anda dapat mematikan aliran sebuah aplikasi serta memberi nama dan nilai pada jenis catatannya kapan saja, juga untuk catatan sebelumnya
 • Lencana jenis catatan baru tidak lagi menggeser ikon halaman hari
+• Pengingat yang ditahan ponsel tidak lagi menyebut hari berikutnya

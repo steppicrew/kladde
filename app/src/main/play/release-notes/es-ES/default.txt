@@ -1,3 +1,4 @@
 • Las cantidades de otras apps, p. ej. bebidas en ml, se muestran como un total por día; tócalo para ver los detalles
-• Kladde ya no pregunta por los nuevos tipos de entrada de otras apps. En «Otras apps» puedes desactivar los flujos de una app y nombrar sus tipos de entrada y darles valores cuando quieras, también para entradas anteriores
+• Kladde ya no pregunta por los nuevos tipos de entrada de otras apps. En «Otras apps» puedes desactivar los flujos de una app y nombrar sus tipos de entrada y darles valores cuando quieras, también con efecto retroactivo
 • La insignia de nuevos tipos de entrada ya no desplaza los iconos de la página del día
+• Un recordatorio retenido por el móvil ya no muestra un día posterior

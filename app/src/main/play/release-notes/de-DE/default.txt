@@ -1,3 +1,4 @@
 • Mengen aus anderen Apps, z. B. Getränke in ml, erscheinen als eine Summe pro Tag; antippen zeigt die Einzelheiten
-• Kladde fragt nicht mehr nach neuen Eintragsarten anderer Apps. Unter „Andere Apps“ lassen sich die Datenströme einer App abschalten und ihre Eintragsarten jederzeit benennen und mit Werten versehen, auch für frühere Einträge
+• Kladde fragt nicht mehr nach neuen Eintragsarten anderer Apps. Unter „Andere Apps“ lassen sich Datenströme einer App abschalten und Eintragsarten jederzeit benennen und mit Werten versehen, auch rückwirkend
 • Das Abzeichen für neue Eintragsarten schiebt die Symbole der Tagesseite nicht mehr weg
+• Eine vom Handy zurückgehaltene Erinnerung nennt keinen späteren Tag mehr

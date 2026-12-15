@@ -1,3 +1,4 @@
 • Hoeveelheden uit andere apps, bijv. drankjes in ml, verschijnen als één totaal per dag; tik erop voor de details
 • Kladde vraagt niet meer naar nieuwe soorten items van andere apps. Onder ‘Andere apps’ kun je de stromen van een app uitzetten en de soorten items op elk moment een naam en waarden geven, ook voor eerdere items
 • Het badge voor nieuwe soorten items duwt de pictogrammen van de dagpagina niet meer weg
+• Een herinnering die de telefoon vasthield noemt geen latere dag meer
