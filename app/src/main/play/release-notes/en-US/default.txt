@@ -1,5 +1,3 @@
-• Several reminders per routine, also days ahead and at a time of their own, so routines without a time can remind too
-• Days still to come can be ticked off ahead
-• In the calendar a routine is now one recurring event instead of many single ones
-• Entries from other apps, e.g. drinks from Beer Counter, now also at the bottom of the day page
-• Today is circled in the day strip, the chosen day framed; a text left open overnight stays on its day
+• Amounts from other apps, e.g. drinks in ml, show as one total per day; tap it for the details
+• Kladde no longer asks about new entry types from other apps. Under “Other apps” you can turn off an app's streams and name its entry types and give them values at any time, also for past entries
+• The badge for new entry types no longer pushes the day page's icons away

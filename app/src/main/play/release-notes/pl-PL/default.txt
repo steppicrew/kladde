@@ -1,5 +1,3 @@
-• Kilka przypomnień na rutynę, także kilka dni wcześniej i o własnej godzinie, więc przypominają też rutyny bez godziny
-• Nadchodzące dni można odhaczyć z wyprzedzeniem
-• W kalendarzu rutyna jest teraz jednym wydarzeniem cyklicznym zamiast wielu pojedynczych
-• Wpisy z innych aplikacji, np. napoje z Beer Counter, teraz także na dole strony dnia
-• Dziś jest zakreślone w pasku dni, wybrany dzień w ramce; tekst otwarty przez noc zostaje przy swoim dniu
+• Ilości z innych aplikacji, np. napoje w ml, widać jako jedną sumę na dzień; dotknij, by zobaczyć szczegóły
+• Kladde nie pyta już o nowe rodzaje wpisów z innych aplikacji. W „Inne aplikacje” możesz wyłączyć strumienie aplikacji oraz w każdej chwili nazwać jej rodzaje wpisów i nadać im wartości, także dla wcześniejszych wpisów
+• Plakietka nowych rodzajów wpisów nie wypycha już ikon strony dnia

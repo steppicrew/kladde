@@ -1,5 +1,3 @@
-• Plusieurs rappels par routine, aussi des jours avant et à une heure à eux, ainsi les routines sans heure peuvent aussi rappeler
-• Les jours à venir peuvent être cochés à l’avance
-• Dans le calendrier, une routine est maintenant un événement récurrent au lieu de nombreux événements séparés
-• Les entrées d'autres apps, p. ex. les boissons de Beer Counter, aussi en bas de la page du jour
-• Aujourd'hui est entouré, le jour choisi encadré ; un texte ouvert la nuit reste sur son jour
+• Les quantités d'autres apps, p. ex. des boissons en ml, s'affichent en un total par jour ; touchez-le pour le détail
+• Kladde ne pose plus de questions sur les nouveaux types d'entrée d'autres apps. Dans « Autres apps », vous pouvez couper les flux d'une app, nommer ses types d'entrée et leur donner des valeurs à tout moment, aussi pour les entrées passées
+• Le badge des nouveaux types d'entrée ne repousse plus les icônes de la page du jour

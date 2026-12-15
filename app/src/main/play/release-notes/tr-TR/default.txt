@@ -1,5 +1,3 @@
-• Rutin başına birden fazla hatırlatıcı, günler öncesinden ve kendi saatinde de; böylece saati olmayan rutinler de hatırlatır
-• Henüz gelmemiş günler önceden işaretlenebilir
-• Takvimde bir rutin artık birçok tekil etkinlik yerine tek bir yinelenen etkinlik
-• Diğer uygulamalardan gelen kayıtlar, ör. Beer Counter'dan içecekler, artık gün sayfasının altında da
-• Gün şeridinde bugün daire içinde, seçilen gün çerçeveli; gece açık kalan metin kendi gününde kalır
+• Diğer uygulamalardan gelen miktarlar, ör. ml cinsinden içecekler, günlük tek bir toplam olarak görünür; ayrıntılar için dokunun
+• Kladde artık diğer uygulamaların yeni giriş türlerini sormuyor. “Diğer uygulamalar” altında bir uygulamanın akışlarını kapatabilir, giriş türlerine istediğiniz zaman ad ve değer verebilirsiniz; geçmiş kayıtlar için de geçerli
+• Yeni giriş türleri rozeti artık gün sayfasının simgelerini kaydırmıyor

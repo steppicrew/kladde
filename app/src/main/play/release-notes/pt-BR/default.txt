@@ -1,5 +1,3 @@
-• Vários lembretes por rotina, também dias antes e em um horário próprio, assim rotinas sem horário também lembram
-• Dias que ainda virão podem ser marcados como feitos antes
-• No calendário, uma rotina agora é um evento recorrente em vez de muitos eventos avulsos
-• Registros de outros apps, ex. bebidas do Beer Counter, agora também no fim da página do dia
-• Hoje aparece circulado na barra de dias e o dia escolhido emoldurado; um texto aberto durante a noite fica no seu dia
+• Quantidades de outros apps, ex. bebidas em ml, aparecem como um total por dia; toque para ver os detalhes
+• O Kladde não pergunta mais sobre novos tipos de entrada de outros apps. Em “Outros apps” você pode desligar os fluxos de um app e dar nome e valores aos seus tipos de entrada a qualquer momento, também para registros anteriores
+• O selo de novos tipos de entrada não empurra mais os ícones da página do dia

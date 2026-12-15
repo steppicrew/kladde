@@ -1,5 +1,3 @@
-• Più promemoria per routine, anche giorni prima e a un orario proprio, così anche le routine senza orario possono ricordare
-• I giorni ancora da venire si possono spuntare in anticipo
-• Nel calendario una routine è ora un evento ricorrente invece di tanti eventi singoli
-• Le voci di altre app, ad es. le bevande di Beer Counter, ora anche in fondo alla pagina del giorno
-• Oggi è cerchiato, il giorno scelto incorniciato; un testo aperto di notte resta sul suo giorno
+• Le quantità di altre app, ad es. bevande in ml, appaiono come un totale al giorno; toccalo per i dettagli
+• Kladde non chiede più dei nuovi tipi di voce di altre app. In «Altre app» puoi disattivare i flussi di un'app e dare nome e valori ai suoi tipi di voce in qualsiasi momento, anche per le voci passate
+• Il badge dei nuovi tipi di voce non spinge più via le icone della pagina del giorno

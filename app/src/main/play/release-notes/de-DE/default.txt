@@ -1,5 +1,3 @@
-• Mehrere Erinnerungen pro Routine, auch Tage vorher und zu einer eigenen Uhrzeit, so erinnern auch Routinen ohne Uhrzeit
-• Kommende Tage lassen sich schon vorher abhaken
-• Im Kalender ist eine Routine jetzt ein wiederkehrender Termin statt vieler einzelner
-• Einträge anderer Apps, z. B. Getränke aus Beer Counter, jetzt auch unten auf der Tagesseite
-• Heute ist in der Tagesleiste eingekreist, der gewählte Tag umrandet; ein über Nacht offener Text bleibt beim richtigen Tag
+• Mengen aus anderen Apps, z. B. Getränke in ml, erscheinen als eine Summe pro Tag; antippen zeigt die Einzelheiten
+• Kladde fragt nicht mehr nach neuen Eintragsarten anderer Apps. Unter „Andere Apps“ lassen sich die Datenströme einer App abschalten und ihre Eintragsarten jederzeit benennen und mit Werten versehen, auch für frühere Einträge
+• Das Abzeichen für neue Eintragsarten schiebt die Symbole der Tagesseite nicht mehr weg
