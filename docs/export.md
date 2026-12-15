@@ -30,7 +30,8 @@ Every field is always present; absent values are `null`. Times are ISO-8601 inst
   "trackers": [], "dataPoints": [], "diaryDays": [], "labels": [],
   "routines": [], "routineScheduleChanges": [], "routineGroups": [], "routineCompletions": [],
   "routineBlockRules": [], "routineMoves": [], "routineComments": [], "routineExtraDays": [],
-  "routinePauses": []
+  "routinePauses": [],
+  "hiddenStreams": []
 }
 ```
 
@@ -49,6 +50,7 @@ Every field is always present; absent values are `null`. Times are ISO-8601 inst
 | `routineComments` | the user's comment on one occurrence | `routineId`, `originalDate` (the planned day), `text` |
 | `routineExtraDays` | extra one-off day | `routineId`, `date` |
 | `routinePauses` | pause | `id`, `from`, `until` (null = open), `routineIds` (empty with no `groups` = all routines), `groups`, `note` |
+| `hiddenStreams` | another app's stream turned off under "Other apps" (entries kept, not shown) | `package`, `stream` |
 
 ## Import (`DataImport` in `core/data`)
 

@@ -78,6 +78,17 @@ considered and dropped: the sending app knows its domain better than any list in
 - The label screen keeps asking for the stream's announced attrs; it gains fields for
   self-described keys (by their `type`) once senders send them.
 
+## Update 2026-12-15: no question on arrival
+
+The owner found the questions too many and badly timed: a new label arrives while the user is
+busy, and Schlabber sends every drink twice (volume and hydration). Kladde now records a new
+label silently, without a notification; "Andere Apps" lists each app's entry types (the new
+ones marked) and streams, and every label can be named and given values at any time, again
+later too. Nothing is lost by waiting: entries keep what the sender sent, and a label's values
+live on the label, so they hold for past entries as well. A sender that names its subs and gives
+the asked values (`describedBy`) leaves nothing to check. A stream can be turned off there; its
+entries stay stored but aren't shown (`hidden_streams`).
+
 ## Consequences
 
 - No ADX spec change. A sender that later sends display labels would only pre-fill the

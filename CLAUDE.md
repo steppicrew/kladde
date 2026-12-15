@@ -429,12 +429,18 @@ What Kladde does (`integration/adx`):
   map to an existing tracker of the same type, or decline. `AdxStreamGrant.target` holds
   the Kladde tracker UUID.
 - **New labels** (`docs/decisions/0002-unknown-labels-from-other-apps.md`): the first entry
-  with a `sub` the tracker has no `SubTypeLabel` record of opens one and posts a
-  notification (`LabelNotifications`, Ignore via `LabelActionReceiver`); `LabelsActivity`
-  asks for a display name and count-only vs. default values for the stream's attrs. The
-  main screen shows a counter while labels are open. Sender values always beat a label's
-  defaults. The notification permission is asked for on Allow in `ConnectActivity`.
-- Revoking a sender: "Andere Apps" in the menu (`OtherAppsScreen`, `AdxReceiver.revoke`).
+  with a `sub` the tracker has no `SubTypeLabel` record of opens one, silently since 2026-12-15
+  (owner: too many questions at moments he can't answer; `LabelNotifications.onNewLabel` is a
+  no-op, no permission asked in `ConnectActivity`). A label the sender named and gave every asked
+  value (`describedBy`) is settled right away; Schlabber sends volume and abv per drink for that.
+  `LabelsActivity` lists every app's entry types, by app, new ones marked "Neu", each a line that
+  opens the form for a name and count-only vs. default values, at any time and again later. As
+  defaults live on the label, not on the entries, they hold for past entries too. The main screen
+  shows a counter while labels are open. Sender values always beat a label's defaults.
+- **"Andere Apps"** (`OtherAppsScreen`): per connected app its accepted streams, each with a switch
+  (off = `hidden_streams`, DB 26: entries stay stored, the day page and day cards leave them out,
+  `observeShownBetween`), "Eintragsarten (N neu)" (that app's `LabelsActivity`), and "Trennen"
+  (`AdxReceiver.revoke`). Not yet: moving a stream to another tracker afterwards.
 - **Backfill** (2026-12-12): an op sent with `origin = BACKFILL` (a sender resending its history) that
   has no entry under its id takes over a *live* entry of the same sender, stream, sub and instant
   (`DataPointRepository.upsertBackfill`, `findBySameTime`), so history sent under new ids adds no

@@ -20,7 +20,9 @@ no internet permission, no ads, no analytics, and its database is encrypted.
   other apps.
 - **Health Connect (opt-in):** reads last night's sleep and rates it.
 - **Other apps:** apps such as Steppi's Beer Counter can write entries into Kladde through
-  ADX (App Data Exchange), after you approve each app.
+  ADX (App Data Exchange), after you approve each app. Under "Other apps" each app's streams can
+  be turned off and its entry types named and given values at any time; amounts show as a daily
+  total.
 - **Encryption at rest:** a vault key protected by the device, your passphrase and a recovery key;
   the database is encrypted with SQLCipher.
 - **Export and import:** everything as one JSON file, password-protected by default.
