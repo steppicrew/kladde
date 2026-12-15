@@ -52,8 +52,8 @@ class ReminderReceiver : BroadcastReceiver() {
                         .plan(
                             LocalDate.now(),
                         ).occurrenceOf(key.routineId, key.originalDate, key.date, LocalDate.now())
-                // Done early, cancelled or moved since: nothing to remind of.
-                if (occurrence != null && occurrence.status in DUE) notifications.show(occurrence, key)
+                // Done early, cancelled or moved since, or not due yet: nothing to remind of.
+                if (occurrence != null && occurrence.status in DUE && key.isDueAt(Instant.now())) notifications.show(occurrence, key)
                 host.reminders.reschedule(maxOf(Instant.now(), key.at))
             }
             ACTION_DONE, ACTION_SKIP -> {

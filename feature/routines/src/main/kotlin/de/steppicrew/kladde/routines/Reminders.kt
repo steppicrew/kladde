@@ -104,7 +104,13 @@ class Reminders(
             for (id in prefs.getStringSet(KEY_SET, emptySet()).orEmpty() - ids) {
                 alarms.cancel(alarmIntent(Uri.parse("$SCHEME://routine/$id"), null))
             }
-            for (reminder in next) set(reminder.at, alarmIntent(Uri.parse("$SCHEME://routine/${reminder.occurrence.routine.id}"), reminder))
+            for (reminder in next) {
+                val uri = Uri.parse("$SCHEME://routine/${reminder.occurrence.routine.id}")
+                // Take the old alarm back before its intent gets the new occurrence: one held back by the
+                // system and let go just now would otherwise remind of the new one, days early.
+                alarms.cancel(alarmIntent(uri, null))
+                set(reminder.at, alarmIntent(uri, reminder))
+            }
             prefs.edit().putStringSet(KEY_SET, ids).apply()
         }
 
@@ -174,6 +180,12 @@ data class OccurrenceKey(
             .putExtra(EXTRA_DATE, date.toString())
             .putExtra(EXTRA_AT, at.toEpochMilli())
 
+    /**
+     * Whether its alarm comes on time or late, not early: an alarm whose intent already names a later
+     * reminder (see [Reminders.reschedule]) must not remind of it now.
+     */
+    fun isDueAt(now: Instant): Boolean = !at.isAfter(now.plus(EARLY_SLACK))
+
     /** Tells notifications apart: one per occurrence. */
     val notificationId: Int get() = "$routineId/$originalDate".hashCode()
 
@@ -185,6 +197,9 @@ data class OccurrenceKey(
         private const val EXTRA_ORIGINAL = "original_date"
         private const val EXTRA_DATE = "date"
         private const val EXTRA_AT = "at"
+
+        /** An exact alarm may come a little before its minute. */
+        private val EARLY_SLACK: Duration = Duration.ofMinutes(1)
 
         fun of(reminder: Reminder) =
             OccurrenceKey(reminder.occurrence.routine.id, reminder.occurrence.originalDate, reminder.occurrence.date, reminder.at)
