@@ -78,7 +78,7 @@ fun EntriesScreen(
     val trackers by stores.trackers.observeAll().collectAsStateWithLifecycle(emptyList())
     val fields by stores.trackers.observeDayFields().collectAsStateWithLifecycle(emptyList())
     val entries by remember(from, fields) {
-        combine(stores.points.observeBetween(from, today), stores.diary.observeRange(from, today), completions(from, today)) {
+        combine(stores.observeShownBetween(from, today), stores.diary.observeRange(from, today), completions(from, today)) {
             points,
             diary,
             done,

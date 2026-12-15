@@ -198,6 +198,13 @@ internal data class ScheduleVersionEntity(
     val time: String?,
 )
 
+/** A stream of another app the user doesn't want to see (Andere Apps); its entries stay stored. */
+@Entity(tableName = "hidden_streams", primaryKeys = ["source_package", "source_stream"])
+internal data class HiddenStreamEntity(
+    @ColumnInfo(name = "source_package") val sourcePackage: String,
+    @ColumnInfo(name = "source_stream") val sourceStream: String,
+)
+
 /** A group a routine belongs to, such as "Arbeit". */
 @Entity(tableName = "routine_groups", primaryKeys = ["routine_id", "name"])
 internal data class RoutineGroupEntity(

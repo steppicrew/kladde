@@ -25,8 +25,8 @@
     <string name="adx_connect_labels_note">If it sends an entry type Kladde doesn\'t know yet, Kladde asks you what it is, with a notification if you allow them.</string>
 
     <!-- New entry types (labels such as "beerSmall"); see docs/decisions/0002. -->
-    <string name="adx_labels_title">New entry types</string>
-    <string name="adx_labels_explainer">Another app sent these for the first time. Give them a name and say what they are, or ignore them; they are counted either way.</string>
+    <string name="adx_labels_title">Entry types</string>
+    <string name="adx_labels_explainer">What other apps send, by app. Name an entry type and give it values whenever you like; it holds for its past entries too. Until then its entries are simply counted.</string>
     <string name="adx_labels_sent_as">Sent as \"%1$s\"</string>
     <string name="adx_labels_from">%1$s · from %2$s</string>
     <string name="adx_labels_name">Name</string>
@@ -39,7 +39,8 @@
     <string name="adx_labels_not_a_number">Enter a number</string>
     <string name="adx_labels_save">Save</string>
     <string name="adx_labels_ignore">Ignore</string>
-    <string name="adx_labels_done">Nothing left to check.</string>
+    <string name="adx_labels_done">No app has sent entry types yet.</string>
+    <string name="adx_labels_new">New</string>
     <string name="adx_labels_close">Close</string>
     <string name="adx_labels_locked">Unlock Kladde first.</string>
     <plurals name="adx_labels_badge">
@@ -74,6 +75,12 @@
     <string name="adx_apps_revoked">Disconnected. To send again, connect it from the app.</string>
     <string name="adx_apps_revoke">Disconnect</string>
     <string name="adx_apps_revoke_question">Disconnect %1$s? It can’t send anything any more. What it sent so far stays in Kladde.</string>
+    <string name="adx_apps_stream_hint">Turned off, its entries stay stored but aren\'t shown.</string>
+    <string name="adx_apps_entry_types">Entry types</string>
+    <plurals name="adx_apps_entry_types_new">
+        <item quantity="one">Entry types (%d new)</item>
+        <item quantity="other">Entry types (%d new)</item>
+    </plurals>
     <string name="adx_apps_cancel">Cancel</string>
     <string name="adx_apps_more">Apps that work with Kladde</string>
     <string name="adx_apps_open">Open</string>

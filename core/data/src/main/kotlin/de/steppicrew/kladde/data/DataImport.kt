@@ -92,6 +92,9 @@ class DataImport(
                 ),
                 dao.addExtras(file.rows("routineExtraDays").map { RoutineExtraEntity(it.getString("routineId"), it.getString("date")) }),
                 dao.addPauses(file.rows("routinePauses").map { it.pause() }),
+                dao.addHiddenStreams(
+                    file.rows("hiddenStreams").map { HiddenStreamEntity(it.getString("package"), it.getString("stream")) },
+                ),
             ).flatten()
         val added = results.count { it != -1L }
         return added to results.size - added + sameAs.size

@@ -1,12 +1,8 @@
 package de.steppicrew.kladde.adx
 
-import android.Manifest
-import android.content.pm.PackageManager
-import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -94,16 +90,6 @@ internal fun settledStreams(
 
 /** The ADX approval screen: per proposed stream, a new tracker, an existing one, or no. */
 class ConnectActivity : ComponentActivity() {
-    /** The choices waiting for the answer to the notification permission. */
-    private var pending: (() -> Unit)? = null
-
-    private val askNotifications =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) {
-            // Allowed either way: without notifications the app's counter still shows new labels.
-            pending?.invoke()
-            pending = null
-        }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         showSystemBars()
@@ -138,7 +124,7 @@ class ConnectActivity : ComponentActivity() {
                                         trackers.map { it.id }.toSet(),
                                     ),
                                 initialNames = defaultNames(session.request.streams, session.senderLabel, trackers),
-                                onAllow = { choices, names -> withNotificationPermission { approve(host, session, choices, names) } },
+                                onAllow = { choices, names -> approve(host, session, choices, names) },
                                 onCancel = session::cancel,
                             )
                         }
@@ -164,20 +150,6 @@ class ConnectActivity : ComponentActivity() {
                     else -> StreamChoice.NewTracker
                 }
         }
-
-    /**
-     * Asks for the notification permission first, the moment notifications about the
-     * sender's new labels become possible (docs/decisions/0002), then runs [then].
-     */
-    private fun withNotificationPermission(then: () -> Unit) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
-        ) {
-            return then()
-        }
-        pending = then
-        askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
-    }
 
     private fun approve(
         host: KladdeAdxHost,

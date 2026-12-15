@@ -94,6 +94,7 @@ class DataImportTest {
         routines.change("r", day.plusDays(1), null)
         RoutineExtraRepository(old).add(RoutineExtra("r", day.plusDays(9)))
         RoutinePauseRepository(old).save(RoutinePause("pause", day.plusDays(20), null, setOf("r"), "Urlaub"))
+        HiddenStreamRepository(old).setHidden("beer.app", "hydration", true)
     }
 
     @Test

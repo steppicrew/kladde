@@ -31,7 +31,7 @@ internal fun OtherAppEntries(
     stores: DiaryStores,
     date: LocalDate,
 ) {
-    val points by remember(date) { stores.points.observeBetween(date, date) }.collectAsStateWithLifecycle(emptyList())
+    val points by remember(date) { stores.observeShownBetween(date, date) }.collectAsStateWithLifecycle(emptyList())
     val trackers by remember { stores.trackers.observeAll() }.collectAsStateWithLifecycle(emptyList())
     val byId = trackers.associateBy { it.id }
     val groups =

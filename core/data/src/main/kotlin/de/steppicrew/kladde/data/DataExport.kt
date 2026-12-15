@@ -49,6 +49,7 @@ class DataExport(
                         },
                     ).put("routineExtraDays", dao.extras().array { it.json() })
                     .put("routinePauses", dao.pauses().array { it.json() })
+                    .put("hiddenStreams", dao.hiddenStreams().array { obj("package" to it.sourcePackage, "stream" to it.sourceStream) })
             }.toString(INDENT)
             .toByteArray(Charsets.UTF_8)
 

@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -32,6 +33,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -60,8 +62,10 @@ internal data class LabelItem(
 )
 
 /**
- * Every open label, the one a notification was about first (docs/decisions/0002). Reached
- * from a label notification and from the counter on the main screen.
+ * The entry types other apps sent, by app, the new ones first (docs/decisions/0002). Each can be named
+ * and given values at any time; as the values live on the label, not on the entries, they hold for past
+ * entries too. Reached from an app under "Andere Apps" (that app's only) and from the counter on the
+ * main screen (all apps).
  */
 class LabelsActivity : ComponentActivity() {
     private var focus by mutableStateOf<String?>(null)
@@ -70,6 +74,7 @@ class LabelsActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         showSystemBars()
         focus = intent.getStringExtra(EXTRA_LABEL_ID)
+        val app = intent.getStringExtra(EXTRA_PACKAGE)
         val host = application as KladdeAdxHost
         setContent {
             MaterialTheme {
@@ -81,10 +86,11 @@ class LabelsActivity : ComponentActivity() {
                             Button(onClick = ::finish) { Text(stringResource(R.string.adx_labels_close)) }
                         }
                     } else {
-                        val open by host.subTypeLabelRepository.observeOpen().collectAsStateWithLifecycle(null)
+                        val all by host.subTypeLabelRepository.observeAll().collectAsStateWithLifecycle(null)
                         var items by remember { mutableStateOf<List<LabelItem>?>(null) }
-                        LaunchedEffect(open) {
-                            open?.let { labels -> items = withContext(Dispatchers.IO) { describe(host, labels) } }
+                        LaunchedEffect(all) {
+                            val sent = all?.filter { it.sourcePackage != null && (app == null || it.sourcePackage == app) }
+                            sent?.let { labels -> items = withContext(Dispatchers.IO) { describe(host, labels) } }
                         }
                         items?.let {
                             LabelsScreen(
@@ -114,7 +120,7 @@ class LabelsActivity : ComponentActivity() {
         val trackers = host.trackerRepository.all().associateBy { it.id }
         val senders = AdxReceiver.consents(this).all().associateBy { it.packageName }
         val others = otherLabelNames(host.subTypeLabelRepository.all())
-        val presets = presetLabelNames(labels, others)
+        val presets = presetLabelNames(labels.filter { it.status == SubTypeLabelStatus.OPEN }, others)
         return labels.map { label ->
             LabelItem(
                 label = label,
@@ -139,14 +145,17 @@ class LabelsActivity : ComponentActivity() {
 
     companion object {
         const val EXTRA_LABEL_ID = "de.steppicrew.kladde.adx.extra.LABEL_ID"
+        private const val EXTRA_PACKAGE = "de.steppicrew.kladde.adx.extra.PACKAGE"
 
-        /** Opens the screen, with [labelId]'s label first when given. */
+        /** Opens the screen, with [labelId]'s label open when given; only [packageName]'s when given. */
         fun intent(
             context: Context,
             labelId: String? = null,
+            packageName: String? = null,
         ): Intent =
             Intent(context, LabelsActivity::class.java)
                 .putExtra(EXTRA_LABEL_ID, labelId)
+                .putExtra(EXTRA_PACKAGE, packageName)
                 .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
     }
 }
@@ -159,8 +168,13 @@ internal fun LabelsScreen(
     onIgnore: (id: String) -> Unit,
     onClose: () -> Unit,
 ) {
-    // Stable: the rest keep their order.
-    val ordered = items.sortedByDescending { it.label.id == focusId }
+    // By app; in each the new ones first, then by tracker and name.
+    val byApp =
+        items
+            .sortedWith(
+                compareBy<LabelItem>({ it.label.status != SubTypeLabelStatus.OPEN }, { it.trackerName }, { it.label.shownName }),
+            ).groupBy { it.senderLabel ?: it.label.sourcePackage.orEmpty() }
+            .toSortedMap()
     Column(Modifier.fillMaxSize()) {
         Column(
             Modifier
@@ -170,13 +184,16 @@ internal fun LabelsScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(stringResource(R.string.adx_labels_title), style = MaterialTheme.typography.headlineSmall)
-            if (ordered.isEmpty()) {
+            if (byApp.isEmpty()) {
                 Text(stringResource(R.string.adx_labels_done), style = MaterialTheme.typography.bodyMedium)
             } else {
                 Text(stringResource(R.string.adx_labels_explainer), style = MaterialTheme.typography.bodyMedium)
             }
-            for (item in ordered) {
-                key(item.label.id) { LabelCard(item, onSave, onIgnore) }
+            for ((app, appItems) in byApp) {
+                if (byApp.size > 1) Text(isolated(app), style = MaterialTheme.typography.titleMedium)
+                for (item in appItems) {
+                    key(item.label.id) { LabelCard(item, item.label.id == focusId, onSave, onIgnore) }
+                }
             }
         }
         // Pinned below the list, like the approval screen's buttons.
@@ -186,8 +203,69 @@ internal fun LabelsScreen(
     }
 }
 
+/**
+ * One entry type: a line with its name, tracker and values ("Neu" while unchecked); a tap opens the
+ * form to name it and give it values, which "Speichern" or "Ignorieren" closes again.
+ */
 @Composable
 private fun LabelCard(
+    item: LabelItem,
+    startOpen: Boolean,
+    onSave: (id: String, name: String, defaults: Map<String, Double>) -> Unit,
+    onIgnore: (id: String) -> Unit,
+) {
+    val label = item.label
+    var open by rememberSaveable { mutableStateOf(startOpen) }
+    OutlinedCard(Modifier.fillMaxWidth().clickable { open = !open }) {
+        if (open) {
+            LabelEditor(
+                item,
+                onSave = { id, name, defaults ->
+                    open = false
+                    onSave(id, name, defaults)
+                },
+                onIgnore = { id ->
+                    open = false
+                    onIgnore(id)
+                },
+            )
+        } else {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(isolated(label.shownName), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                    if (label.status == SubTypeLabelStatus.OPEN) {
+                        Text(
+                            stringResource(R.string.adx_labels_new),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                }
+                val values = label.shownDefaults.map { (key, value) -> "${formatValue(value)} ${unitOf(key)}".trim() }
+                Text(
+                    (listOf(isolated(item.trackerName)) + values).joinToString(" · "),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+/** The values that count for [SubTypeLabel]'s entries without their own: the user's once given, else the app's. */
+private val SubTypeLabel.shownDefaults: Map<String, Double>
+    get() = if (status == SubTypeLabelStatus.SPECIFIED) defaults else senderDefaults
+
+/** The unit in an attr key's name: "ml" for `intake.volume_ml`, "%" for `intake.abv_pct`. */
+private fun unitOf(key: String): String =
+    when (val suffix = key.substringAfterLast('_', "")) {
+        "pct" -> "%"
+        "ml", "g", "mg", "kcal" -> suffix
+        else -> if (key.endsWith("kcal")) "kcal" else ""
+    }
+
+@Composable
+private fun LabelEditor(
     item: LabelItem,
     onSave: (id: String, name: String, defaults: Map<String, Double>) -> Unit,
     onIgnore: (id: String) -> Unit,
@@ -196,57 +274,65 @@ private fun LabelCard(
     val kinds = labelKinds(label.attrKeys)
     var name by rememberSaveable { mutableStateOf(item.presetName) }
     val nameProblem = nameProblem(name, item.otherNames)
-    var kind by rememberSaveable { mutableStateOf(kinds.first()) }
-    // The sending app's defaults start the fields; the user's answer replaces them.
+    // Without alcohol given as 0 % before, it starts as the first kind offered.
+    val start = if (label.shownDefaults[ABV_PCT] == 0.0 && LabelKind.NON_ALCOHOLIC in kinds) LabelKind.NON_ALCOHOLIC else kinds.first()
+    var kind by rememberSaveable { mutableStateOf(start) }
+    // The values that count now start the fields: the user's earlier answer, else the sending app's.
     val typed =
         remember {
             mutableStateMapOf<String, String>().apply {
-                label.senderDefaults.forEach { (key, value) ->
+                label.shownDefaults.forEach { (key, value) ->
                     put(key, formatValue(value))
                 }
             }
         }
     val defaults = labelDefaults(kind, label.attrKeys, typed)
-    OutlinedCard(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.adx_labels_sent_as, label.key), style = MaterialTheme.typography.titleMedium)
-            Text(
-                item.senderLabel?.let { stringResource(R.string.adx_labels_from, item.trackerName, it) } ?: item.trackerName,
-                style = MaterialTheme.typography.bodySmall,
-            )
-            NameField(name, { name = it }, nameProblem, item.trackerName)
-            if (kinds.size > 1) {
-                Column(Modifier.selectableGroup()) {
-                    for (option in kinds) {
-                        Option(kindName(option), kind == option) { kind = option }
-                    }
+    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.adx_labels_sent_as, label.key), style = MaterialTheme.typography.titleMedium)
+        Text(
+            item.senderLabel?.let { stringResource(R.string.adx_labels_from, item.trackerName, it) } ?: item.trackerName,
+            style = MaterialTheme.typography.bodySmall,
+        )
+        NameField(name, { name = it }, nameProblem, item.trackerName)
+        if (kinds.size > 1) {
+            Column(Modifier.selectableGroup()) {
+                for (option in kinds) {
+                    Option(kindName(option), kind == option) { kind = option }
                 }
-            }
-            val fields = labelFields(kind, label.attrKeys)
-            for (field in fields) {
-                val text = typed[field].orEmpty()
-                val invalid = text.isNotBlank() && parseValue(text) == null
-                OutlinedTextField(
-                    value = text,
-                    onValueChange = { typed[field] = it },
-                    label = { Text(attrName(field)) },
-                    isError = invalid,
-                    supportingText = if (invalid) ({ Text(stringResource(R.string.adx_labels_not_a_number)) }) else null,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-            if (fields.isNotEmpty()) {
-                Text(stringResource(R.string.adx_labels_values_hint), style = MaterialTheme.typography.bodySmall)
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Button(onClick = { defaults?.let { onSave(label.id, name, it) } }, enabled = defaults != null && nameProblem == null) {
-                    Text(stringResource(R.string.adx_labels_save))
-                }
-                OutlinedButton(onClick = { onIgnore(label.id) }) { Text(stringResource(R.string.adx_labels_ignore)) }
             }
         }
+        ValueFields(labelFields(kind, label.attrKeys), typed)
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Button(onClick = { defaults?.let { onSave(label.id, name, it) } }, enabled = defaults != null && nameProblem == null) {
+                Text(stringResource(R.string.adx_labels_save))
+            }
+            OutlinedButton(onClick = { onIgnore(label.id) }) { Text(stringResource(R.string.adx_labels_ignore)) }
+        }
+    }
+}
+
+/** A field per value in [fields], typed into [typed]; a hint below when there are any. */
+@Composable
+private fun ValueFields(
+    fields: List<String>,
+    typed: MutableMap<String, String>,
+) {
+    for (field in fields) {
+        val text = typed[field].orEmpty()
+        val invalid = text.isNotBlank() && parseValue(text) == null
+        OutlinedTextField(
+            value = text,
+            onValueChange = { typed[field] = it },
+            label = { Text(attrName(field)) },
+            isError = invalid,
+            supportingText = if (invalid) ({ Text(stringResource(R.string.adx_labels_not_a_number)) }) else null,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+    if (fields.isNotEmpty()) {
+        Text(stringResource(R.string.adx_labels_values_hint), style = MaterialTheme.typography.bodySmall)
     }
 }
 

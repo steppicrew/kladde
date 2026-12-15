@@ -10,6 +10,7 @@ import de.steppicrew.kladde.data.DataExport
 import de.steppicrew.kladde.data.DataImport
 import de.steppicrew.kladde.data.DataPointRepository
 import de.steppicrew.kladde.data.DiaryRepository
+import de.steppicrew.kladde.data.HiddenStreamRepository
 import de.steppicrew.kladde.data.KladdeDatabase
 import de.steppicrew.kladde.data.RoutineExtraRepository
 import de.steppicrew.kladde.data.RoutineHistoryRepository
@@ -60,6 +61,7 @@ class KladdeApp :
     override val trackerRepository by lazy { TrackerRepository(database) }
     val dataPointRepository by lazy { DataPointRepository(database) }
     override val subTypeLabelRepository by lazy { SubTypeLabelRepository(database) }
+    override val hiddenStreamRepository by lazy { HiddenStreamRepository(database) }
     override val routineRepository by lazy { RoutineRepository(database) }
     override val routinePauseRepository by lazy { RoutinePauseRepository(database) }
     override val routineExtraRepository by lazy { RoutineExtraRepository(database) }
@@ -74,6 +76,7 @@ class KladdeApp :
             subTypeLabelRepository,
             onCompleted = ::answerDayPage,
             sleep = HealthConnectSleep(this),
+            hidden = hiddenStreamRepository,
         )
     }
 

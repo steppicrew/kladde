@@ -76,6 +76,7 @@ class DataExportTest {
                 "occurrence_notes" to "routineComments",
                 "routine_extras" to "routineExtraDays",
                 "routine_pauses" to "routinePauses",
+                "hidden_streams" to "hiddenStreams",
             )
         assertEquals(tables.sorted(), exported.keys.sorted())
         val json = export()

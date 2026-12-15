@@ -25,8 +25,8 @@
     <string name="adx_connect_labels_note">Sendet sie eine Eintragsart, die Kladde noch nicht kennt, fragt Kladde dich, was das ist, per Benachrichtigung, wenn du sie erlaubst.</string>
 
     <!-- Neue Eintragsarten (Labels wie „beerSmall“); siehe docs/decisions/0002. -->
-    <string name="adx_labels_title">Neue Eintragsarten</string>
-    <string name="adx_labels_explainer">Eine andere App hat sie zum ersten Mal gesendet. Gib ihnen einen Namen und sag, was sie sind, oder ignoriere sie; gezählt werden sie so oder so.</string>
+    <string name="adx_labels_title">Eintragsarten</string>
+    <string name="adx_labels_explainer">Was andere Apps senden, nach App. Benenne eine Eintragsart und gib ihr Werte, wann du willst; das gilt auch für ihre bisherigen Einträge. Bis dahin werden ihre Einträge einfach gezählt.</string>
     <string name="adx_labels_sent_as">Gesendet als „%1$s“</string>
     <string name="adx_labels_from">%1$s · von %2$s</string>
     <string name="adx_labels_name">Name</string>
@@ -39,7 +39,8 @@
     <string name="adx_labels_not_a_number">Gib eine Zahl ein</string>
     <string name="adx_labels_save">Speichern</string>
     <string name="adx_labels_ignore">Ignorieren</string>
-    <string name="adx_labels_done">Nichts mehr zu prüfen.</string>
+    <string name="adx_labels_done">Noch keine App hat Eintragsarten gesendet.</string>
+    <string name="adx_labels_new">Neu</string>
     <string name="adx_labels_close">Schließen</string>
     <string name="adx_labels_locked">Entsperre zuerst Kladde.</string>
     <plurals name="adx_labels_badge">
@@ -74,6 +75,12 @@
     <string name="adx_apps_revoked">Getrennt. Um wieder zu senden, verbinde sie aus der App heraus.</string>
     <string name="adx_apps_revoke">Trennen</string>
     <string name="adx_apps_revoke_question">%1$s trennen? Die App kann dann nichts mehr schicken. Was sie bisher geschickt hat, bleibt in Kladde.</string>
+    <string name="adx_apps_stream_hint">Ausgeschaltet bleiben die Einträge gespeichert, werden aber nicht gezeigt.</string>
+    <string name="adx_apps_entry_types">Eintragsarten</string>
+    <plurals name="adx_apps_entry_types_new">
+        <item quantity="one">Eintragsarten (%d neu)</item>
+        <item quantity="other">Eintragsarten (%d neu)</item>
+    </plurals>
     <string name="adx_apps_cancel">Abbrechen</string>
     <string name="adx_apps_more">Apps, die mit Kladde zusammenarbeiten</string>
     <string name="adx_apps_open">Öffnen</string>

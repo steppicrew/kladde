@@ -22,7 +22,9 @@ class LabelNotifications(
     private val context = context.applicationContext
     private val manager = this.context.getSystemService(NotificationManager::class.java)
 
-    override fun onNewLabel(new: NewLabel) = show(new)
+    // No notification for a new label any more (owner, 2026-12-15): it waits under "Andere Apps", where the
+    // entry types of each app can be named and given values at any time, past entries included.
+    override fun onNewLabel(new: NewLabel) = Unit
 
     override fun onLabelSettled(labelId: String) = cancel(labelId)
 

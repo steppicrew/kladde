@@ -467,3 +467,22 @@ class RoutineHistoryRepository(
 /** Whether the op this entry was stored from was a backfill ("origin": "backfill" in ADX). */
 private fun DataPointEntity.cameByBackfill(): Boolean =
     sourceRaw?.let { runCatching { org.json.JSONObject(it).optString("origin") == "backfill" }.getOrDefault(false) } == true
+
+/** Streams of other apps the user chose not to see; their entries stay stored and come back when shown again. */
+class HiddenStreamRepository(
+    private val db: KladdeDatabase,
+) {
+    /** The hidden streams as (sender package, stream key). */
+    fun observe(): Flow<Set<Pair<String, String>>> =
+        db.hiddenStreams().observeAll().map { rows -> rows.mapTo(HashSet()) { it.sourcePackage to it.sourceStream } }
+
+    fun setHidden(
+        sourcePackage: String,
+        stream: String,
+        hidden: Boolean,
+    ) = if (hidden) {
+        db.hiddenStreams().insert(HiddenStreamEntity(sourcePackage, stream))
+    } else {
+        db.hiddenStreams().delete(sourcePackage, stream)
+    }
+}

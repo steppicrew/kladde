@@ -26,8 +26,9 @@ import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
         ScheduleVersionEntity::class,
         RoutineGroupEntity::class,
         DiaryDayEntity::class,
+        HiddenStreamEntity::class,
     ],
-    version = 25,
+    version = 26,
     // Each step only adds: 2 sub_type_labels, 3 columns to it, 4 the routine tables, 5 block_rules,
     // 6 occurrence_overrides, 7 routine_pauses, 8 routine_extras, 9 routine_schedule_versions,
     // 10 routines.ignores_pauses, 11 occurrence_overrides.new_time and routine_completions.done_at,
@@ -38,7 +39,7 @@ import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
     // routines.day_page_offset, 20 data_points.import_system, import_app and import_value.
     // 21 changes no table: new looks for two ratings ([MIGRATION_20_21]); 22 adds trackers.day_order,
     // 23 occurrence_notes, 24 routines.catch_up, 25 routines.reminders (the one reminder of
-    // remind_before moves there, [Migration24To25]).
+    // remind_before moves there, [Migration24To25]), 26 hidden_streams.
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
@@ -62,6 +63,7 @@ import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
         AutoMigration(from = 22, to = 23),
         AutoMigration(from = 23, to = 24),
         AutoMigration(from = 24, to = 25, spec = Migration24To25::class),
+        AutoMigration(from = 25, to = 26),
     ],
 )
 @Suppress("TooManyFunctions") // Room wants one accessor per DAO.
@@ -89,6 +91,8 @@ abstract class KladdeDatabase : RoomDatabase() {
     internal abstract fun groups(): RoutineGroupDao
 
     internal abstract fun diary(): DiaryDao
+
+    internal abstract fun hiddenStreams(): HiddenStreamDao
 
     internal abstract fun export(): ExportDao
 

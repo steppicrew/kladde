@@ -297,6 +297,21 @@ internal interface RoutineGroupDao {
     fun deleteAllOf(routineId: String)
 }
 
+@Dao
+internal interface HiddenStreamDao {
+    @Query("SELECT * FROM hidden_streams")
+    fun observeAll(): Flow<List<HiddenStreamEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    fun insert(row: HiddenStreamEntity)
+
+    @Query("DELETE FROM hidden_streams WHERE source_package = :sourcePackage AND source_stream = :sourceStream")
+    fun delete(
+        sourcePackage: String,
+        sourceStream: String,
+    )
+}
+
 /** Every row of every table, tombstones included, for the export (docs/export.md). */
 @Dao
 @Suppress("TooManyFunctions") // One read per table.
@@ -340,6 +355,9 @@ internal interface ExportDao {
     @Query("SELECT * FROM routine_pauses ORDER BY from_date, id")
     fun pauses(): List<RoutinePauseEntity>
 
+    @Query("SELECT * FROM hidden_streams ORDER BY source_package, source_stream")
+    fun hiddenStreams(): List<HiddenStreamEntity>
+
     // Import: rows already there (same key) stay as they are; -1 marks one that was kept.
 
     @Query("SELECT * FROM trackers WHERE role IS NOT NULL")
@@ -365,6 +383,9 @@ internal interface ExportDao {
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     fun addGroups(rows: List<RoutineGroupEntity>): List<Long>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    fun addHiddenStreams(rows: List<HiddenStreamEntity>): List<Long>
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     fun addCompletions(rows: List<RoutineCompletionEntity>): List<Long>

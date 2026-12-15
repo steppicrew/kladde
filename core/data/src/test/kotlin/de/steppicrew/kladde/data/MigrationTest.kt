@@ -415,6 +415,15 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun `25 to 26 adds the hidden streams`() {
+        helper.createDatabase(DB, 25).close()
+        helper.runMigrationsAndValidate(DB, 26, true).use { db ->
+            db.execSQL("INSERT INTO hidden_streams (source_package, source_stream) VALUES ('de.app', 'drinks.hydration')")
+            assertEquals(listOf("de.app|drinks.hydration"), db.rows("SELECT source_package, source_stream FROM hidden_streams"))
+        }
+    }
+
     private fun androidx.sqlite.db.SupportSQLiteDatabase.rows(sql: String): List<String> =
         query(sql).use { cursor ->
             generateSequence {
