@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
@@ -40,7 +39,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.steppicrew.kladde.adx.LabelsActivity
 import de.steppicrew.kladde.adx.OtherAppsScreen
@@ -338,14 +336,13 @@ private fun OpenLabels(
     onOpen: () -> Unit,
 ) {
     if (count == 0) return
-    Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalArrangement = Arrangement.End) {
-        IconButton(onClick = onOpen) {
-            BadgedBox(badge = { Badge { Text(count.toString()) } }) {
-                Icon(
-                    painterResource(AdxR.drawable.ic_kladde_label),
-                    contentDescription = pluralStringResource(AdxR.plurals.adx_labels_badge, count, count),
-                )
-            }
+    // One icon in the bar's row: filling the width would push the others out of sight.
+    IconButton(onClick = onOpen) {
+        BadgedBox(badge = { Badge { Text(count.toString()) } }) {
+            Icon(
+                painterResource(AdxR.drawable.ic_kladde_label),
+                contentDescription = pluralStringResource(AdxR.plurals.adx_labels_badge, count, count),
+            )
         }
     }
 }
