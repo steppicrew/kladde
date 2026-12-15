@@ -44,6 +44,23 @@ internal fun parseNumber(text: String): Double? =
         .toDoubleOrNull()
         ?.takeIf { it.isFinite() }
 
+/** An amount in its unit, big ones in the next unit up: 2600 ml as "2,6 l", 1500 g as "1,5 kg". */
+fun amountText(
+    value: Double,
+    unit: String,
+    locale: Locale,
+): String {
+    val (shown, shownUnit) =
+        when {
+            unit == "ml" && value >= THOUSAND -> value / THOUSAND to "l"
+            unit == "g" && value >= THOUSAND -> value / THOUSAND to "kg"
+            else -> value to unit
+        }
+    return "${formatNumber(shown, locale)} $shownUnit"
+}
+
+private const val THOUSAND = 1000.0
+
 /** 2.0 as "2", 2.5 as "2,5" in German and "2.5" in English; up to two places, no grouping. */
 fun formatNumber(
     value: Double,

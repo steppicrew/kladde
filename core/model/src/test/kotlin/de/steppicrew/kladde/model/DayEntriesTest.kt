@@ -123,4 +123,43 @@ class DayEntriesTest {
 
         assertEquals(emptyList<DayEntries>(), entries(points = points))
     }
+
+    private fun drink(
+        id: String,
+        hour: Int,
+        ml: Double?,
+        sub: String,
+        unit: String? = "ml",
+    ) = DataPoint(id, "drunk", at(monday, hour), berlin, value = ml, unit = unit, subType = sub)
+
+    private fun groups(vararg points: DataPoint) = entries(points.toList()).single().events
+
+    @Test
+    fun `an amount tracker's lines become one total, where its first line was`() {
+        val lines =
+            groups(
+                drink("w1", 7, 250.0, "water"),
+                event("b1", "beer", at(monday, 8), "pils"),
+                drink("c1", 9, 300.0, "latte"),
+                drink("w2", 10, 750.0, "water"),
+            ).totalled { it == "drunk" }
+        assertEquals(2, lines.size)
+        val total = lines[0] as EventTotal
+        assertEquals(1300.0, total.total, 0.0)
+        assertEquals("ml", total.unit)
+        assertEquals(listOf("water", "latte"), total.parts.map { it.subType })
+        assertEquals(at(monday, 7), total.first)
+        assertEquals(at(monday, 10), total.last)
+        assertEquals("beer", (lines[1] as EventGroup).trackerId)
+    }
+
+    @Test
+    fun `counters and entries without one sum keep their lines`() {
+        val beer = groups(event("b1", "beer", at(monday, 8), "pils"), event("b2", "beer", at(monday, 9), "weizen"))
+        assertEquals(beer, beer.totalled { false })
+        val mixed = groups(drink("a", 7, 250.0, "water"), drink("b", 8, 1.0, "wine", unit = "l"))
+        assertEquals(mixed, mixed.totalled { true })
+        val missing = groups(drink("a", 7, 250.0, "water"), drink("b", 8, null, "tea"))
+        assertEquals(missing, missing.totalled { true })
+    }
 }

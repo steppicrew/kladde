@@ -18,17 +18,76 @@ data class DayEntries(
     val routines: List<RoutineCompletion>,
 )
 
+/** One line of a day's entries from other trackers: entries of one kind, or an amount tracker's total. */
+sealed interface DayEvent {
+    val trackerId: String
+    val first: Instant
+    val last: Instant
+}
+
 /**
  * The entries of one tracker and sub-type on one day, such as three beers: one line in the list
  * instead of three. [points] are in time order.
  */
 data class EventGroup(
-    val trackerId: String,
+    override val trackerId: String,
     val subType: String?,
     val points: List<DataPoint>,
-) {
-    val first: Instant get() = points.first().at
-    val last: Instant get() = points.last().at
+) : DayEvent {
+    override val first: Instant get() = points.first().at
+    override val last: Instant get() = points.last().at
+
+    /** The sum of the values. */
+    val sum: Double get() = points.sumOf { it.value ?: 0.0 }
+}
+
+/**
+ * Everything an amount tracker got on one day, summed up in its [unit] (all drunk: 2600 ml), with the
+ * kinds it is made of ([parts], by time) for whoever wants to see them.
+ */
+data class EventTotal(
+    override val trackerId: String,
+    val unit: String,
+    val total: Double,
+    val parts: List<EventGroup>,
+) : DayEvent {
+    override val first: Instant get() = parts.minOf { it.first }
+    override val last: Instant get() = parts.maxOf { it.last }
+}
+
+/**
+ * These lines with each amount tracker's ([isAmount], e.g. millilitres drunk) folded into one
+ * [EventTotal], where the first of its lines was. A tracker whose entries lack a value or mix units
+ * keeps its lines, as there is no one sum to show.
+ */
+fun List<EventGroup>.totalled(isAmount: (trackerId: String) -> Boolean): List<DayEvent> {
+    val byTracker = groupBy { it.trackerId }
+    val summed =
+        byTracker
+            .filter { (trackerId, groups) ->
+                val points = groups.flatMap { it.points }
+                isAmount(trackerId) && points.all { it.value != null } && points.map { it.unit }.distinct().singleOrNull() != null
+            }.keys
+    val shown = HashSet<String>()
+    return mapNotNull { group ->
+        when {
+            group.trackerId !in summed -> group
+            !shown.add(group.trackerId) -> null
+            else -> {
+                val parts = byTracker.getValue(group.trackerId)
+                EventTotal(
+                    group.trackerId,
+                    parts
+                        .first()
+                        .points
+                        .first()
+                        .unit!!,
+                    parts.sumOf { it.sum },
+                    parts,
+                )
+            }
+        }
+    }
 }
 
 /**

@@ -387,7 +387,9 @@ Locked vault + notification actions:
    the chosen day; the chosen day is framed and today's date sits in a filled circle (owner, 2026-12-12), "Heute" brings it back. Routine rows: menu behind ⋮, a routine
    linked to the day page opens that day when its title is tapped. At the bottom, "Aus anderen Apps" lists the day's entries sent by other apps
    (`OtherAppEntries`, lines as on the day cards, "Getränke Pils ×3"), the first two and the rest
-   behind "N weitere anzeigen" (owner, 2026-12-12). Still to do: a month view to jump to a day from the date.
+   behind "N weitere anzeigen" (owner, 2026-12-12). An amount tracker (`NUMBER`, e.g. Schlabber's ml) is one
+   line with the day's total ("Getrunken 2,6 l"), the drinks on tap (`totalled`, `TotalLine`; owner, 2026-12-15),
+   on the day cards too. Debug: `cmd adx:drinks` sends made-up drinks in ml. Still to do: a month view to jump to a day from the date.
 6. **TODO, after the day page: a home-screen widget** (decided 2026-12-05, Jetpack Glance). Today's rating
    or "noch offen", progress ("Routinen 2/4 · Felder 3/5"), the next routine's time; a row of the last
    days (rating emoji, ✓ completed), about 3 when narrow and 7 when wide. Tapping opens that day. Emoji

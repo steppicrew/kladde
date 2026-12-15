@@ -1,5 +1,6 @@
 package de.steppicrew.kladde.diary
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -17,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -32,8 +34,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.steppicrew.kladde.model.CompletionStatus
 import de.steppicrew.kladde.model.DataPoint
 import de.steppicrew.kladde.model.DayEntries
+import de.steppicrew.kladde.model.DayEvent
 import de.steppicrew.kladde.model.DiaryDay
 import de.steppicrew.kladde.model.EventGroup
+import de.steppicrew.kladde.model.EventTotal
 import de.steppicrew.kladde.model.RatingStyle
 import de.steppicrew.kladde.model.RoutineCompletion
 import de.steppicrew.kladde.model.SubTypeLabel
@@ -41,6 +45,7 @@ import de.steppicrew.kladde.model.Tracker
 import de.steppicrew.kladde.model.TrackerRole
 import de.steppicrew.kladde.model.TrackerType
 import de.steppicrew.kladde.model.entriesByDay
+import de.steppicrew.kladde.model.totalled
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import java.time.Instant
@@ -141,11 +146,11 @@ private fun DayCard(
             }
             // Entries and routines done in one list by time; skipped routines have no time and go last.
             val timed: List<Pair<Instant, Any>> =
-                day.events.map { it.first to it } +
+                day.events.totalled { trackers[it]?.type == TrackerType.NUMBER }.map { it.first to it } +
                     day.routines.map { (if (it.status == CompletionStatus.DONE) it.doneAt else Instant.MAX) to it }
             timed.sortedBy { it.first }.forEach { (_, line) ->
                 when (line) {
-                    is EventGroup -> EventLine(line, trackers[line.trackerId], names)
+                    is DayEvent -> DayEventLine(line, trackers[line.trackerId], names)
                     is RoutineCompletion -> RoutineLine(line, routineTitles[line.routineId] ?: "?")
                 }
             }
@@ -252,6 +257,53 @@ internal fun EventLine(
             else -> values.firstOrNull()
         }
     TimedLine(span, listOfNotNull(isolated(tracker?.name ?: "?"), sub?.let(::isolated), value).joinToString(" "))
+}
+
+/** A line of entries: one kind ([EventLine]) or an amount tracker's total ([TotalLine]). */
+@Composable
+internal fun DayEventLine(
+    event: DayEvent,
+    tracker: Tracker?,
+    names: Map<Pair<String, String>, String>,
+) = when (event) {
+    is EventGroup -> EventLine(event, tracker, names)
+    is EventTotal -> TotalLine(event, tracker, names)
+}
+
+/**
+ * An amount tracker's day in one line ("08:10–21:30  Getrunken 2,6 l ▾"); tapping it shows what the
+ * total is made of ("Wasser 1,1 l · Latte Macchiato 900 ml").
+ */
+@Composable
+internal fun TotalLine(
+    total: EventTotal,
+    tracker: Tracker?,
+    names: Map<Pair<String, String>, String>,
+) {
+    var open by rememberSaveable(total.trackerId) { mutableStateOf(false) }
+    val time = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
+    val zone =
+        total.parts
+            .first()
+            .points
+            .first()
+            .zone
+    val span = listOf(total.first, total.last).distinct().joinToString("–") { it.atZone(zone).format(time) }
+    val locale = currentLocale()
+    val amount = amountText(total.total, total.unit, locale)
+    TimedLine(
+        span,
+        "${isolated(tracker?.name ?: "?")} $amount ${if (open) "▴" else "▾"}",
+        Modifier.clickable { open = !open },
+    )
+    if (open) {
+        val parts =
+            total.parts.joinToString(" · ") { part ->
+                val sub = part.subType?.let { names[total.trackerId to it] ?: it }?.let(::isolated)
+                listOfNotNull(sub, amountText(part.sum, total.unit, locale)).joinToString(" ")
+            }
+        TimedLine("", parts, dimmed = true)
+    }
 }
 
 /** A routine done (`✓ 07:10 Sport`) or skipped (greyed). */
